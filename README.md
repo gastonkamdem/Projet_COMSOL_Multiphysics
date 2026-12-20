@@ -1,0 +1,19 @@
+# Projet COMSOL Multiphysics
+
+Je regroupe ici mes simulations par éléments finis réalisées sous COMSOL Multiphysics.
+Chaque étude part d'un problème concret et suit la même démarche :
+
+1. Construire ou importer le modèle 3D, puis le simplifier.
+2. Définir les paramètres du problème (efforts, dimensions, bras de levier).
+3. Affecter le matériau et définir la physique (conditions aux limites, chargements).
+4. Mailler la géométrie (tétraèdres ou hexaèdres) et contrôler la qualité du maillage.
+5. Lancer une analyse stationnaire ou dynamique selon les conditions d'utilisation.
+6. Exploiter les champs de contraintes et de déformations (cartes de couleur, animations).
+7. Confronter les résultats à un calcul analytique (RDM, théorie des vibrations).
+8. Conclure par une décision mécanique et technologique, avec les précautions
+   à prendre sur la validité de la prédiction.
+
+## Projets
+
+- [01 – Clé mixte M8 en flexion](01_statique_cle_M8) : statique linéaire, vérification RDM (écart 2 %).
+- 02 – Analyse dynamique : en cours.
