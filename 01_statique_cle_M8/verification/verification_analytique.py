@@ -1,6 +1,6 @@
 # =============================================================================
 # Vérification analytique du modèle COMSOL : clé M8 en flexion
-# Auteur : Gaston Kamdem Tchomthoua
+# Auteur : Gaston KAMDEM TCHOMTHOUA
 # Principe : comparer la contrainte max de COMSOL à la formule de RDM
 #            sigma = Mf * c / I  (flexion simple, section rectangulaire)
 # =============================================================================
