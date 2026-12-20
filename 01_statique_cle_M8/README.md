@@ -22,16 +22,50 @@ loin de la zone de contrainte maximale.
 Contrainte de von Mises maximale ≈ 370 MPa, sur les bords du manche.
 
 ## Vérification analytique
-Flexion simple : σ = Mf·c / I
-- Mf = F × L = 150 × 0,12 = 18 N·m
-- c = h/2 = 6,35 mm
-- I = b·h³/12 = 3,035·10⁻¹⁰ m⁴ (section 12,7 × 1,78 mm)
-- σ RDM = 376,6 MPa, σ COMSOL ≈ 370 MPa : écart de 2 %.
 
-Script : [verification_analytique.py](verification/verification_analytique.py)
+### Hypothèses
+Le manche est assimilé à une poutre de section rectangulaire constante, en flexion simple,
+dans le domaine élastique linéaire (hypothèse de Navier-Bernoulli : les sections planes restent planes).
+
+### Variables
+| Nom | Description | Valeur |
+|---|---|---|
+| F | Effort appliqué au bout de la clé | 150 N |
+| Length | Bras de levier entre la section étudiée et le point d'application de l'effort | 0,12 m |
+| ht | Hauteur de la section de la clé dans la direction de l'effort | 0,0127 m |
+| b | Largeur de la section de la clé | 0,001778 m |
+| Mf | Moment de flexion dans la section étudiée | calculé |
+| c | Distance entre la fibre neutre et la fibre extrême | calculé |
+| I | Moment quadratique de la section | calculé |
+| σ_RDM | Contrainte normale maximale calculée par la RDM | calculé |
+| σ_Sim | Contrainte de von Mises maximale donnée par COMSOL | ≈ 370 MPa |
+| ε | Écart relatif entre simulation et théorie | calculé |
+
+### Formules
+- Moment de flexion : **Mf = F × Length**
+- Distance fibre neutre – fibre extrême : **c = ht / 2**
+- Moment quadratique d'une section rectangulaire : **I = b × ht³ / 12**
+- Contrainte normale maximale : **σ_RDM = Mf × c / I**
+- Écart relatif : **ε = |σ_Sim − σ_RDM| / σ_RDM × 100**
+
+### Application numérique
+- Mf = 150 × 0,12 = **18 N·m**
+- c = 0,0127 / 2 = **6,35 × 10⁻³ m**
+- I = 0,001778 × 0,0127³ / 12 = **3,035 × 10⁻¹⁰ m⁴**
+- σ_RDM = 18 × 6,35 × 10⁻³ / 3,035 × 10⁻¹⁰ = **376,6 MPa**
+
+### Comparaison
+- σ_RDM = **376,6 MPa**
+- σ_Sim ≈ **370 MPa**
+- ε = |370 − 376,6| / 376,6 × 100 ≈ **1,8 %**
+
+Un écart inférieur à 5 % valide le modèle : les conditions aux limites, le chargement
+et le matériau sont cohérents avec la théorie des poutres.
+
+Script de vérification : [verification_analytique.py](verification/verification_analytique.py)
 
 ## Décision
-- Acier de construction (Re ≈ 250 MPa) : coefficient de sécurité 0,66, la clé plastifie.
+- Acier de construction (S235 (acier de construction, norme EN 10025) : Re = 235 MPa, d'où CS = 235 / 370 = 0,64), la clé plastifie.
 - Acier allié Cr-V (Re ≈ 800 MPa) : coefficient de sécurité 2,1, conforme.
 
 La géométrie est validée avec un acier Cr-V trempé, comme les clés du commerce.
