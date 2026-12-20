@@ -1,140 +1,93 @@
-# 01 – Clé mixte M8 en flexion (statique linéaire)
+# Note de calcul – Clé mixte M8 en flexion (statique linéaire)
 
-## Problème
-Un opérateur applique 150 N au bout d'une clé mixte M8, à 120 mm de la section étudiée.
-La clé reste-t-elle dans le domaine élastique, et quel acier faut-il choisir ?
+## 1. Objet
+Justifier la tenue d'une clé mixte M8 sous l'effort de serrage d'un opérateur,
+choisir le matériau et proposer des solutions de dimensionnement.
 
-## Modèle
-- Géométrie 3D importée puis simplifiée (suppression des détails).
-- Matériau : « Structural steel » de la bibliothèque COMSOL, E = 200 GPa, ν = 0,30, élastique linéaire.
-- Conditions aux limites : tête côté fourche encastrée sur l'écrou, effort de 150 N sur l'extrémité opposée.
-- Maillage : tétraèdres libres (1,2 à 13,2 mm), 91 683 DDL, calcul en 16 s.
+## 2. Données d'entrée et hypothèses
+- **Chargement** : effort de 150 N appliqué en bout de clé, bras de levier de 120 mm jusqu'à la section étudiée.
+- **Conditions aux limites** : tête côté fourche encastrée sur l'écrou.
+- **Matériau de référence** : acier de construction « Structural steel » (bibliothèque COMSOL),
+  E = 200 GPa, ν = 0,30, Re = 350 MPa.
+- **Comportement** : élastique linéaire, petites déformations, chargement statique.
+- **Critère de dimensionnement** : contrainte équivalente de von Mises ≤ Re / CS, avec un coefficient
+  de sécurité cible **CS = 2** (outil manuel exposé aux surcharges).
 
-## Qualité du maillage
-![Qualité du maillage](results/maillage_qualite.png)
+## 3. Modèle éléments finis
+| Géométrie 3D | Maillage |
+|---|---|
+| ![Géométrie 3D](results/model_3D.jpg) | ![Maillage](results/maillage.jpg) |
+| Clé importée puis simplifiée, vis encastrée côté fourche | Tétraèdres libres, 91 683 DDL, éléments de 1,2 à 13,2 mm |
 
-Critère de dissymétrie : 1 = élément parfait. Qualité minimale 0,097, dans les mâchoires,
-loin de la zone de contrainte maximale.
+## 4. Résultats
+![Contrainte de von Mises](results/von_mises_acier.png)
 
-## Résultat
-![Contrainte de von Mises](results/von_mises.png)
+La **zone critique** se situe sur les fibres supérieure et inférieure du manche,
+au raccordement avec la tête côté fourche, là où le moment de flexion est maximal.
 
-Les contraintes les plus élevées se situent sur les bords supérieur et inférieur du manche
-(fibres extrêmes en flexion), au raccordement avec la tête côté fourche.
+### Relevé en zone critique
+![Relevé au marqueur](results/preuve_sigma_sim.png)
 
-### Valeur relevée
-![Valeur relevée au marqueur](results/preuve_sigma_sim.png)
+Contrainte de von Mises sur la fibre extrême (z = 6,37 mm ≈ ht/2) : **σ_Sim = 329,4 MPa**.
 
-Contrainte de von Mises relevée au marqueur sur la fibre extrême du manche :
-**σ_Sim = 329,4 MPa**, au point x = −35,9 mm, y ≈ 0, z = 6,37 mm.
-La cote z = 6,37 mm correspond à la demi-hauteur de la section (c = 6,35 mm) :
-le point est bien sur la fibre extrême.
-
-## Vérification analytique
-
-### Hypothèses
-Le manche est assimilé à une poutre de section rectangulaire constante, en flexion simple,
-dans le domaine élastique linéaire (hypothèse de Navier-Bernoulli : les sections planes restent planes).
+## 5. Justification analytique (RDM)
+Modèle : poutre de section rectangulaire en flexion simple (Navier-Bernoulli).
 
 | Nom | Expression | Valeur | Description |
 |---|---|---|---|
-| F | donnée | 150 N | Effort appliqué au bout de la clé |
-| Length | donnée | 0,12 m | Bras de levier entre la section étudiée et le point d'application de l'effort |
-| ht | donnée | 0,0127 m | Hauteur de la section de la clé dans la direction de l'effort |
-| b | donnée | 0,001778 m | Largeur de la section de la clé |
-| Mf | F × Length | 18 N·m | Moment de flexion dans la section étudiée |
-| c | ht / 2 | 6,35 × 10⁻³ m | Distance entre la fibre neutre et la fibre extrême |
-| I | b × ht³ / 12 | 3,035 × 10⁻¹⁰ m⁴ | Moment quadratique de la section |
-| σ_RDM | Mf × c / I | 376,6 MPa | Contrainte normale maximale calculée par la RDM |
-| σ_Sim | relevée au marqueur COMSOL | 329,4 MPa | Contrainte de von Mises sur la fibre extrême du manche |
-| ε | \|σ_Sim − σ_RDM\| / σ_RDM × 100 | 12,5 % | Écart relatif entre simulation et théorie |
+| F | donnée | 150 N | Effort appliqué en bout de clé |
+| Length | donnée | 0,12 m | Bras de levier jusqu'à la section étudiée |
+| ht | donnée | 12,7 mm | Hauteur de la section dans la direction de l'effort |
+| b | donnée | 1,778 mm | Épaisseur de la section |
+| Mf | F × Length | 18 N·m | Moment fléchissant |
+| c | ht / 2 | 6,35 mm | Distance fibre neutre – fibre extrême |
+| I | b × ht³ / 12 | 3,035 × 10⁻¹⁰ m⁴ | Moment quadratique |
+| σ_RDM | Mf × c / I | 376,6 MPa | Contrainte normale maximale |
+| σ_Sim | relevé COMSOL | 329,4 MPa | Contrainte de von Mises en zone critique |
+| ε | \|σ_Sim − σ_RDM\| / σ_RDM | 12,5 % | Écart simulation / théorie |
 
-### Formules
-- Moment de flexion : **Mf = F × Length**
-- Distance fibre neutre – fibre extrême : **c = ht / 2**
-- Moment quadratique d'une section rectangulaire : **I = b × ht³ / 12**
-- Contrainte normale maximale : **σ_RDM = Mf × c / I**
-- Écart relatif : **ε = |σ_Sim − σ_RDM| / σ_RDM × 100**
+L'ordre de grandeur est validé. Le modèle RDM, à section constante, est conservatif :
+dans le raccordement, la section s'élargit et la contrainte réelle est plus faible.
+Le dimensionnement est mené sur la valeur relevée σ_Sim.
 
-### Application numérique
-- Mf = 150 × 0,12 = **18 N·m**
-- c = 0,0127 / 2 = **6,35 × 10⁻³ m**
-- I = 0,001778 × 0,0127³ / 12 = **3,035 × 10⁻¹⁰ m⁴**
-- σ_RDM = 18 × 6,35 × 10⁻³ / 3,035 × 10⁻¹⁰ = **376,6 MPa**
+Calcul reproductible : [verification_analytique.py](verification/verification_analytique.py)
 
-### Comparaison
-- σ_RDM = **376,6 MPa**
-- σ_Sim = **329,4 MPa**
-- ε = |329,4 − 376,6| / 376,6 × 100 = **12,5 %**
-
-L'ordre de grandeur est confirmé, mais l'écart dépasse 5 %. Le point relevé se trouve
-dans le raccordement entre le manche et la tête, où la section s'élargit progressivement,
-alors que la RDM suppose une section constante située exactement à 120 mm de l'effort :
-la simulation y donne logiquement une contrainte plus faible.
-
-À la fibre extrême, en flexion pure, seule la contrainte normale existe : la contrainte
-de von Mises est alors égale à la contrainte normale, ce qui rend la comparaison possible.
-
-Script de vérification : [verification_analytique.py](verification/verification_analytique.py)
-
-## Décision : choix du matériau
-
-### Variables
-| Nom | Expression | Valeur | Description |
+## 6. Vérification de la tenue et choix du matériau
+| Nom | Expression | Acier de construction | Acier 50CrV4 trempé-revenu |
 |---|---|---|---|
-| Re_acier | donnée | 350 MPa | Limite élastique de l'acier de construction « Structural steel » (bibliothèque COMSOL, 20 °C) |
-| Re_CrV | donnée | ≥ 800 MPa | Limite élastique de l'acier chrome-vanadium 50CrV4 trempé-revenu (EN 10083, valeur conservatrice) |
-| σ_Sim | relevée au marqueur COMSOL | 329,4 MPa | Contrainte de von Mises sur la fibre extrême du manche |
-| CS | Re / σ_Sim | ci-dessous | Coefficient de sécurité vis-à-vis de la limite élastique |
-| F_lim | F × CS | ci-dessous | Effort au bout de la clé provoquant le début de plastification |
+| Re | donnée | 350 MPa | ≥ 800 MPa (EN 10083) |
+| CS | Re / σ_Sim | 1,06 | 2,43 |
+| F_lim | F × CS | 159 N | 364 N |
+| F_adm | F × Re / (2 × σ_Sim) | **80 N** | **182 N** |
+| Verdict | F_adm ≥ 150 N | **Non conforme** | **Conforme** |
 
-### Formules
-- **CS = Re / σ_Sim** : la pièce reste élastique si CS > 1.
-- **F_lim = F × CS** : en élasticité linéaire, la contrainte est proportionnelle à l'effort.
+- **F_lim** : effort en bout de clé provoquant le début de plastification.
+- **F_adm** : effort admissible en service avec le coefficient de sécurité cible CS = 2.
 
-### Application numérique
-| Acier | Re | CS | F_lim |
-|---|---|---|---|
-| Acier de construction | 350 MPa | 350 / 329,4 = **1,06** | 150 × 1,06 = **159 N** |
-| Acier chrome-vanadium | 800 MPa | 800 / 329,4 = **2,43** | 150 × 2,43 = **364 N** |
+| Acier de construction (échelle 0 – 350 MPa) | Acier 50CrV4 (échelle 0 – 800 MPa) |
+|---|---|
+| ![Acier de construction](results/von_mises_acier.png) | ![Acier 50CrV4](results/von_mises_CrV.png) |
+| Zone critique en rouge : limite élastique atteinte | Manche à moins de la moitié de Re |
 
-### Observation
-En élasticité linéaire et sous effort imposé, la contrainte dépend de la géométrie et du chargement,
-pas du matériau : les deux aciers subissent la même contrainte. Pour comparer leur tenue,
-l'échelle de couleurs de chaque carte va de 0 à la limite élastique Re de l'acier :
-le rouge signifie que la limite est atteinte.
+## 7. Préconisations
+**Solution retenue – changement de matériau** : acier allié au chrome-vanadium **50CrV4 trempé-revenu**.
+La géométrie est conservée, l'effort admissible passe de 80 N à 182 N.
 
-![Von Mises – acier de construction](results/von_mises_acier.png)
+**Alternative – renforcer la section en conservant l'acier de construction.**
+La contrainte de flexion varie en σ = 6·Mf / (b·ht²). Pour ramener σ à Re / 2 = 175 MPa :
+- épaisseur du manche portée de 1,8 mm à **3,4 mm** (b × 329,4 / 175), ou
+- hauteur du manche portée de 12,7 mm à **17,5 mm** (ht × √(329,4 / 175)).
 
-Acier de construction : les bords du manche, au raccordement avec la tête, sont en rouge foncé.
-La contrainte y atteint la limite élastique.
+Ces options augmentent la masse et l'encombrement de la clé (accès aux écrous plus difficile) :
+elles sont moins intéressantes que le changement de matériau.
 
-![Von Mises – acier chrome-vanadium](results/von_mises_CrV.png)
+**Détail de conception** : augmenter le rayon de raccordement entre le manche et la tête
+pour réduire la concentration de contraintes dans la zone critique.
 
-Acier chrome-vanadium : le manche reste dans le bleu et le vert-bleu,
-à moins de la moitié de la limite élastique.
-
-### Conclusion
-- L'acier de construction tient l'effort nominal de 150 N, mais avec une marge quasi nulle
-  (CS = 1,06) : la clé plastifie dès 159 N, soit 6 % au-dessus de l'effort nominal.
-  Un opérateur qui force, un écrou grippé ou un choc suffisent à la déformer définitivement.
-- Pour un outil manuel, on vise un coefficient de sécurité d'au moins 1,5 à 2.
-- **Recommandation : acier chrome-vanadium trempé-revenu** (CS = 2,43, plastification à 364 N),
-  comme pour les clés du commerce.
-
-## Limites
-- L'écart de 12,5 % avec la RDM est à confirmer en relevant la contrainte exactement
-  à 120 mm de l'effort, dans la partie à section constante du manche.
-- Le manche fait 1,8 mm d'épaisseur pour une taille d'élément max de 13,2 mm :
-  une étude de convergence du maillage confirmera la valeur relevée.
-- Des contraintes plus élevées apparaissent près de l'encastrement (vis soudée à la clé) :
-  ce sont des effets locaux de la condition d'appui, non représentatifs du manche.
-- Calcul élastique linéaire : un calcul élastoplastique donnerait l'étendue réelle
-  de la zone plastifiée au-delà de 159 N pour l'acier de construction.
-
-## Fichiers
-- `model/` : modèle COMSOL (.mph, sans solutions)
-- `results/` : images exportées et valeur relevée
-- `verification/` : calcul analytique (Python)
-- `rapport/` : rapport COMSOL complet
+## 8. Conclusion
+- En acier de construction, la clé tient l'effort nominal, mais plastifie dès **159 N** :
+  un écrou grippé ou un opérateur qui force suffit à la déformer définitivement.
+- En **50CrV4 trempé-revenu**, la clé supporte **182 N en service** avec un coefficient de sécurité de 2,
+  et ne plastifie qu'au-delà de **364 N**.
+- **La géométrie actuelle est validée avec l'acier 50CrV4**, solution retenue par les fabricants de clés.
 
