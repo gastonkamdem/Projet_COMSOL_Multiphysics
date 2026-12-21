@@ -16,4 +16,6 @@ Chaque étude part d'un problème concret et suit la même démarche :
 ## Projets
 
 - [01 – Clé mixte M8 en flexion](01_statique_cle_M8) : statique linéaire, vérification RDM (écart 2 %).
-- 02 – Analyse dynamique : en cours.
+- [02 – Console de tuyauterie DN200](02_console_tuyauterie) : flexion d'un support mural, plastification du dessin initial,
+  deux solutions comparées (tôle épaissie, congé plein).
+- 03 – Analyse dynamique : en cours.
