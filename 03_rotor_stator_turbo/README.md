@@ -270,6 +270,16 @@ Les écarts restent sous 5 % : le modèle 3D est cohérent avec la théorie.
 
 La raideur de flexion varie en $`d^4`$ : passer de Ø20 à Ø23 la multiplie par $`(23/20)^4 = 1{,}75`$, pour seulement 32 % de masse d'arbre en plus. Le modèle optimisé a été recalculé entièrement dans COMSOL.
 
+![Animation du modèle optimisé Ø23](results/A_rotor_Jeffcott_D23.gif)
+
+*Modèle optimisé à 8 600 tr/min, avec la même vue, la même échelle de couleur (0 à 80 µm) et la même amplification de la déformée (×150) que l'animation du Ø20. Encart : orbite de 24 µm, comparée au jeu de 500 µm.*
+
+**Lecture de l'animation :**
+* **Disque vert-cyan au lieu de rouge :** son amplitude tombe à 24 µm, au tiers bas de l'échelle. Le disque se déplace toujours d'un bloc, mais 2,9 fois moins.
+* **Arbre plus uniforme :** la flèche est plus faible, et l'écart de couleur entre le milieu de l'arbre et les paliers se réduit. La flexion alternée, donc la fatigue de l'arbre, diminue.
+* **Paliers toujours bleus :** la suspension isole toujours les supports, et le socle reçoit peu d'effort.
+* **Orbite presque réduite à un point dans l'encart :** le disque n'utilise que 5 % du jeu. Il reste une grande réserve avant le contact, même si l'équilibrage se dégrade.
+
 ![Comparaison Ø20 et Ø23](results/A_comparaison_D20_D23.png)
 
 *Même échelle de couleur (0 à 80 µm) et même amplification de la déformée : à 8 600 tr/min, le disque passe du rouge (70 µm) au vert (24 µm).*
