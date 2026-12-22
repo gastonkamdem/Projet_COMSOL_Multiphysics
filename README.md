@@ -18,4 +18,4 @@ Chaque étude part d'un problème concret et suit la même démarche :
 - [01 – Clé mixte M8 en flexion](01_statique_cle_M8) : statique linéaire, vérification RDM (écart 2 %).
 - [02 – Console de tuyauterie DN200](02_console_tuyauterie) : flexion d'un support mural, plastification du dessin initial,
   deux solutions comparées (tôle épaissie, congé plein).
-- 03 – Analyse dynamique : en cours.
+- [03 – Interaction rotor/stator d'un turbocompresseur](03_rotor_stator_turbo) : rotor de Jeffcott 3D sur paliers UCP204 suspendus (critique 9 530 tr/min, écart analytique 0,1 %), frottement aube/carter en dynamique explicite.
