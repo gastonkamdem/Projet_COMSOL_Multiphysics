@@ -21,3 +21,5 @@ Chaque étude part d'un problème concret et suit la même démarche :
 - [03 – Interaction rotor/stator d'un turbocompresseur](03_rotor_stator_turbo) : rotor de Jeffcott 3D sur paliers UCP204 suspendus (critique 9 530 tr/min, écart analytique 0,1 %), frottement aube/carter en dynamique explicite.
 - [04 – Bride DN100 PN16 qui fuit (E02)](04_bride_etancheite) : assemblage boulonné 3D, précharge des vis, rotation de bride et serrage du joint,
   fuite expliquée par le frottement au serrage (pression de fuite 18 bar, écart analytique 0,6 %).
+- [05 – Dent d'engrenage qui casse au pied (E16)](05_dent_engrenage) : profil taillé généré par simulation de l'outil, contrainte en pied pendant l'engrènement,
+  comparaison ISO 6336, correction de denture (coefficient de sécurité en fatigue de 1,06 à 1,52).
