@@ -66,7 +66,7 @@ Le **rotor de Jeffcott** est le modèle de base de la dynamique des rotors : un 
 
 ### 4.3 Lecture des couleurs de l'animation
 
-**Ce que représente la couleur :** l'amplitude de vibration $`\lvert \vec u \rvert`$, c'est-à-dire de combien chaque point s'écarte de sa position de repos, de 0 µm (bleu) à 80 µm (rouge). Ce n'est **ni une contrainte, ni un endommagement**.
+**Ce que représente la couleur :** l'amplitude de vibration $`U`$ (en µm), c'est-à-dire de combien chaque point s'écarte de sa position de repos, de 0 µm (bleu) à 80 µm (rouge). Ce n'est **ni une contrainte, ni un endommagement**.
 
 | Zone | Couleur | Amplitude | Signification mécanique | Signification technologique |
 |---|---|---|---|---|
@@ -78,7 +78,7 @@ Le **rotor de Jeffcott** est le modèle de base de la dynamique des rotors : un 
 **Le rouge est-il dangereux ?** Pas en lui-même. Le rouge signifie seulement « proche du maximum de l'échelle choisie (80 µm) ». Le vrai critère est le rapport entre l'orbite et le jeu roue/carter :
 
 ```math
-\frac{\lvert X_1 \rvert}{j} = \frac{70~\mu\text{m}}{500~\mu\text{m}} = 14~\%
+\frac{X_1}{j} = \frac{70~\mu\text{m}}{500~\mu\text{m}} = 14~\%
 ```
 
 À 8 600 tr/min, le disque utilise donc 14 % du jeu disponible : le fonctionnement est sûr. Avec une échelle de couleur réglée de 0 au jeu (500 µm), le même disque apparaîtrait bleu clair. En revanche, à la vitesse critique, l'orbite (542 µm) dépasserait le haut de cette échelle : c'est là que se trouve le danger.
@@ -236,7 +236,7 @@ f_i = \frac{\omega_i}{2\pi}
 \begin{bmatrix} F_u \\ 0 \end{bmatrix}
 ```
 
-$`|X_1|`$ : rayon d'orbite du disque, $`|X_2|`$ : amplitude des supports.
+Le module de $`X_1`$ donne le rayon d'orbite du disque, celui de $`X_2`$ l'amplitude des supports.
 
 ## 7. Résultats et interprétations (étude A)
 
@@ -247,8 +247,8 @@ $`|X_1|`$ : rayon d'orbite du disque, $`|X_2|`$ : amplitude des supports.
 | Première fréquence propre de flexion $`f_1`$ | 159,0 Hz | 158,9 Hz | 0,1 % |
 | Vitesse critique $`N_c`$ | 9 540 tr/min | 9 530 tr/min | 0,1 % |
 | Deuxième fréquence propre $`f_2`$ (supports en opposition) | 329,9 Hz | 330,4 Hz | 0,2 % |
-| Orbite $`\lvert X_1\rvert`$ à 8 600 tr/min | 67 µm | 70 µm | 4,5 % |
-| Orbite $`\lvert X_1\rvert`$ à la vitesse critique | 530 µm | 542 µm | 2,2 % |
+| Orbite du disque $`X_1`$ à 8 600 tr/min | 67 µm | 70 µm | 4,5 % |
+| Orbite du disque $`X_1`$ à la vitesse critique | 530 µm | 542 µm | 2,2 % |
 
 Les écarts restent sous 5 % : le modèle 3D est cohérent avec la théorie.
 
