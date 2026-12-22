@@ -1,237 +1,328 @@
-# Note de calcul – E15 : Dynamique des rotors et interaction rotor/stator
+# E15 : Dynamique des rotors et interaction rotor-stator
 
-**Logiciel :** COMSOL Multiphysics 2027 · **Domaine :** mécanique des structures, dynamique des rotors, simulation numérique
+**Logiciel :** COMSOL Multiphysics 2027
+**Domaine :** mécanique des structures, dynamique des rotors, simulation numérique
 
-## 1. Objet
+## 1. Présentation du projet
 
-Les turbines, compresseurs et turbocompresseurs tournent vite et vibrent. Cette étude traite deux phénomènes :
-1. **Étape A** – la réponse d'un rotor à son balourd et le risque de résonance ;
-2. **Étape B** – le contact entre une roue aubagée en rotation et son carter, et ses conséquences sur la résistance des aubes.
+J'ai étudié deux phénomènes qui pilotent la durée de vie des machines tournantes :
 
-### Applications industrielles
-| Secteur | Machines concernées |
+* **Étude A :** la réponse d'un rotor à son balourd et le risque de résonance.
+* **Étude B :** le contact entre une roue aubagée en rotation et son carter, et ses conséquences sur la résistance des aubes.
+
+Les deux modèles ont été construits entièrement dans COMSOL, puis vérifiés par un calcul analytique.
+
+## 2. Contexte et applications industrielles
+
+| Secteur | Machines concernées | Enjeu |
+|---|---|---|
+| Énergie | Turbines à gaz, alternateurs | Passage des vitesses critiques au démarrage |
+| Aéronautique | Turboréacteurs, turbopropulseurs | Contact aube/carter, certification |
+| Pétrole et gaz | Compresseurs centrifuges | Marge sur la critique (norme API 684) |
+| Automobile | Turbocompresseurs | Jeu roue/carter, rotation à très haute vitesse |
+| Industrie | Pompes, ventilateurs, broches | Vibrations, usure des paliers |
+
+## 3. Objectifs et démarche générale
+
+| Question | Étude |
 |---|---|
-| Énergie | Turbines à gaz, alternateurs |
-| Aéronautique | Turboréacteurs, turbopropulseurs |
-| Pétrole et gaz | Compresseurs centrifuges |
-| Automobile | Turbocompresseurs |
-| Industrie | Pompes, machines tournantes |
+| Le rotor peut-il tourner à 8 600 tr/min sans vibrations excessives ni contact ? | A |
+| Que subissent les aubes si le contact a lieu ? | B |
 
-### Problème mécanique
-| Question | Réponse |
-|---|---|
-| Que se passe-t-il ? | Le balourd fait décrire au disque une orbite qui grandit fortement près de la vitesse critique |
-| Pourquoi ? | Le balourd crée une force tournante m·e·Ω² ; à la résonance, seul l'amortissement limite l'orbite |
-| Où ? | Au disque, au milieu de l'arbre, là où la flèche est maximale |
-| Quel risque ? | Orbite > jeu radial → frottement aube/carter, échauffement, plastification ou rupture d'aube |
+Démarche : géométrie 3D, matériaux, physique, liaisons, conditions aux limites, chargement, maillage, études, puis vérification analytique et proposition d'une solution chiffrée.
 
 ---
 
-## 2. Étape A – Comportement dynamique du rotor
+## 4. Étude A : comportement dynamique du rotor
 
-**Problématique :** le rotor peut-il fonctionner à 8 600 tr/min sans vibrations excessives ni contact avec son carter ?
+Le **rotor de Jeffcott** est le modèle de base de la dynamique des rotors : un arbre flexible, un disque au milieu et deux paliers. Je l'ai adapté à un banc réaliste, avec des paliers normalisés posés sur des **supports suspendus et amortis**.
 
-### 2.1 Données d'entrée et hypothèses
+![Animation de l'étude A](results/A_rotor_Jeffcott.gif)
 
-Modèle : **rotor de Jeffcott** (arbre flexible, disque central, deux paliers), adapté à des **supports suspendus et amortis**.
+*Réponse au balourd à 8 600 tr/min. Couleur : amplitude de vibration en µm. Déformée amplifiée 150 fois. Encart : orbite du centre du disque.*
 
-| Nom | Expression | Valeur | Description |
-|---|---|---|---|
-| L | donnée | 300 mm | Entraxe des paliers |
-| d | donnée | 20 mm | Diamètre de l'arbre |
-| D | donnée | 150 mm | Diamètre du disque |
-| h | donnée | 20 mm | Épaisseur du disque |
-| E | donnée | 210 GPa | Module d'Young de l'acier |
-| ρ | donnée | 7 850 kg/m³ | Masse volumique de l'acier |
-| m_d | relevé COMSOL | 2,774 kg | Masse du disque |
-| m_a | relevé COMSOL | 0,912 kg | Masse de l'arbre et des bagues intérieures hors disque |
-| m_s | relevé COMSOL | 5,577 kg | Masse des 2 supports suspendus (paliers, platines, vis) |
-| k | donnée | 1·10⁷ N/m | Raideur radiale de suspension d'un support |
-| c | donnée | 1 000 N·s/m | Amortissement radial d'un support |
-| e | donnée | 20 µm | Excentricité du centre de masse du disque (≈ qualité G2.5) |
-| N | donnée | 8 600 tr/min | Vitesse de service |
-| Ω | 2π·N / 60 | 900,6 rad/s | Vitesse angulaire de service |
-| j | donnée | 0,5 mm | Jeu radial roue/carter disponible |
+### Phénomènes observés
 
-**Architecture 3D :** socle fixe → platine inférieure → 2 ressorts + 1 amortisseur verticaux → platine supérieure boulonnée, guidée par un bâti → palier à semelle **UCP204** (2 vis M10) → roulement **UC204** → arbre Ø20 → disque Ø150.
-Cotes UCP204 (catalogue Schaeffler) : H = 33,3 mm ; L = 127 mm ; J = 95 mm ; A = 38 mm ; H1 = 14 mm ; H2 = 65 mm.
+| Phénomène | Ce qu'on voit | Explication mécanique |
+|---|---|---|
+| **Balourd** | Le centre de masse G n'est pas sur l'axe de rotation | L'excentricité e crée une force centrifuge qui tourne avec l'arbre |
+| **Flexion dynamique de l'arbre** | L'arbre se cintre : maximum au disque, minimum aux paliers | La force de balourd fléchit l'arbre entre ses deux appuis |
+| **Résonance et vitesse critique** | L'amplitude croît fortement quand on approche 9 530 tr/min | La fréquence de rotation rejoint la fréquence propre de flexion |
+| **Trajectoire orbitale** | Le centre du disque décrit un cercle | L'arbre fléchi tourne sur lui-même : son centre suit une orbite, ici circulaire car les supports ont la même raideur en y et z |
 
-**Matériaux :**
+**Lecture de la couleur :** le disque est uniformément rouge parce qu'il est rigide et se déplace d'un bloc de 70 µm, en haut de l'échelle de 0 à 80 µm. Le rouge indique une **amplitude de déplacement**, pas une contrainte ni une rupture.
+
+## 5. Construction du modèle A dans COMSOL
+
+### 5.1 Géométrie 3D
+
+La géométrie a été construite et paramétrée dans COMSOL, puis assemblée en deux groupes : l'ensemble mobile (rotor, roulements, paliers, platines) et la représentation fixe (socle, ressorts, amortisseurs, bâti).
+
+| Modèle 3D | Maillage |
+|---|---|
+| ![Modèle 3D](results/A_modele_3D.png) | ![Maillage](results/A_maillage.png) |
+| Gris clair : rotor. Bleu : supports. Gris foncé : représentation fixe | Tétraèdres, 76 266 éléments |
+
+| Composant | Dimensions | Choix |
+|---|---|---|
+| Arbre | Ø20 mm, longueur 330 mm, entraxe des paliers L = 300 mm | Arbre flexible du modèle de Jeffcott |
+| Disque | Ø150 × 20 mm, au milieu de l'arbre | Masse principale, porte le balourd |
+| Palier à semelle | UCP204 : H = 33,3 mm ; L = 127 mm ; J = 95 mm ; A = 38 mm ; H1 = 14 mm ; H2 = 65 mm | Cotes du catalogue Schaeffler |
+| Roulement | UC204 : d = 20 mm ; D = 47 mm ; B = 31 mm | Bague intérieure, rangée de billes, bague extérieure |
+| Platines et bâti | Platine 70 × 160 × 20 mm, bâti de guidage à fenêtre | Supports suspendus guidés |
+| Suspension | 2 ressorts hélicoïdaux + 1 amortisseur par support | Souplesse et amortissement des supports |
+
+Le logement du palier est dégagé autour de la bague intérieure : seule la bague extérieure appuie, comme sur un montage réel. Sans ce dégagement, l'arbre était encastré et la fréquence propre doublait.
+
+### 5.2 Matériaux
+
 | Composant | Matériau | Propriétés |
 |---|---|---|
 | Arbre, disque, paliers, platines | Acier | E = 210 GPa ; ν = 0,3 ; ρ = 7 850 kg/m³ |
-| Rangée de billes | Couche équivalente orthotrope | Raide en radial (20 GPa), souple en cisaillement : guide l'arbre sans l'encastrer |
+| Rangée de billes | Couche équivalente orthotrope (repère cylindrique) | E_radial = 20 GPa, cisaillement 1 000 fois plus faible : elle guide l'arbre sans l'encastrer |
 
-**Conditions aux limites et liaisons :**
-| Élément | Condition | Signification physique |
+### 5.3 Physique, liaisons et conditions aux limites
+
+Interface : **Mécanique du solide**, en domaine fréquentiel.
+
+| Élément | Condition dans COMSOL | Rôle |
 |---|---|---|
-| Socle, bâti, ressorts, amortisseurs | Fixes (représentation) | Leur effet est porté par la loi ressort-amortisseur |
-| Supports (palier + platine) | Corps rigides, rotation bloquée | Le bâti de guidage n'autorise qu'une translation |
-| Suspension | F_s = −k·u − c·u̇ en y et z, raideur axiale 10⁸ N/m | Ressorts + amortisseur sous chaque platine |
-| Roulements | Bague extérieure liée au logement, bague intérieure liée à l'arbre | Guidage radial, rotation libre, pas d'encastrement |
+| Socle, bâti, ressorts, amortisseurs | Hors physique, représentation | Leur effet est porté par la loi de suspension |
+| Supports (palier + platine + vis) | Matériau rigide, rotation bloquée | Le bâti de guidage n'autorise qu'une translation |
+| Suspension | Attache par ressort sous chaque platine : k en y et z, 10⁸ N/m en axial, amortissement c | Ressorts + amortisseur |
+| Roulements | Bague extérieure liée au logement, bague intérieure liée à l'arbre | Guidage radial, rotation libre |
 | Disque | Solidaire de l'arbre | Tourne avec l'arbre |
-| Balourd | Force volumique tournante ρ·e·Ω²·(e_y − i·e_z) sur le disque | Force centrifuge du balourd |
 
-**Hypothèses :** élasticité linéaire, petits déplacements, régime harmonique établi, effet gyroscopique négligé (disque au milieu, mode de flexion symétrique).
+### 5.4 Chargement
 
-### 2.2 Modèle éléments finis
-![Modèle 3D légendé](results/A_vue_legendee.png)
+Le balourd est appliqué comme une force volumique tournante sur le disque : $f_v = \rho\,e\,\Omega^2\,(\vec e_y - i\,\vec e_z)$. La partie imaginaire décale la composante z d'un quart de tour : la force tourne avec l'arbre.
 
-Assemblage paramétré sous COMSOL. Maillage : tétraèdres, 76 266 éléments, fins sur l'ensemble mobile, grossiers sur le socle et les ressorts.
+### 5.5 Études numériques
 
-**Études :** fréquences propres, puis réponse en fréquence de 6 000 à 12 900 tr/min.
+| Étude | Réglage | But |
+|---|---|---|
+| Fréquences propres | 10 modes, recherche autour de 20 Hz | Identifier les modes et la vitesse critique |
+| Domaine fréquentiel | 35 fréquences de 100 à 215 Hz (6 000 à 12 900 tr/min), raffinées autour de la critique | Courbe d'amplitude en fonction de la vitesse |
 
-### 2.3 Résultats du modèle obtenu
-![Animation A](results/A_rotor_Jeffcott.gif)
-
-#### Phénomènes observés sur l'animation
-Ce modèle de Jeffcott reproduit, sur un banc simple, les quatre phénomènes qui gouvernent les machines tournantes industrielles :
-
-| Phénomène | Ce qu'on voit | Explication mécanique | Valeur |
-|---|---|---|---|
-| **1. Balourd** | Le point G (centre de masse) n'est pas sur l'axe de rotation | Le centre de masse du disque est décalé de l'excentricité e ; en tournant, il crée la force centrifuge F_u = m_d·e·Ω² qui tourne avec l'arbre | e = 20 µm ; F_u = 45 N à 8 600 tr/min |
-| **2. Flexion dynamique de l'arbre** | L'arbre se cintre (rouge au milieu, bleu aux paliers) | La force de balourd fléchit l'arbre entre les deux paliers ; la flèche est maximale au disque | 70 µm au disque, 15 µm aux paliers |
-| **3. Résonance et vitesse critique** | L'amplitude explose quand la vitesse approche 9 530 tr/min (courbe ci-dessous) | Quand la fréquence de rotation égale la fréquence propre de flexion, la flèche n'est plus limitée que par l'amortissement | f₁ = 158,9 Hz ; orbite × 7,7 entre 8 600 tr/min et la critique |
-| **4. Trajectoire orbitale** | Le centre du disque décrit un cercle (encart « Orbite du disque ») | L'arbre fléchi tourne sur lui-même : son centre décrit une orbite, ici circulaire et dans le sens de rotation (précession directe) car les supports ont la même raideur en y et z | rayon 70 µm en service, 542 µm à la critique, jeu 500 µm |
-![Réponse au balourd](results/A_reponse_balourd.png)
-
-| Grandeur | Résultat COMSOL |
-|---|---|
-| 1re fréquence propre (flexion, y et z identiques) | 158,9 Hz |
-| 1re vitesse critique | 9 530 tr/min |
-| 2e fréquence propre (supports en opposition) | 330,4 Hz |
-| Orbite du disque à 8 600 tr/min | 0,070 mm (cercle, précession directe) |
-| Orbite à la résonance | **0,54 mm > j = 0,5 mm** |
-
-### 2.4 Justification analytique
-Équation du mouvement : **M·q̈ + C·q̇ + K·q = F(t)**. Le système est ramené à deux masses : le disque (m₁) porté par l'arbre (k_a), et les supports (m₂) portés par la suspension (2k).
+### 5.6 Paramètres du problème
 
 | Nom | Expression | Valeur | Description |
 |---|---|---|---|
-| I | π·d⁴ / 64 | 7,85·10⁻⁹ m⁴ | Moment quadratique de l'arbre |
-| k_J | 48·E·I / L³ | 2,93·10⁶ N/m | Raideur de Jeffcott (arbre sur appuis simples) |
+| L | donnée | 0,300 m | Entraxe des paliers |
+| d | donnée | 20 mm | Diamètre de l'arbre |
+| E | donnée | 210 GPa | Module d'Young de l'acier |
+| m_d | relevé COMSOL | 2,774 kg | Masse du disque |
+| m_a | relevé COMSOL | 0,912 kg | Masse de l'arbre et des bagues intérieures hors disque |
+| m_s | relevé COMSOL | 5,577 kg | Masse des deux supports suspendus |
+| k | donnée | 1·10⁷ N/m | Raideur radiale de suspension d'un support |
+| c | donnée | 1 000 N·s/m | Amortissement radial d'un support |
+| e | donnée | 20 µm | Excentricité du centre de masse (qualité d'équilibrage ≈ G2.5) |
+| N | donnée | 8 600 tr/min | Vitesse de service |
+| Ω | 2πN/60 | 900,6 rad/s | Vitesse angulaire de service |
+| j | donnée | 0,5 mm | Jeu radial roue/carter |
+
+## 6. Formulations mathématiques (étude A)
+
+**Équation du mouvement**
+
+$$M\ddot q + C\dot q + K q = F(t)$$
+
+M : matrice de masse (kg), C : matrice d'amortissement (N·s/m), K : matrice de raideur (N/m), q : déplacements (m), F : forces appliquées (N). C'est l'équation que COMSOL résout sur le modèle 3D.
+
+**Force de balourd**
+
+$$F_u = m_d\, e\, \Omega^2$$
+
+À 8 600 tr/min : F_u = 2,774 × 20·10⁻⁶ × 900,6² = **45,0 N**. Elle croît avec Ω² : doubler la vitesse quadruple la force.
+
+**Loi de suspension**
+
+$$F_s = -k\,u - c\,\dot u$$
+
+u : déplacement du support (m). Le ressort rappelle le support, l'amortisseur dissipe l'énergie et limite le pic de résonance.
+
+**Modèle équivalent à deux masses**
+
+| Nom | Expression | Valeur | Description |
+|---|---|---|---|
+| I | πd⁴/64 | 7,85·10⁻⁹ m⁴ | Moment quadratique de l'arbre |
+| k_J | 48EI/L³ | 2,93·10⁶ N/m | Raideur de Jeffcott sur appuis simples |
 | f_r | relevé COMSOL, supports bloqués | 181,2 Hz | Fréquence du rotor sur appuis rigides |
 | m₁ | m_d + (17/35)·m_a | 3,217 kg | Masse équivalente du disque |
 | m₂ | m_s + (18/35)·m_a | 6,046 kg | Masse équivalente des supports |
-| k_a | m₁·(2π·f_r)² | 4,17·10⁶ N/m | Raideur réelle de l'arbre (le disque et les bagues raidissent la portée) |
-| M | [m₁ 0 ; 0 m₂] | – | Matrice de masse |
-| K | [k_a −k_a ; −k_a k_a+2k] | – | Matrice de raideur |
-| f₁, f₂ | det(K − ω²·M) = 0 | **159,0 Hz ; 329,9 Hz** | Fréquences propres analytiques |
-| F_u | m_d·e·Ω² | 45,0 N | Force de balourd à 8 600 tr/min |
-| X₁ | \|(K + iΩC − Ω²M)⁻¹·F\|, C = [0 0 ; 0 2c] | **67 µm** | Orbite du disque à 8 600 tr/min |
-| X₁,max | même expression à la résonance | **530 µm** | Orbite maximale |
+| k_a | m₁(2πf_r)² | 4,17·10⁶ N/m | Raideur réelle de l'arbre, plus forte que k_J car le disque et les bagues raidissent la portée |
+
+$$M=\begin{bmatrix} m_1 & 0\\ 0 & m_2\end{bmatrix}\qquad K=\begin{bmatrix} k_a & -k_a\\ -k_a & k_a+2k\end{bmatrix}\qquad C=\begin{bmatrix} 0 & 0\\ 0 & 2c\end{bmatrix}$$
+
+**Fréquences propres**
+
+$$\det(K-\omega^2 M)=0$$
+
+**Orbite forcée du disque**
+
+$$X_1 = \left|\left(K + i\Omega C - \Omega^2 M\right)^{-1} F\right|_1 \quad\text{avec}\quad F=\begin{bmatrix}F_u\\0\end{bmatrix}$$
+
+## 7. Résultats et interprétations (étude A)
+
+### 7.1 Comparaison analytique et COMSOL
 
 | Grandeur | Analytique | COMSOL | Écart |
 |---|---|---|---|
-| f₁ | 159,0 Hz | 158,9 Hz | 0,1 % |
-| f₂ | 329,9 Hz | 330,4 Hz | 0,2 % |
+| 1re fréquence propre (flexion) | 159,0 Hz | 158,9 Hz | 0,1 % |
+| 1re vitesse critique | 9 540 tr/min | 9 530 tr/min | 0,1 % |
+| 2e fréquence propre (supports en opposition) | 329,9 Hz | 330,4 Hz | 0,2 % |
 | Orbite à 8 600 tr/min | 67 µm | 70 µm | 4,5 % |
 | Orbite à la résonance | 530 µm | 542 µm | 2,2 % |
 
-Le modèle 3D est validé.
+Les écarts restent sous 5 % : le modèle 3D est cohérent avec la théorie.
 
-### 2.5 Modèle optimisé
-**Solution retenue : arbre Ø20 → Ø23 mm.** La raideur de flexion varie en d⁴ : elle augmente de 75 % pour 32 % de masse d'arbre en plus.
+### 7.2 Réponse au balourd
 
-| Nom | Expression | Ø20 (initial) | Ø23 (optimisé) | Description |
-|---|---|---|---|---|
-| k_a | k_a,20·(23/20)⁴ | 4,17·10⁶ N/m | 7,29·10⁶ N/m | Raideur de l'arbre |
-| m₁ | m_d + (17/35)·m_a | 3,217 kg | 3,360 kg | Masse équivalente du disque |
-| f₁ | det(K − ω²·M) = 0 | 159,0 Hz | **184,1 Hz** | 1re fréquence propre |
-| N_c | 60·f₁ | 9 540 tr/min | **11 040 tr/min** | Vitesse critique |
-| Marge | (N_c − N) / N | 11 % | **28 %** | Marge sur la critique (API 684 : 15 à 20 % mini) |
-| X₁ | orbite à 8 600 tr/min | 67 µm | **20 µm** | Orbite en service |
-| X₁,max | orbite à la critique | 530 µm | **221 µm** | Orbite au passage de la critique |
-| Verdict | X₁,max < j = 500 µm | **Non conforme** | **Conforme** | Contact roue/carter |
+![Réponse au balourd](results/A_reponse_balourd.png)
 
-Ces valeurs sont calculées avec le modèle à deux masses, validé sur le cas Ø20 (écarts de 0,1 à 4,5 % avec COMSOL). Le calcul COMSOL du modèle Ø23 viendra les confirmer.
+*Amplitude du disque et du palier en fonction de la vitesse, e = 20 µm.*
+
+**Lecture technologique :**
+* À 8 600 tr/min l'orbite vaut 0,07 mm, sept fois moins que le jeu : le fonctionnement nominal est sûr.
+* La vitesse critique n'est qu'à 11 % au-dessus du service. La norme API 684 demande au moins 15 % : la conception n'est **pas conforme** à cette règle.
+* Au passage de la critique, l'orbite atteint 0,54 mm et dépasse le jeu : **un contact roue/carter devient possible**.
+* Le palier ne bouge que de 15 µm en service : la suspension filtre bien les efforts transmis au socle.
+
+**Prédiction :** l'orbite est proportionnelle à e. Si l'équilibrage se dégrade de G2.5 à G6.3 (usure, encrassement, perte d'une masselotte), e est multiplié par 2,5 environ : l'orbite en service passerait à environ 0,18 mm, et une survitesse de 10 % amènerait le contact.
+
+### 7.3 Modèle optimisé : arbre Ø23
+
+La raideur de flexion varie en d⁴ : passer de Ø20 à Ø23 la multiplie par 1,75, pour seulement 32 % de masse d'arbre en plus. Le modèle optimisé a été recalculé entièrement dans COMSOL.
+
+![Comparaison Ø20 et Ø23](results/A_comparaison_D20_D23.png)
+
+*Même échelle de couleur et même déformée : à 8 600 tr/min, le disque passe du rouge (70 µm) au vert (24 µm).*
+
+![Comparaison des réponses](results/A_comparaison_reponse.png)
+
+*La zone orange marque ±15 % autour du service : aucune vitesse critique ne doit s'y trouver.*
+
+| Grandeur | Ø20 (initial) | Ø23 (optimisé) | Gain |
+|---|---|---|---|
+| 1re fréquence propre (COMSOL) | 158,9 Hz | **180,5 Hz** | +14 % |
+| Vitesse critique | 9 530 tr/min | **10 830 tr/min** | +1 300 tr/min |
+| Marge sur la critique | 11 % | **26 %** | conforme API 684 |
+| Orbite à 8 600 tr/min | 70 µm | **24 µm** | divisée par 2,9 |
+| Orbite à la critique | 542 µm | **256 µm** | divisée par 2,1 |
+| Verdict au passage de la critique | **contact possible** | **pas de contact** | |
+
+Le modèle à deux masses prévoyait 184,1 Hz pour le Ø23 : l'écart avec COMSOL est de 2 %.
+
+**Lecture technologique :** avec l'arbre Ø23, la machine peut traverser sa critique sans toucher le carter. La marge de 26 % laisse de la place pour une survitesse ou une dérive de l'équilibrage. Ø23 n'est pas un alésage de roulement normalisé : en pratique, je retiendrais un arbre Ø25 avec des paliers UCP205, encore plus raide, à vérifier par le même calcul.
 
 ---
 
-## 3. Étape B – Interaction rotor/stator
+## 8. Étude B : interaction rotor-stator
 
-**Problématique :** quelles sont les conséquences mécaniques d'un contact entre les têtes d'aubes et le carter ?
+Question : **que subissent les aubes si l'orbite dépasse le jeu ?** Cette étude est un **scénario de contact à excentricité imposée**. L'excentricité de 0,8 mm est supérieure au jeu de 0,5 mm, comme au passage de la critique en étude A. Ce n'est pas un couplage dynamique direct avec l'étude A.
 
-### 3.1 Données d'entrée et hypothèses
+![Animation de l'étude B](results/B_rotor_stator.gif)
+
+*Roue à 6 aubes tournant à 8 600 tr/min dans son carter. Couleur : contrainte de von Mises en MPa, de 0 à Re = 880 MPa.*
+
+## 9. Construction du modèle B dans COMSOL
+
+| Modèle 3D | Maillage |
+|---|---|
+| ![Modèle 3D B](results/B_modele_3D.png) | ![Maillage B](results/B_maillage.png) |
+| Gris : roue (moyeu + 6 aubes). Bleu : carter | Tétraèdres, 31 573 éléments |
+
+| Intervention | Ce qui a été fait | Pourquoi |
+|---|---|---|
+| Géométrie | Moyeu (rayon 30 mm, alésage de rayon 10 mm), 6 aubes de 3 mm, carter annulaire (rayon intérieur 75,5 mm, extérieur 85 mm) | Roue simplifiée, jeu radial de 0,5 mm |
+| Matériaux | Roue en Ti-6Al-4V, carter en acier | Matériau typique des roues de compresseur |
+| Physique | **Dynamique explicite**, non-linéarité géométrique | La roue tourne de 129° : grande rotation, contact rapide |
+| Rotation | Déplacement imposé à l'alésage : rotation Ω + excentricité e₀ atteinte en 0,4 ms | Arbre qui tourne et décrit son orbite |
+| Vitesse initiale | Champ de vitesse de rotation sur la roue | Éviter un choc artificiel au démarrage |
+| Carter | Encastré sur sa face extérieure | Stator fixé au bâti |
+| Contact | Paire tête d'aube / alésage du carter, **méthode de pénalité** (facteur 0,01) | Le contact apparaît dès que la tête d'aube atteint le carter |
+| Résolution | Temps de 0 à 2,5 ms, sortie tous les 0,025 ms | Couvrir l'approche, le contact et la rotation |
+
 | Nom | Expression | Valeur | Description |
 |---|---|---|---|
-| N_b | donnée | 6 | Nombre d'aubes |
 | R_h | donnée | 30 mm | Rayon du moyeu |
 | R_t | donnée | 75 mm | Rayon en tête d'aube |
-| e_b | donnée | 3 mm | Épaisseur d'aube |
-| j | donnée | 0,5 mm | Jeu radial aube/carter |
-| e₀ | donnée | 0,8 mm | Excentricité imposée (> j, cas de l'étape A au passage de la critique) |
+| e₀ | donnée | 0,8 mm | Excentricité imposée |
 | N | donnée | 8 600 tr/min | Vitesse de rotation |
-| Ω | 2π·N / 60 | 900,6 rad/s | Vitesse angulaire |
+| Ω | 2πN/60 | 900,6 rad/s | Vitesse angulaire |
+| t_f | donnée | 2,5 ms | Durée simulée |
 | E | donnée | 114 GPa | Module d'Young du Ti-6Al-4V |
 | ρ | donnée | 4 430 kg/m³ | Masse volumique du Ti-6Al-4V |
 | Re | donnée | 880 MPa | Limite d'élasticité du Ti-6Al-4V |
 
-**Conditions aux limites :**
-| Élément | Condition | Signification physique |
-|---|---|---|
-| Carter | Encastrement | Stator fixé au bâti |
-| Moyeu (alésage) | Rotation imposée Ω + excentricité e₀ atteinte en 0,4 ms | Arbre qui tourne et décrit son orbite |
-| Roue | Vitesse initiale de rotation | Pas de choc au démarrage du calcul |
-| Tête d'aube / carter | Contact par pénalité | Frottement accidentel |
+## 10. Formulations mathématiques (étude B)
 
-**Physique :** dynamique explicite, non-linéarité géométrique (grande rotation), contact. Matériau élastique, durée simulée 2,5 ms.
+**Contrainte centrifuge à la base de l'aube**
 
-### 3.2 Modèle éléments finis
-![Modèle B légendé](results/B_vue_legendee.png)
+$$\sigma_c = \frac{\rho\,\Omega^2}{2}\left(R_t^2 - R_h^2\right) = \frac{4\,430 \times 900{,}6^2}{2}\left(0{,}075^2 - 0{,}030^2\right) = 8{,}5\ \text{MPa}$$
 
-Moyeu, 6 aubes et carter annulaire. Maillage : 31 573 tétraèdres.
+Elle donne le niveau de contrainte attendu avant contact.
 
-### 3.3 Résultats du modèle obtenu
-![Animation B](results/B_rotor_stator.gif)
+**Contrôle de la rotation**
 
-| Grandeur | Résultat COMSOL |
-|---|---|
-| Contrainte avant contact | 7 à 19 MPa |
-| Pics de contrainte pendant le contact | **930 à 1 190 MPa** |
-| Limite d'élasticité | 880 MPa |
+$$\theta = \Omega\,t_f = 129^\circ \qquad c_\theta = 2R_t\sin(\theta/2) = 135{,}4\ \text{mm}$$
 
-### 3.4 Justification analytique
-| Nom | Expression | Valeur | Description |
+c_θ : corde parcourue par la tête d'aube, comparée au déplacement calculé.
+
+**Critère de résistance**
+
+$$\sigma_{VM} \le R_e$$
+
+σ_VM : contrainte équivalente de von Mises. Au-delà de Re, le matériau plastifie.
+
+## 11. Résultats et interprétations (étude B)
+
+![Vue légendée de l'étude B](results/B_vue_legendee.png)
+
+| Grandeur | Analytique | COMSOL | Interprétation |
 |---|---|---|---|
-| σ_c | ρ·Ω²·(R_t² − R_h²) / 2 | 8,5 MPa | Contrainte centrifuge à la base de l'aube, avant contact |
-| t_f | donnée | 2,5 ms | Durée simulée |
-| θ | Ω·t_f | 129° | Angle parcouru pendant le calcul |
-| c_θ | 2·R_t·sin(θ/2) | 135,4 mm | Corde parcourue par la tête d'aube |
+| Contrainte avant contact | 8,5 MPa | 7 à 19 MPa | Effort centrifuge seul, amplifié par la dynamique |
+| Corde parcourue en 2,5 ms | 135,4 mm | 136,2 mm (écart 0,6 %) | La rotation imposée est correcte |
+| Pics pendant le contact | | **930 à 1 190 MPa** | Supérieurs à Re = 880 MPa |
 
-| Grandeur | Analytique | COMSOL |
-|---|---|---|
-| Contrainte avant contact | 8,5 MPa | 7 à 19 MPa (amplification dynamique) |
-| Corde parcourue | 135,4 mm | 136,2 mm (écart 0,6 %) |
+**Lecture technologique :**
+* Avant le contact, l'aube travaille à 1 à 2 % de sa limite : l'effort centrifuge seul ne pose aucun problème.
+* Pendant le contact, les pics dépassent Re de 6 à 35 % : la tête d'aube **risque une plastification locale**.
+* Le calcul est élastique : il signale le risque mais ne donne pas la déformation permanente réelle.
 
-Les pics de contact dépassent Re : **risque de plastification locale des têtes d'aubes.**
+**Prédiction industrielle :** des frottements répétés à chaque passage de la critique arrondiraient la tête d'aube, ouvriraient le jeu et feraient chuter le rendement du compresseur. À terme, ils pourraient amorcer une fissure de fatigue en pied d'aube.
 
 ---
 
-## 4. Préconisations
-| Levier | Action | Effet |
-|---|---|---|
-| Vitesse critique | Arbre Ø20 → Ø23 (modèle optimisé) | Critique à 11 040 tr/min, orbite en service ÷ 3,3 |
-| Équilibrage | Qualité G1 (e = 7 µm) | Orbite divisée par ≈ 3 (X ∝ e) |
-| Amortissement | Paliers amortis (film d'huile) | Pic de résonance réduit |
-| Jeu / carter | Revêtement abradable | En cas de contact, le revêtement s'use, pas l'aube |
-| Exploitation | Passer la critique sans s'y arrêter | Le pic n'a pas le temps de s'établir |
+## 12. Bilan technique et limites
 
-## 5. Conclusion
-- **Étape A :** en service l'orbite (0,07 mm) respecte le jeu, mais la critique n’est qu’à 11 % au-dessus ; au passage de la critique, l'orbite (0,54 mm) dépasse le jeu.
-- **Étape B :** si le contact a lieu, les pics de contrainte (930 à 1 190 MPa) dépassent la limite élastique du titane.
-- **Modèle optimisé (arbre Ø23) :** critique repoussée à 11 040 tr/min (marge 28 %), orbite de 221 µm au passage de la critique : le contact roue/carter n'est plus possible.
+| Étude | Conclusion |
+|---|---|
+| A | Service sûr (0,07 mm), mais critique trop proche (11 %) ; contact possible au passage de la critique |
+| A optimisée | Arbre Ø23 : critique à 10 830 tr/min (marge 26 %), plus de contact même à la critique |
+| B | Si le contact a lieu, les pics (930 à 1 190 MPa) dépassent Re : risque de plastification des têtes d'aubes |
 
-### Limites de l'étude
-- Matériau élastique en B : un modèle élastoplastique avec frottement est nécessaire pour chiffrer les déformations permanentes.
-- Excentricité imposée en B à partir de A, au lieu d'un couplage rotor/stator complet.
-- Effet gyroscopique non pris en compte en A (justifié pour un disque centré).
+**Autres solutions possibles :** meilleur équilibrage (qualité G1, orbite divisée par environ 3), paliers amortis, revêtement abradable dans le carter, passage rapide de la critique au démarrage.
 
-## 6. Compétences mobilisées
-Modélisation 3D paramétrée · dynamique des rotors · analyse modale et réponse en fréquence · contact en dynamique explicite · vérification analytique · COMSOL Multiphysics 2027.
+**Limites :**
+* Étude A : effet gyroscopique négligé, justifié pour un disque centré. Les ressorts et le bâti sont représentés par une loi équivalente.
+* Étude B : matériau élastique, frottement non modélisé, excentricité imposée. Un modèle élastoplastique avec frottement est nécessaire pour chiffrer la déformation permanente.
+* Résultats numériques non validés expérimentalement.
 
-## Fichiers
+## 13. Compétences mobilisées
+
+* Modélisation 3D paramétrée d'un assemblage mécanique avec composants normalisés.
+* Dynamique des rotors : balourd, vitesse critique, orbite, analyse modale, réponse en fréquence.
+* Modélisation des liaisons : roulement équivalent, suspension ressort-amortisseur, corps rigides guidés.
+* Contact en dynamique explicite avec grandes rotations.
+* Vérification analytique et optimisation chiffrée d'une conception.
+
+## 14. Environnement logiciel
+
+* COMSOL Multiphysics 2027 : Mécanique du solide, Dynamique explicite.
+* Python (NumPy, Matplotlib) : modèle analytique à deux masses et graphiques.
+
 | Fichier | Contenu |
 |---|---|
 | `scripts/E15_A_build_1_geometrie.java`, `scripts/E15_A_build_2_physique.java` | Scripts COMSOL de reconstruction de la base du modèle A |
-| `results/` | Images, animations et données de la réponse au balourd (`A_reponse.txt`) |
+| `results/A_reponse.txt`, `results/A_reponse_D23.txt` | Réponse au balourd : fréquence, amplitudes, phases (Ø20 et Ø23) |
