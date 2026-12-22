@@ -64,7 +64,24 @@ Le **rotor de Jeffcott** est le modèle de base de la dynamique des rotors : un 
 | **Résonance et vitesse critique** | L'amplitude croît fortement à l'approche de 9 530 tr/min (courbe en 7.2) | orbite multipliée par 7,7 entre 8 600 tr/min et la vitesse critique |
 | **Orbite** | Le centre du disque décrit un cercle (encart) | rayon 70 µm en service, 542 µm à la vitesse critique |
 
-**Lecture de la couleur :** le disque est uniformément rouge parce qu'il est rigide et se déplace d'un bloc de 70 µm, en haut de l'échelle de 0 à 80 µm. Le rouge indique une **amplitude de déplacement**, pas une contrainte ni une rupture.
+### 4.3 Lecture des couleurs de l'animation
+
+**Ce que représente la couleur :** l'amplitude de vibration $`\lvert \vec u \rvert`$, c'est-à-dire de combien chaque point s'écarte de sa position de repos, de 0 µm (bleu) à 80 µm (rouge). Ce n'est **ni une contrainte, ni un endommagement**.
+
+| Zone | Couleur | Amplitude | Signification mécanique | Signification technologique |
+|---|---|---|---|---|
+| Disque | Rouge uniforme | ≈ 70 µm | Le disque est beaucoup plus raide que l'arbre : il ne se déforme pas, il est **déplacé d'un bloc** par la flexion de l'arbre | C'est le point qui s'approche le plus du carter : c'est là qu'il faut comparer l'amplitude au jeu |
+| Arbre | Dégradé du rouge au bleu | 70 → 15 µm | Profil de flèche d'une poutre sur deux appuis : maximum au milieu, minimum aux paliers | L'arbre travaille en **flexion alternée** : chaque point de sa surface passe en traction puis en compression à chaque tour, ce qui le sollicite en fatigue |
+| Paliers et platines | Bleu | ≈ 15 µm | La suspension absorbe le mouvement : les supports bougent 5 fois moins que le disque | Peu d'effort transmis au socle et aux fondations : bon filtrage des vibrations |
+| Socle et bâti | Gris | 0 | Hors calcul (représentation) | |
+
+**Le rouge est-il dangereux ?** Pas en lui-même. Le rouge signifie seulement « proche du maximum de l'échelle choisie (80 µm) ». Le vrai critère est le rapport entre l'orbite et le jeu roue/carter :
+
+```math
+\frac{\lvert X_1 \rvert}{j} = \frac{70~\mu\text{m}}{500~\mu\text{m}} = 14~\%
+```
+
+À 8 600 tr/min, le disque utilise donc 14 % du jeu disponible : le fonctionnement est sûr. Avec une échelle de couleur réglée de 0 au jeu (500 µm), le même disque apparaîtrait bleu clair. En revanche, à la vitesse critique, l'orbite (542 µm) dépasserait le haut de cette échelle : c'est là que se trouve le danger.
 
 ## 5. Construction du modèle A dans COMSOL
 
@@ -255,7 +272,14 @@ La raideur de flexion varie en $`d^4`$ : passer de Ø20 à Ø23 la multiplie par
 
 ![Comparaison Ø20 et Ø23](results/A_comparaison_D20_D23.png)
 
-*Même échelle de couleur et même déformée : à 8 600 tr/min, le disque passe du rouge (70 µm) au vert (24 µm).*
+*Même échelle de couleur (0 à 80 µm) et même amplification de la déformée : à 8 600 tr/min, le disque passe du rouge (70 µm) au vert (24 µm).*
+
+**Ce que signifie le changement de couleur :**
+* **Mécaniquement :** le disque vibre 2,9 fois moins. L'arbre Ø23 est 1,75 fois plus raide en flexion, donc sa vitesse critique s'éloigne de la vitesse de service. L'amplification dynamique, c'est-à-dire le facteur entre la flèche dynamique et la flèche statique, diminue fortement. Sur un modèle simplifié à un degré de liberté, $`A = \dfrac{1}{1 - (N/N_c)^2}`$ passe de 5,4 ($`N/N_c = 0{,}90`$) à 2,7 ($`N/N_c = 0{,}79`$).
+* **Pour l'arbre :** la flexion alternée diminue, donc la sollicitation en fatigue aussi.
+* **Pour le jeu :** le disque n'utilise plus que 5 % du jeu en service (24 µm sur 500 µm), contre 14 % auparavant.
+* **Technologiquement :** les roulements et la suspension reçoivent des efforts plus faibles, ce qui allonge leur durée de vie. La machine est moins bruyante, et elle tolère mieux une dégradation de l'équilibrage avant d'atteindre une alarme vibratoire.
+* **Ce qui ne change pas :** la couleur des paliers reste bleue. Les supports étaient déjà bien isolés par la suspension.
 
 ![Comparaison des réponses](results/A_comparaison_reponse.png)
 
@@ -283,6 +307,15 @@ Question : **que subissent les aubes si l'orbite dépasse le jeu ?** Cette étud
 ![Animation de l'étude B](results/B_rotor_stator.gif)
 
 *Roue à 6 aubes tournant à 8 600 tr/min dans son carter. Couleur : contrainte de von Mises en MPa, de 0 à $`R_e = 880`$ MPa.*
+
+**Lecture des couleurs de l'animation :** ici, contrairement à l'étude A, la couleur représente une **contrainte**, donc le risque pour le matériau. Le haut de l'échelle est volontairement fixé à la limite d'élasticité $`R_e`$ : une zone rouge signifie que le matériau est à sa limite ou l'a dépassée.
+
+| Instant | Couleur | Signification mécanique | Signification technologique |
+|---|---|---|---|
+| Avant le contact | Bleu sur toute la roue | Seul l'effort centrifuge agit, 7 à 19 MPa, soit 1 à 2 % de $`R_e`$ | En fonctionnement normal, les aubes sont très peu sollicitées |
+| Au contact | Taches rouges en tête et en pied de l'aube qui frotte | Choc local : la tête d'aube est poussée et l'aube fléchit comme une poutre encastrée dans le moyeu ; pics de 930 à 1 190 MPa, supérieurs à $`R_e`$ | Plastification locale probable : la tête d'aube s'écrase, le pied d'aube devient un site d'amorçage de fissure |
+| Après le contact | Retour au bleu, avec des oscillations | L'aube vibre librement après le choc | Chaque frottement répété ajoute un cycle de fatigue |
+| Carter | Bleu avec des points vifs au contact | Le carter, plus massif, reçoit des chocs locaux | Usure ou rayure de l'alésage : c'est ce que limite un revêtement abradable |
 
 **Définitions utiles :**
 * **Rotor / stator :** le rotor est la partie qui tourne (ici la roue), le stator la partie fixe (ici le carter).
