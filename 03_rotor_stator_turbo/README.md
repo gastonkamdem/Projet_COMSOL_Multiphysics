@@ -438,9 +438,10 @@ $`\sigma_{VM}`$ : contrainte équivalente de von Mises. Au-delà de $`R_e`$, le 
 ## 14. Environnement logiciel
 
 * COMSOL Multiphysics 2027 : Mécanique du solide, Dynamique explicite.
-* Python (NumPy, Matplotlib) : modèle analytique à deux masses et graphiques.
+* Python : pilotage de COMSOL avec MPh, modèle analytique à deux masses (NumPy), graphiques et animations (Matplotlib, Pillow).
 
 | Fichier | Contenu |
 |---|---|
-| `scripts/E15_A_build_1_geometrie.java`, `scripts/E15_A_build_2_physique.java` | Scripts COMSOL de reconstruction de la base du modèle A |
+| `scripts/E15_modele_deux_masses.py` | Vérification analytique : matrices M, K, C, fréquences propres, orbite, arbre Ø20 et Ø23 |
+| `scripts/E15_A_modele_rotor.py` | Construction du modèle A dans COMSOL depuis Python (bibliothèque MPh) : paramètres, géométrie, matériaux, physique, maillage, études |
 | `results/A_reponse.txt`, `results/A_reponse_D23.txt` | Réponse au balourd : fréquence, amplitudes, phases (Ø20 et Ø23) |

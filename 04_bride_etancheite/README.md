@@ -291,5 +291,7 @@ La bride, le joint et les vis sont conformes. **Le défaut est la précharge**, 
 
 | Fichier | Contenu |
 |---|---|
+| `scripts/E02_verification_analytique.py` | Couple, précharge, serrage du joint et pression de fuite |
+| `scripts/graphes_E02.py`, `scripts/figs_E02.py`, `scripts/anim_E02.py` | Graphiques, images légendées et animation à partir des résultats COMSOL |
 | `results/E02_balayage.csv` | Précharge, pression, effort dans une vis, contrainte moyenne du joint, minimums locaux, déplacements |
 | `results/E02_profil_joint.csv` | Contrainte du joint sur sa largeur, pour les 22 calculs |
