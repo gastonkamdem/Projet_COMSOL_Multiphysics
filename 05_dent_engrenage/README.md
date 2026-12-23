@@ -54,19 +54,19 @@ Cette note doit :
 
 ### Physique du problème et conditions aux limites
 
-**Physique :** mécanique du solide 2D en déformations planes, statique, matériau élastique linéaire, avec contact entre les dentures. L'engrenage tourne en réalité ; le calcul le représente par une suite de positions, chacune résolue en statique.
+**Physique :** interface *Mécanique du solide*, 2D en déformations planes, étude *Stationnaire*, matériau élastique linéaire, avec contact entre les dentures. L'engrenage tourne en réalité ; le calcul le représente par une suite de positions, chacune résolue en statique.
 
 ![Conditions aux limites](results/E16_conditions_limites.png)
 
 **Lecture de la figure :** à gauche, la paire complète avec le sens de rotation en service ; à droite, le zoom sur la zone d'engrènement, où sont définies les surfaces de contact. Chaque couleur est une condition appliquée sur des bords précis.
 
-| Couleur | Bords | Condition dans COMSOL | Comment elle est appliquée | Sens physique |
+| Couleur | Bords | Nœud dans l'interface COMSOL | Réglages | Sens physique |
 |---|---|---|---|---|
-| Rouge | Alésage de la roue (Ø70) | Contrainte fixe | Déplacements nuls | L'arbre de la roue menée, retenu par la charge du convoyeur |
-| Orange | Alésage du pignon (Ø24) | Connecteur rigide, rotation imposée | Le bord reste indéformable et tourne d'un angle $`\varphi_P`$ autour du centre du pignon, en 6 paliers de 0,8 à 2,8 mrad | Le moteur pousse le pignon contre la roue ; le couple transmis $`M`$ est le résultat du calcul |
-| Bleu et vert | Flancs de la roue et du pignon dans la zone d'engrènement | Paire de contact, pénalité, sans frottement | Les deux surfaces ne peuvent pas s'interpénétrer ; l'effort de contact n'existe que là où elles se touchent | Transmission de l'effort de dent à dent ; le calcul trouve seul combien de dents portent la charge |
-| Gris | Autres bords | Libre | Aucun effort | Dents hors engrènement, jantes |
-| (hypothèse) | Toute la paire | Déformations planes, épaisseur $`b = 30`$ mm | Pas de déformation selon la largeur | Denture droite, large devant le module |
+| Rouge | Alésage de la roue (Ø70) | *Mécanique du solide > Contrainte fixe* | Aucun réglage : déplacements nuls | L'arbre de la roue menée, retenu par la charge du convoyeur |
+| Orange | Alésage du pignon (Ø24) | *Mécanique du solide > Connecteur rigide* | Centre de rotation : *Automatique* (centre de l'alésage) ; *Déplacement imposé* : cocher x et y, valeur 0 ; *Rotation imposée* : $`\varphi_0`$ = `phiP` | Le moteur pousse le pignon contre la roue ; le couple transmis est un résultat du calcul |
+| Bleu et vert | Flancs de la roue (source) et du pignon (destination) dans la zone d'engrènement | *Définitions > Paire de contact*, puis *Mécanique du solide > Contact* | Paire : source = flancs de la roue, destination = flancs du pignon ; Contact : méthode *Pénalité*, réglage *Automatique, souple* ; pas de frottement | Transmission de l'effort de dent à dent ; le calcul trouve seul combien de dents portent la charge |
+| Gris | Autres bords | *Libre* (par défaut) | Aucun | Dents hors engrènement, jantes |
+| (hypothèse) | Toute la paire | *Mécanique du solide*, réglages de l'interface | *Approximation 2D* : déformations planes ; *Épaisseur* : `b` = 30 mm | Denture droite, large devant le module |
 
 **Pourquoi imposer une rotation plutôt qu'un couple ?** Quand une dent entre ou sort du contact, un couple imposé fait « tomber » le pignon dans le jeu et le calcul diverge. Une petite rotation imposée garde le pignon en position ; le couple transmis $`M`$ est relevé à chaque palier :
 
@@ -74,9 +74,61 @@ Cette note doit :
 M = b \oint_{\Gamma_C} T_n \left( x\,n_y - y\,n_x \right) \mathrm{d}s
 ```
 
-avec $`T_n`$ la pression de contact, $`(n_x, n_y)`$ la normale au flanc et $`\Gamma_C`$ les flancs en contact.
+avec $`T_n`$ la pression de contact, $`(n_x, n_y)`$ la normale au flanc et $`\Gamma_C`$ les flancs du pignon en contact.
 
-**Méthode de chargement :** à chaque position, l'angle imposé au pignon est augmenté en 6 paliers ; COMSOL donne le couple transmis et la contrainte au pied à chaque palier, puis les résultats sont interpolés au couple nominal de 400 N·m (script Python). Ce pilotage en rotation est plus stable qu'un couple imposé quand les dents entrent et sortent du contact.
+### Reproduire le modèle dans l'interface COMSOL
+
+Toutes les étapes se font dans le *Constructeur de modèles* ; aucun script n'est nécessaire.
+
+**1. Paramètres** (*Définitions globales > Paramètres*)
+
+| Nom | Expression | Description |
+|---|---|---|
+| `m` | 3[mm] | Module |
+| `z1`, `z2` | 20, 40 | Nombres de dents du pignon et de la roue |
+| `b` | 30[mm] | Largeur de denture (épaisseur 2D) |
+| `da` | 0.1[mm] | Jeu ajouté à l'entraxe |
+| `a` | 90[mm]+da | Entraxe |
+| `th` | 0[deg] | Position angulaire du pignon dans l'engrènement |
+| `phiP` | 0.8e-3 | Petite rotation imposée au pignon (rad) |
+| `rcut` | 27.6[mm] (A) ; 28.5[mm] (C) | Rayon limite de la zone de pied, sous le point de contact |
+
+**2. Géométrie** (unité : mm)
+* *Polygone*, source *Table* : importer `geometrie/PA.txt` (pignon A ; `PC.txt` pour C). *Cercle* de rayon 12 centré en (0, 0), puis *Différence* : alésage du pignon.
+* *Polygone* : importer `geometrie/WA.txt` (roue A ; `WC.txt` pour C), *Déplacer* de (0, `da`), *Cercle* de rayon 35 centré en (0, `a`), puis *Différence*.
+* *Rotation* du pignon d'un angle `th` autour de (0, 0) ; *Rotation* de la roue d'un angle `-th*z1/z2` autour de (0, `a`) : les deux roues tournent ensemble, dans le rapport 2.
+* *Finaliser* : action *Constituer un assemblage* (les deux roues restent deux pièces séparées, condition pour définir un contact).
+
+**3. Matériau** : acier, $`E`$ = 210 GPa, $`\nu`$ = 0,3, sur les deux domaines.
+
+**4. Conditions aux limites** : voir le tableau ci-dessus.
+
+**5. Grandeurs à évaluer** (*Définitions*)
+* *Couplages non locaux > Intégration*, nom `iC`, sur les flancs du pignon de la paire de contact.
+* *Couplages non locaux > Maximum*, nom `mxP`, sur le domaine du pignon.
+* *Variables* : `xr = x*cos(th)+y*sin(th)`, `yr = -x*sin(th)+y*cos(th)` (coordonnées dans le repère de la dent étudiée), `rr = sqrt(x^2+y^2)`, `inT = abs(atan2(xr,yr))<pi/z1` (vaut 1 sur la dent étudiée seulement).
+
+**6. Maillage** : *Taille* globale personnalisée (maximum 2 mm, minimum 0,01 mm, croissance 1,25) ; *Taille* locale de 0,1 mm (croissance 1,3) sur les flancs et les pieds des dents en prise ; *Triangle libre*.
+
+**7. Étude** : *Stationnaire*, *Extension d'étude > Balayage auxiliaire* sur `phiP` : `0.8e-3 1.2e-3 1.6e-3 2.0e-3 2.4e-3 2.8e-3` (6 paliers), avec la continuation sur `phiP` (chaque palier part de la solution du précédent, ce qui aide le contact à converger). Pour suivre la dent, relancer l'étude pour chaque position `th` = −21°, −18,75°, … , + 13,5° (pas de 2,25°), ou ajouter un *Balayage paramétrique* sur `th`.
+
+**8. Résultats** : *Résultats > Valeurs dérivées > Évaluation globale*, avec trois expressions :
+
+| Grandeur | Expression | Unité |
+|---|---|---|
+| Couple transmis $`M`$ | `b*iC(solid.Tn*(x*solid.ny-y*solid.nx))` | N·m |
+| Contrainte au pied $`\sigma`$ | `mxP(solid.sp1*inT*(xr<0)*(rr<rcut))` | MPa |
+| Part de charge de la dent étudiée | `iC(solid.Tn*inT)/iC(solid.Tn)` | 1 |
+
+`solid.sp1` est la première contrainte principale (la traction) ; `inT` garde la dent étudiée, `xr<0` le côté du flanc qui pousse, `rr<rcut` la zone du pied.
+
+**Méthode de chargement : ramener chaque position à 400 N·m.** L'évaluation globale donne un tableau à 6 lignes ($`\varphi_P`$, $`M`$, $`\sigma`$, part de charge). On repère les deux paliers $`k`$ et $`k+1`$ qui encadrent $`M = 400`$ N·m, puis on interpole linéairement (à la main, dans Excel, ou avec un *Graphe de table* de $`\sigma`$ en fonction de $`M`$) :
+
+```math
+\sigma_{400} = \sigma_k + \left( 400 - M_k \right) \frac{\sigma_{k+1} - \sigma_k}{M_{k+1} - M_k}
+```
+
+On répète pour chaque position `th` : on obtient la courbe de la contrainte au pied pendant l'engrènement. Le script `pair_post.py` fait exactement ce calcul, mais il n'est pas nécessaire pour reproduire l'étude.
 
 ## 4. Phénomènes étudiés
 
@@ -261,6 +313,7 @@ COMSOL Multiphysics 2027 (Mécanique du solide 2D, contact, balayages paramétri
 | Fichier | Contenu |
 |---|---|
 | `scripts/gear_pair.py` | Dessin du pignon et de la roue par simulation du taillage |
+| `geometrie/PA.txt`, `WA.txt`, `PC.txt`, `WC.txt` | Contours des dentures A et C (x, y en mm), à importer dans COMSOL avec *Polygone*, source *Table* |
 | `scripts/iso6336.py` | Facteurs $`Y_F`$ et $`Y_S`$ selon ISO 6336-3, méthode B |
 | `scripts/pair_post.py` | Interpolation des résultats COMSOL au couple nominal |
 | `scripts/graphes_paire.py`, `scripts/figs_paire.py` | Graphiques et figures |

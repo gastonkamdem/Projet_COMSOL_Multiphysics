@@ -115,15 +115,15 @@ Démarche : géométrie 3D, matériaux, liaisons, serrage des vis, mise en press
 
 **Lecture de la figure :** chaque couleur est une condition appliquée sur des faces précises du secteur. Les deux vues (dessus et dessous) sont nécessaires : la précharge (rouge) et le plan du joint (vert) sont sur la face inférieure.
 
-| Couleur | Faces | Condition dans COMSOL | Comment elle est appliquée | Sens physique |
+| Couleur | Faces | Nœud dans l'interface COMSOL | Réglages | Sens physique |
 |---|---|---|---|---|
-| Bleu | 6 faces de coupe du secteur (bride, tube, joint, vis, écrou) | Symétrie | Déplacement normal à la face nul, glissement libre dans le plan | Le secteur se comporte comme s'il était entouré des 15 autres |
-| Vert | Plan médian du joint | Symétrie | Déplacement vertical nul | Remplace la bride opposée, identique |
-| Rouge | Section médiane de la vis | Déplacement imposé | Étape 1 : raccourcissement $`\delta_B`$ (− 0,106 mm cas A, − 0,212 mm cas B) ; étape 2 : la même valeur est conservée | Serrage de l'écrou, puis écrou bloqué : la vis ne peut plus se raccourcir ni s'allonger librement |
-| Orange | Paroi du tube, alésage de bride, bord intérieur du joint | Pression suiveuse $`p`$ | De 0 à 40 bar par pas de 4 bar, perpendiculaire à la face déformée | Pression de l'eau sur toutes les faces mouillées |
-| Violet | Extrémité du tube | Effort réparti axial $`\sigma_{fond}`$ | Traction $`p\,r_i^2/(r_o^2 - r_i^2)`$ sur la section du tube | Poussée de l'eau sur le fond de la ligne, qui tend à ouvrir la bride |
-| Jaune | Écrou / bride et joint / bride | Continuité (liaisons collées) | Maillages raccordés : mêmes déplacements de part et d'autre | Appui de l'écrou ; un joint en traction signalerait une ouverture |
-| Gris | Autres faces | Libre | Aucun effort | Surfaces extérieures, trou de vis avec jeu |
+| Bleu | 6 faces de coupe du secteur (bride, tube, joint, vis, écrou) | *Mécanique du solide > Symétrie* | Aucun réglage : déplacement normal nul, glissement libre dans le plan | Le secteur se comporte comme s'il était entouré des 15 autres |
+| Vert | Plan médian du joint | *Mécanique du solide > Symétrie* (2e nœud) | Aucun réglage | Remplace la bride opposée, identique |
+| Rouge | Section médiane de la vis | *Mécanique du solide > Déplacement prescrit* | Cocher seulement la direction z : $`u_z`$ = `dB` ; x et y laissés libres | Serrage de l'écrou (étape 1), puis écrou bloqué (étape 2, même `dB`) |
+| Orange | Paroi du tube, alésage de bride, bord intérieur du joint | *Mécanique du solide > Charge sur la frontière* | Type de charge : *Pression*, $`p`$ = `p` (pression suiveuse, perpendiculaire à la face déformée) | Pression de l'eau sur toutes les faces mouillées |
+| Violet | Extrémité du tube | *Mécanique du solide > Charge sur la frontière* (2e nœud) | Type : *Force par unité de surface*, composante z = `p*ri^2/(ro^2-ri^2)` | Poussée de l'eau sur le fond de la ligne, qui tend à ouvrir la bride |
+| Jaune | Écrou / bride et joint / bride | *Mécanique du solide > Continuité* | Paires d'identité créées par *Finaliser > Constituer un assemblage* : `Ecrou / bride` et `Joint / bride` | Liaisons collées : appui de l'écrou ; un joint en traction signalerait une ouverture |
+| Gris | Autres faces | *Libre* (par défaut) | Aucun | Surfaces extérieures, trou de vis avec jeu |
 
 **Pourquoi un raccourcissement imposé plutôt qu'un effort ?** Une vis serrée se comporte comme un ressort bloqué : quand la pression monte, son effort varie avec la déformation de la bride. Imposer un effort constant cacherait ce phénomène ; imposer puis bloquer le raccourcissement le reproduit, et le calcul donne directement la variation d'effort dans la vis (+ 0,3 %).
 
@@ -136,11 +136,30 @@ Démarche : géométrie 3D, matériaux, liaisons, serrage des vis, mise en press
 \sigma_{fond} = p\,\frac{r_i^2}{r_o^2 - r_i^2}
 ```
 
-### 5.5 Études numériques
+### 5.5 Études numériques et reproduction dans l'interface COMSOL
 
-| Étude | Réglage | But |
+**Géométrie** (*Géométrie 1*, unité mm) : profil de la bride, du tube et de la soudure dessiné dans un *Plan de travail*, puis *Révolution* de 22,5° autour de l'axe du tube ; même méthode pour le joint ; vis et écrou par deux *Cylindres* réunis (*Union*), puis coupés par un *Bloc* (*Intersection*) pour ne garder que la demi-vis du secteur. *Finaliser* : *Constituer un assemblage*, pour créer les paires d'identité écrou / bride et joint / bride.
+
+**Maillage** : *Tétraèdres libres* ; *Taille* globale maximum 5 mm ; *Tailles* locales : 1,2 mm sur le joint, 2 mm sur la vis, 1,5 mm sur la face d'appui du joint.
+
+| Étude | Réglage dans l'interface | But |
 |---|---|---|
-| Stationnaire, balayage | 2 précharges × 11 pressions (0 à 40 bar par pas de 4) | Contrainte du joint, effort dans les vis, rotation de bride |
+| Étude 1 : serrage | *Stationnaire*, *Balayage auxiliaire* sur `dB` : −0,01 et −0,02 mm | Mesurer la raideur de l'assemblage : effort dans la vis pour un raccourcissement connu |
+| Étude 2 : mise en pression | *Stationnaire*, *Balayage auxiliaire* sur `dB` et `p`, type *Combinaison spécifiée* : `dB` = −0,1058 mm (cas A) puis −0,2117 mm (cas B), chacun avec `p` = 0, 4, … , 40 bar | Contrainte du joint, effort dans les vis, rotation de bride (22 calculs) |
+
+**Réglage de la précharge sans script :** l'assemblage reste élastique, l'effort dans la vis est donc proportionnel au raccourcissement. Avec l'étude 1, on lit l'effort $`F_1`$ obtenu pour $`\delta_1 = -0{,}01`$ mm, puis :
+
+```math
+\delta_B = \delta_1 \, \frac{F_{cible}}{F_1}
+```
+
+**Grandeurs relevées** (*Résultats > Valeurs dérivées*) :
+
+| Grandeur | Nœud | Sélection | Expression |
+|---|---|---|---|
+| Effort dans une vis $`F_B`$ | *Intégration surfacique* | Section médiane de la vis | `2*solid.sz` (le secteur ne contient qu'une demi-vis) |
+| Serrage moyen du joint $`Q`$ | *Moyenne surfacique* | Plan médian du joint | `-solid.sz` |
+| Pression de fuite | lecture du tableau $`Q(p)`$ | | pression pour laquelle $`Q = Q_{S,min}`$ = 15 MPa, par interpolation linéaire entre deux pressions |
 
 ### 5.6 Paramètres du problème
 
