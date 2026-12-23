@@ -1,6 +1,6 @@
 # Note de calcul : un circuit hydraulique chauffe et perd de la pression (E12)
 
-**Logiciel :** COMSOL Multiphysics 2027, module CFD (écoulement turbulent k-ε, 3D)
+**Logiciel :** COMSOL Multiphysics 2027, module CFD (*Computational Fluid Dynamics*, mécanique des fluides numérique : écoulement turbulent k-ε, 3D, stationnaire). Présentation de la CFD et de son intérêt : [README de la catégorie](../README.md)
 **Domaine :** hydraulique industrielle, pertes de charge, échauffement de l'huile
 
 ## 1. Objet

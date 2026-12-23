@@ -26,7 +26,9 @@ Simulations par éléments finis réalisées sous COMSOL Multiphysics, chacune p
 |---|---|---|
 | [E16 : dent d'engrenage](3_Fatigue_et_transmissions/E16_dent_engrenage) | Une dent casse au pied | Paire pignon / roue avec contact, partage de charge, ISO 6336 ; sécurité en fatigue de 1,18 à 1,66 |
 
-### 4. Mécanique des fluides (CFD)
+### 4. Mécanique des fluides numérique (CFD)
+
+**CFD** : *Computational Fluid Dynamics*, en français **mécanique des fluides numérique (MFN)** : le volume de fluide est maillé et le logiciel résout les équations de Navier-Stokes pour obtenir en chaque point la vitesse, la pression et la température. Intérêt industriel : voir et chiffrer ce qui se passe à l'intérieur des conduites et des machines (décollements, pertes de charge, échauffement, cavitation, mélange) et comparer des solutions sans prototype. Définitions, intérêt et programme de la campagne : [4_Mecanique_des_fluides_CFD](4_Mecanique_des_fluides_CFD).
 
 | Étude | Problème industriel | Ce qui est démontré |
 |---|---|---|
