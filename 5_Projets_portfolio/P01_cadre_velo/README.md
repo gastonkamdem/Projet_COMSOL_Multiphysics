@@ -120,7 +120,7 @@ COMSOL donne **1221 N** (écart 4 %) : l'encastrement des pattes arrière repren
 
 ## 6. Vérification problème / solution, toutes choses égales par ailleurs
 
-Mêmes tubes, même aluminium, mêmes efforts, mêmes appuis, même taille de maillage. Seuls changent la position des haubans (± 16 → ± 9 mm) et le manchon (+ 2,5 mm sur 85 mm, environ 25 g).
+Mêmes tubes, même aluminium, mêmes efforts, mêmes appuis, même taille de maillage. Seuls changent la position des haubans (± 16 → ± 9 mm) et le manchon (+ 2,5 mm sur 85 mm, environ 60 g).
 
 ## 7. Préconisations
 
@@ -131,7 +131,7 @@ Mêmes tubes, même aluminium, mêmes efforts, mêmes appuis, même taille de ma
 
 ## 8. Conclusion
 
-Le cadre ne casse pas parce qu'il est trop léger, mais à cause d'un **détail de raccord** : des haubans soudés tangents au tube de selle. Le calcul 3D complet le localise, et un recentrage de 7 mm avec un manchon de 25 g fait passer la sécurité de 0,39 à 1,21. Limites : pas de calcul de fatigue ni de modes propres dans cette version, soudures supposées parfaites.
+Le cadre ne casse pas parce qu'il est trop léger, mais à cause d'un **détail de raccord** : des haubans soudés tangents au tube de selle. Le calcul 3D complet le localise, et un recentrage de 7 mm avec un manchon de 60 g fait passer la sécurité de 0,39 à 1,21. Limites : pas de calcul de fatigue ni de modes propres dans cette version, soudures supposées parfaites.
 
 ---
 
