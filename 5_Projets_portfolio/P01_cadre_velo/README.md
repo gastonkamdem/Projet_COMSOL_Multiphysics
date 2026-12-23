@@ -1,62 +1,48 @@
-# P01 : cadre de vélo en aluminium 6061-T6, résistance et dimensionnement
+# P01 : cadre de vélo en aluminium qui fissure au nœud de selle
 
-> **Problème.** Un cadre de vélo en tubes d'aluminium soudés fissure au **nœud de selle**, là où les haubans rejoignent le tube de selle. Le calcul COMSOL du cadre complet montre pourquoi : les haubans sont soudés **en bord** du tube de selle, presque tangents. La soudure porte sur une arête vive et la contrainte y dépasse la limite d'élasticité : coefficient de sécurité **0,39**.
->
-> **Solution.** Même cadre, mêmes tubes, mêmes efforts : les haubans sont recentrés de 7 mm pour pénétrer franchement le tube de selle, et un manchon de renfort de 2,5 mm est ajouté au nœud de selle. La contrainte maximale passe de 707 à **228 MPa** : sécurité **1,21**.
+## Le contexte
 
-## La solution adoptée, avant les résultats
+Un fabricant de vélos de ville reçoit des cadres en garantie : **tous fissurent au même endroit**, là où les haubans arrière rejoignent le tube de selle. Le bureau d'études doit expliquer la casse et corriger le cadre **sans l'alourdir ni changer les tubes**, déjà achetés en série.
+
+## La problématique
+
+> **Pourquoi un cadre bien dimensionné casse-t-il quand même, et quelle modification minimale le rend sûr ?**
+
+## Pourquoi ce projet est intéressant
+
+- Il montre qu'une pièce casse souvent à cause d'un **détail de raccord** (ici une soudure presque tangente), pas d'une section trop faible.
+- La démarche (calcul du cadre complet, repérage de la zone critique, correction locale, contre-calcul) est celle de tout bureau d'études en structure soudée : châssis, potences, garde-corps, cadres de machines.
+
+## Ce qui a été modifié
 
 ![Ce qui change](results/P01_ce_qui_change.png)
 
-Seul le nœud de selle change : position des haubans et manchon de renfort. Tubes, diamètres, épaisseurs, aluminium, efforts et appuis sont identiques.
+Seul le nœud de selle change : les haubans sont recentrés et un manchon de renfort de 60 g est ajouté.
 
 ## Le résultat
 
 ![Problème et solution](results/P01_probleme_solution.png)
 
----
+| | Problème | Solution |
+|---|---|---|
+| Nœud de selle | dépasse la limite de l'aluminium (sécurité 0,39) | sous la limite (sécurité 1,21) |
 
-## 1. Objet
-
-Vérifier la résistance d'un cadre de vélo de ville sous un cas de charge documenté, localiser la zone critique et la corriger sans alourdir le cadre.
-
-## 2. Données et hypothèses
-
-| Grandeur | Notation | Valeur | Source / statut |
-|---|---|---|---|
-| Module d'Young, Poisson, masse volumique | $E,\ \nu,\ \rho$ | 68,9 GPa ; 0,33 ; 2700 kg/m³ | 6061-T6, ASM Handbook |
-| Limite d'élasticité | $R_e$ | 276 MPa | 6061-T6, ASM Handbook (hors zone affectée par la soudure) |
-| Tube de direction, supérieur, diagonal, de selle | Ø × e | 44 × 2,0 ; 38 × 1,4 ; 40 × 1,4 ; 31,8 × 1,5 mm | hypothèse (cadre de ville) |
-| Bases, haubans | Ø × e | 22 × 1,4 ; 16 × 1,2 mm | hypothèse |
-| Effort sur la selle | $F_s$ | 1200 N | hypothèse : cycliste 100 kg, coefficient dynamique 1,2 |
-| Effort au pédalier | $F_p$ | 1100 N | ordre de grandeur de l'essai de pédalage ISO 4210-6 |
-| Effort au guidon | $F_h$ | 400 N | hypothèse |
-
-Hypothèses : comportement élastique linéaire ; soudures parfaites (pas d'abattement de la zone affectée thermiquement, qui ramène en réalité le 6061 vers 110 MPa sans retraitement) ; efforts verticaux statiques.
-
-## 3. Modèle
-
-### 3.1 Géométrie et maillage
-
-Cadre complet en **volumes 3D** : chaque tube est un cylindre creux ; l'union des cylindres extérieurs moins l'union des cylindres intérieurs donne des tubes soudés bout à bout, ouverts l'un dans l'autre comme un vrai cadre.
-
-![Déformée et maillage](results/P01_deformee_maillage.png)
-
-*Maillage : environ 280 000 tétraèdres, taille maxi 6 mm, mini 0,7 mm.*
-
-### 3.2 Physique du problème et conditions aux limites
+## 1. Le modèle en un coup d'œil
 
 ![Conditions aux limites](results/P01_conditions_limites.png)
 
-| Condition | Où | Pourquoi |
-|---|---|---|
-| ① Encastrement | faces extérieures des deux pattes arrière | l'axe de roue serré bloque les pattes |
-| ② Appui de la fourche | bas du tube de direction : vertical et latéral bloqués, libre dans l'axe du vélo | la roue avant porte le cadre sans l'empêcher de s'allonger |
-| ③ Selle | haut du tube de selle | 1200 N vers le bas |
-| ④ Guidon | haut du tube de direction | 400 N vers le bas |
-| ⑤ Pédalier | deux faces du boîtier | 550 N vers le bas de chaque côté |
+| Ce qu'on représente | Comment, dans COMSOL |
+|---|---|
+| Le cadre soudé | tubes creux en volume 3D, réunis par Union / Différence |
+| L'axe de la roue arrière | Encastrement des pattes arrière |
+| La roue avant | Déplacement imposé (vertical et latéral) en bas du tube de direction |
+| Le cycliste | Charges sur la selle, le guidon et le pédalier |
 
-### 3.3 Reproduire le modèle dans COMSOL, clic par clic
+![Déformée et maillage](results/P01_deformee_maillage.png)
+
+Paramètres à charger : [parametres.txt](comsol/parametres.txt).
+
+## 2. Refaire l'étude dans COMSOL, clic par clic
 
 Le fichier à charger est [comsol/parametres.txt](comsol/parametres.txt).
 
@@ -91,48 +77,18 @@ Le fichier à charger est [comsol/parametres.txt](comsol/parametres.txt).
 7. **Étude** › Calculer.
 8. **Résultats** : Surface `solid.mises` (MPa, plage 0 à 200, table Rainbow) ; Surface `solid.disp` avec **Déformation** ; Valeurs dérivées › Intégration sur surface `solid.RFz` sur l'appui de fourche pour la réaction.
 
-## 4. Résultats commentés
 
-**Concentration de contrainte** : augmentation locale de la contrainte là où la géométrie change brusquement (angle vif, raccord tangent) ; l'effort, qui contourne l'obstacle, se resserre sur une petite surface.
+## 3. Vérifier son résultat
 
-| Grandeur | Problème | Solution |
-|---|---|---|
-| von Mises maxi | **707 MPa** (pied des haubans) | **228 MPa** |
-| Coefficient de sécurité $n = R_e/\sigma_{VM,\max}$ | 0,39 | 1,21 |
-| Déplacement maxi | 0,32 mm | 0,33 mm |
-| Réaction sur la fourche | 1221 N | 1222 N |
+Contrôler que la somme des réactions aux appuis égale la somme des efforts appliqués (Valeurs dérivées › Intégration sur surface de `solid.RFz`). La réaction à l'avant calculée à la main par l'équilibre des moments donne 1 269 N ; COMSOL 1 221 N : l'écart de 4 % vient de l'encastrement arrière.
 
-- **Tubes courants** : moins de 75 MPa partout ; les tubes ne sont pas sous-dimensionnés.
-- **Nœud de selle, problème** : les haubans (Ø16) sont décalés de 16 mm de l'axe d'un tube de 15,9 mm de rayon : ils ne font que l'effleurer. La soudure porte sur une ligne, l'effort des haubans passe par une arête vive : pic de 707 MPa. Ce pic dépend de la finesse du maillage (singularité géométrique), mais plusieurs nœuds dépassent 230 MPa : la zone plastifie et fissure en fatigue, exactement là où les cadres réels cassent.
-- **Solution** : recentrés, les haubans pénètrent le tube et la soudure fait le tour d'une vraie intersection ; le manchon double l'épaisseur locale. L'effort se répartit : 228 MPa, sous $R_e$.
-- **Rigidité** : la flèche maxi reste 0,3 mm sous 2700 N (+ 0,01 mm avec la solution, négligeable) : le cadre est raide, le problème est purement local.
+## 4. À retenir pour le bureau d'études
 
-## 5. Justification analytique
-
-Le cadre repose sur l'axe arrière ($x$ = −404 mm) et l'appui de fourche ($x$ = 431,4 mm), soit un empattement de calcul $L$ = 835,4 mm. Équilibre des moments autour de l'axe arrière :
-
-$$
-R_{av} = \frac{F_s\,(x_s + 404) + F_p\,(x_p + 404) + F_h\,(x_h + 404)}{L}
-= \frac{1200 \times 251 + 1100 \times 404 + 400 \times 789}{835{,}4} = 1269\ \text{N}
-$$
-
-COMSOL donne **1221 N** (écart 4 %) : l'encastrement des pattes arrière reprend un petit moment que l'appui ponctuel du calcul manuel ignore. La somme des réactions vaut 2700 N, la somme des efforts appliqués : **le modèle est en équilibre**.
-
-## 6. Vérification problème / solution, toutes choses égales par ailleurs
-
-Mêmes tubes, même aluminium, mêmes efforts, mêmes appuis, même taille de maillage. Seuls changent la position des haubans (± 16 → ± 9 mm) et le manchon (+ 2,5 mm sur 85 mm, environ 60 g).
-
-## 7. Préconisations
-
-1. **Nœud de selle** : les haubans doivent pénétrer le tube de selle d'au moins un tiers de leur diamètre ; jamais de raccord tangent.
-2. **Renfort local** : manchon ou gousset au nœud de selle, là où se rejoignent tube supérieur, tube de selle et haubans.
-3. **Soudure du 6061** : la zone affectée thermiquement perd plus de la moitié de sa résistance ; prévoir une remise en solution et un revenu T6 après soudage, ou dimensionner avec $R_e$ ≈ 110 MPa.
-4. **Contrôle** : essai de fatigue ISO 4210-6 (pédalage et effort horizontal) sur prototype, puis ressuage du nœud de selle.
-
-## 8. Conclusion
-
-Le cadre ne casse pas parce qu'il est trop léger, mais à cause d'un **détail de raccord** : des haubans soudés tangents au tube de selle. Le calcul 3D complet le localise, et un recentrage de 7 mm avec un manchon de 60 g fait passer la sécurité de 0,39 à 1,21. Limites : pas de calcul de fatigue ni de modes propres dans cette version, soudures supposées parfaites.
+1. Jamais de raccord **tangent** : les haubans doivent pénétrer le tube de selle d'au moins un tiers de leur diamètre.
+2. Un **renfort local** (manchon, gousset) au nœud le plus chargé coûte quelques dizaines de grammes.
+3. La soudure fait perdre au 6061-T6 plus de la moitié de sa résistance : prévoir un traitement thermique après soudage ou en tenir compte.
+4. Valider par l'**essai de fatigue** normalisé ISO 4210-6, puis contrôle par ressuage du nœud de selle.
 
 ---
 
-**Fichiers.** Modèles COMSOL : `P01_probleme.mph`, `P01_solution.mph`. Figures : [scripts/P01_figures.py](scripts/P01_figures.py), à partir des images exportées de COMSOL.
+Modèles `P01_probleme.mph` et `P01_solution.mph` (non versionnés) ; figures : [scripts/P01_figures.py](scripts/P01_figures.py).
