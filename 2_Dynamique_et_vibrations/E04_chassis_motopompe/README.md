@@ -20,6 +20,32 @@ Seules les pièces vertes sont ajoutées : 4 traverses sous les pattes du moteur
 
 ---
 
+## Et si le châssis était une plaque pleine ? Influence de la structure et du matériau
+
+Question naturelle : pourquoi ne pas poser la machine sur une **plaque pleine** (bloc extrudé de 1 600 × 700 × 160 mm) plutôt que sur un châssis creux ? Les trois structures ont été calculées dans COMSOL avec trois matériaux, toujours avec la même machine, la même vitesse de service, le même balourd et les mêmes 4 ancrages.
+
+![Variantes](results/E04_variantes.png)
+
+| Structure | Matériau | 1er mode (Hz) | Vibration à 1 620 tr/min (mm/s) | Masse (kg) |
+|---|---|---|---|---|
+| creux sans traverses | acier | **27,0** (= vitesse) | **48** (zone D) | 152 |
+| creux en treillis | acier | 124 | 0,05 | 207 |
+| plaque pleine | acier | 217 | 0,003 | 1 321 |
+| creux sans traverses | fonte | 19,6 | 2,6 | 139 |
+| creux en treillis | fonte | 91 | 0,11 | 190 |
+| plaque pleine | fonte | 163 | 0,005 | 1 212 |
+| creux sans traverses | aluminium | 16,0 | 1,9 | 52 |
+| creux en treillis | aluminium | 75 | 0,18 | 71 |
+| plaque pleine | aluminium | 181 | 0,008 | 454 |
+
+Lecture technologique :
+
+- **La plaque pleine marche, mais coûte cher en matière** : 1,3 t d'acier, plus de six fois la masse du châssis en treillis, pour un gain de vibration (0,05 → 0,003 mm/s) que personne ne mesurera : les deux sont en zone A.
+- **Le treillis fait l'essentiel du travail** : ce qui compte n'est pas la quantité de matière mais **où** elle est. Les traverses mettent la matière sous les pattes, sur le chemin des efforts ; la tôle ne fléchit plus.
+- **Le matériau change la fréquence propre**, car $f \propto \sqrt{E/\rho}$ pour la structure seule. En châssis creux, la fonte (19,6 Hz) et l'aluminium (16 Hz) semblent vibrer moins que l'acier à 27 Hz, mais seulement parce que leur résonance est **en dessous** de la vitesse de service : la machine la traverse à chaque démarrage et à chaque arrêt. Ce n'est pas une solution.
+- **La fonte** amortit mieux que l'acier en réalité (graphite lamellaire), ce qui en fait le matériau classique des bâtis de machines-outils ; ce calcul garde le même amortissement pour tous les matériaux, toutes choses égales par ailleurs.
+- **Choix industriel** : châssis mécanosoudé **acier en treillis** ; si l'on veut encore plus de rigidité, on remplit le châssis de mortier sans retrait (grout) après pose, ce qui donne la raideur d'une plaque pleine sans en payer la matière.
+
 ## 1. Objet
 
 Expliquer pourquoi le châssis vibre à la vitesse de service, et dimensionner une modification **de la structure seule** (la machine et sa vitesse sont imposées par le constructeur) qui supprime la résonance.
