@@ -10,7 +10,7 @@ from PIL import Image
 src, img, out = sys.argv[1:4]
 K = 1.25 * 1.10 * 1.20
 LIM = 1000 / (1.5 * K)
-COL = {"A": "#257de0", "C": "#f47230"}
+COL = {"A": "#c0392b", "C": "#1e8449"}   # rouge : avant (problème), vert : après (solution)
 LAB = {"A": "A : denture d'origine", "C": "C : denture optimisée"}
 plt.rcParams.update({"font.size": 11, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.edgecolor": "#bbbbbb", "text.color": "#2b2b2b", "axes.labelcolor": "#2b2b2b"})

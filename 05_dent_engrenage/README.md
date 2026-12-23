@@ -1,288 +1,240 @@
-# E16 : Une dent d'engrenage casse au pied
+# Note de calcul : dent d'engrenage cassée au pied (E16)
 
 **Logiciel :** COMSOL Multiphysics 2027 (Mécanique du solide 2D, contact), exploité avec Python
 **Domaine :** transmissions de puissance, engrenages, fatigue
 
-## 1. Présentation du projet
+## 1. Objet
 
-Le pignon d'un réducteur de convoyeur perd une dent après quelques mois de service. La cassure part toujours du même endroit : le raccordement au pied de la dent, du côté du flanc qui pousse. J'ai modélisé **la paire complète d'engrenages**, pignon et roue, avec le contact réel entre les dents, et j'ai fait tourner l'engrenage pas à pas pour suivre une dent pendant tout son passage dans la zone d'engrènement. Deux dentures sont comparées : la denture d'origine et une denture optimisée.
+Le pignon d'un réducteur de convoyeur perd une dent après quelques mois de service. La cassure part toujours du même endroit : le raccordement au pied de la dent, du côté du flanc qui pousse.
 
-## 2. Contexte et applications industrielles
+Cette note doit :
+* expliquer pourquoi la dent casse au pied et à quel moment de la rotation elle souffre le plus ;
+* vérifier la tenue en fatigue de la denture d'origine ;
+* proposer une denture qui tient, sans changer le réducteur (même entraxe, mêmes arbres).
 
 | Secteur | Engrenages concernés | Enjeu |
 |---|---|---|
 | Manutention, mines | Réducteurs de convoyeurs, broyeurs | Chocs au démarrage, arrêts coûteux |
 | Éolien | Multiplicateurs | Fatigue à très grand nombre de cycles |
 | Automobile | Boîtes de vitesses | Masse minimale, durée de vie garantie |
-| Machines-outils, robots | Réducteurs de précision | Pas de rupture admise |
 
-La rupture au pied de dent est, avec l'écaillage des flancs, l'un des deux grands modes de défaillance des engrenages. La norme ISO 6336-3 fixe son calcul.
+## 2. Données d'entrée et hypothèses
 
-## 3. Objectifs et démarche
+- **Chargement :** couple de 400 N·m sur le pignon (moteur de 60 kW à 1 450 tr/min).
+- **Sens de rotation :** le **pignon moteur** (20 dents, en bas sur les figures) tourne dans le **sens trigonométrique** ; il entraîne la **roue menée** (40 dents, en haut), qui tourne dans le **sens horaire**. Au point de contact, les deux dentures défilent dans le même sens (vers la gauche des images). Ce sens fixe le flanc qui pousse, donc le côté du pied de dent qui est tendu.
+- **Conditions aux limites :** alésage de la roue bloqué (il représente la charge entraînée) ; alésage du pignon rigide, tourné d'un petit angle imposé.
+- **Matériau :** acier 18CrNiMo7-6 cémenté-trempé, $`E = 210`$ GPa, $`\nu = 0{,}3`$, limite de fatigue en pied $`\sigma_{F,lim} = 500`$ MPa (ISO 6336-5, qualité MQ).
+- **Comportement :** élastique linéaire, déformations planes (denture droite de 30 mm de large), contact sans frottement, calcul statique à chaque position.
+- **Critère de dimensionnement :** coefficient de sécurité en fatigue de flexion $`S_F \geq 1{,}5`$ (ISO 6336-3), soit une contrainte au pied admissible de **404 MPa**.
 
-| Question | Réponse cherchée |
-|---|---|
-| Pourquoi la dent casse-t-elle au pied ? | Niveau et position de la contrainte maximale |
-| À quel moment de la rotation la dent souffre-t-elle le plus ? | Partage réel de la charge entre les dents |
-| Comment l'éviter sans changer le réducteur ? | Denture optimisée, chiffrée et vérifiée |
+## 3. Modèle éléments finis
 
-Démarche : dessin des dentures par simulation du taillage, modèle de la paire complète avec contact, rotation pas à pas, vérification ISO 6336, comparaison des deux dentures.
-
----
-
-## 4. Le phénomène simulé
-
-### 4.1 Denture d'origine
-
-![Engrènement, denture d'origine](results/E16_engrenement_A.gif)
-
-### 4.2 Denture optimisée
-
-![Engrènement, denture optimisée](results/E16_engrenement_C.gif)
-
-### 4.3 Comparaison avant / après
-
-![Comparaison avant et après](results/E16_comparaison_avant_apres.gif)
-
-*Même pignon, même couple, même instant de l'engrènement : à gauche la denture d'origine (problème), à droite la denture optimisée (solution). En bas, les deux courbes de contrainte au pied ; les cercles suivent l'instant affiché.*
-
-**Ce que montre la comparaison :** au moment où la dent est seule en prise, la tache au pied passe du rouge (516 MPa) au jaune-vert (366 MPa). La courbe verte reste sous la limite admissible pendant tout l'engrènement, la rouge la dépasse : la sécurité en fatigue passe de 1,18 (rupture probable) à 1,66 (conforme).
-
-**Comment lire les animations :**
-1. **À gauche, la paire complète.** Le pignon (20 dents, en bas) est entraîné par le moteur ; il fait tourner la roue (40 dents, en haut). Le cercle rouge suit **la dent étudiée** pendant qu'elle traverse la zone d'engrènement.
-2. **À droite, le zoom sur cette dent.** On voit sa forme, les dents de la roue qui appuient sur elle, et le **pied de la dent**, là où la fissure démarre.
-3. **Sous les images, l'étape de l'engrènement.** Selon l'instant, la dent partage l'effort avec sa voisine (deux dents en prise) ou le porte presque seule (une seule dent en prise).
-4. **En bas, le graphe.** Il trace la contrainte au pied de la dent étudiée au fil de la rotation ; le cercle rouge indique l'instant affiché. La ligne pointillée est la limite admissible.
-
-À comparer entre les deux animations : la couleur au pied de la dent quand elle est seule en prise (rouge pour la denture d'origine, jaune-vert pour la denture optimisée) et la hauteur du pic sur le graphe.
-
-### 4.4 Définitions
-
-**Engrènement et rapport de conduite.** Pendant la rotation, le point de contact entre deux dents glisse du pied vers la tête de la dent du pignon. Le rapport de conduite $`\varepsilon_\alpha`$ indique combien de paires de dents sont en prise en moyenne. Ici $`\varepsilon_\alpha = 1{,}64`$ : la charge est partagée entre deux dents la plupart du temps, mais **une seule dent porte tout l'effort** pendant une partie du passage.
-
-**Flexion de la dent.** La dent se comporte comme une petite poutre encastrée dans la jante. L'effort de la roue la fait fléchir : son pied est tendu du côté du flanc qui pousse et comprimé de l'autre côté.
-
-**Concentration de contrainte.** Au raccordement entre le flanc et le fond de dent, la forme change brusquement. La contrainte y est bien plus forte que la contrainte de flexion « moyenne » : plus l'arrondi de ce raccordement est serré, plus le pic est élevé.
-
-**Fatigue.** Chaque dent est chargée une fois par tour : à 1 450 tr/min, cela fait 2 millions de cycles par jour. Une contrainte trop forte, même inférieure à la limite élastique, finit par amorcer une fissure au point le plus tendu. La fissure progresse ensuite un peu à chaque tour, jusqu'à la rupture de la dent.
-
-**Déport de denture.** Lors du taillage, on peut éloigner l'outil du centre du pignon (déport $`x > 0`$). La dent obtenue est plus épaisse au pied. On donne à la roue le déport opposé ($`-x`$) pour garder le même entraxe.
-
-**Grenaillage de précontrainte.** C'est un traitement de surface : on projette à grande vitesse de petites billes d'acier sur le pied de dent. Chaque bille tasse le métal en surface, qui reste ensuite comprimé. Une fissure de fatigue a besoin de traction pour s'ouvrir : cette compression permanente retarde son départ. C'est un renfort supplémentaire courant sur les engrenages, les ressorts et les arbres.
-
-### 4.5 Phénomènes observés sur le modèle simulé
-
-| Phénomène | Ce qu'on voit | Valeur calculée (denture d'origine) |
-|---|---|---|
-| **Partage de charge** | La dent porte d'abord 40 à 57 % de l'effort, puis 100 % quand sa voisine quitte le contact | Calculé par le contact, pas imposé |
-| **Flexion de la dent** | La contrainte au pied monte quand la dent devient seule en prise | De 260 à 516 MPa |
-| **Concentration de contrainte** | Tache rouge au raccordement, côté flanc qui pousse | Pic de 516 MPa |
-| **Effet de l'optimisation** | Tache jaune-vert, plus diffuse, sur la denture optimisée | 366 MPa, soit − 29 % |
-
-### 4.6 Lecture des couleurs
-
-**Ce que représente la couleur :** la première contrainte principale, c'est-à-dire la **traction** maximale en chaque point, de 0 (bleu) à 500 MPa (rouge), au couple nominal de 400 N·m. C'est la grandeur qui ouvre une fissure de fatigue.
-
-| Zone | Couleur | Signification mécanique | Signification technologique |
-|---|---|---|---|
-| Pied du pignon, côté flanc qui pousse | Rouge (A), jaune-vert (C) | Pied tendu par la flexion, amplifié par la concentration de contrainte | **Lieu d'amorçage de la fissure** : c'est là que la dent casse |
-| Point de contact entre les dents | Petite tache bleu foncé | Contact localement comprimé | Le contact use le flanc (autre mode de défaillance), il ne casse pas la dent |
-| Pied de la dent de la roue | Jaune | La roue fléchit aussi | Moins critique : avec 40 dents, la dent de la roue est plus épaisse au pied que celle du pignon |
-| Jantes et moyeux | Bleu foncé | Peu sollicités | Pas de risque |
-
-**Le rouge veut-il dire rupture immédiate ?** Non. 516 MPa reste loin de la limite élastique d'un acier cémenté (environ 800 à 1 000 MPa à cœur, davantage en surface). Le danger est la **répétition** : des millions de cycles à ce niveau suffisent à amorcer une fissure. Le critère est donc le coefficient de sécurité en fatigue $`S_F`$.
-
-## 5. Construction du modèle dans COMSOL
-
-### 5.1 Géométrie : dentures dessinées par simulation du taillage
-
-Les dentures sont **dessinées par programme** (script Python) : un outil en forme de crémaillère normalisée roule sur la pièce et enlève la matière, exactement comme en atelier. On obtient la forme réelle de la dent, y compris l'arrondi du pied, qui décide de la contrainte. Le contour est ensuite importé dans COMSOL.
-
-| Paire complète | Profils comparés |
+| Paire complète et sens de rotation | Profils des deux dentures |
 |---|---|
 | ![Paire complète](results/E16_paire_vue.png) | ![Profils](results/E16_profils.png) |
-| Pignon 20 dents et roue 40 dents, avec moyeux | Denture d'origine (A) et denture optimisée (C) |
+| Pignon 20 dents (sens trigonométrique) et roue 40 dents (sens horaire) | Denture d'origine A (rouge) et denture optimisée C (vert) |
+
+**Lecture de la paire complète :** les deux roues sont modélisées en entier, avec leurs moyeux. Les flèches donnent le sens de rotation de chacune. Toute la denture est bleu foncé (peu chargée) sauf au point d'engrènement : seules les deux ou trois dents en prise travaillent à un instant donné.
+
+**Lecture des profils :** les dentures ne sont pas dessinées à la main, mais **par simulation du taillage** (script Python) : un outil en forme de crémaillère roule sur la pièce et enlève la matière, comme en atelier. On obtient donc la vraie forme du pied de dent. La denture C a un pied plus épais (déport + 0,3) et un raccordement plus arrondi (outil à rayon de tête plus grand) : c'est exactement la zone où la dent casse.
 
 | Donnée | Valeur | Choix |
 |---|---|---|
-| Pignon | $`z_1 = 20`$, module $`m = 3`$ mm, $`\alpha = 20°`$, largeur $`b = 30`$ mm, alésage Ø24 | Pignon d'entrée du réducteur |
-| Roue | $`z_2 = 40`$, alésage Ø70 | Rapport de réduction 2 |
+| Pignon | $`z_1 = 20`$, module $`m = 3`$ mm, angle de pression $`\alpha = 20°`$, largeur $`b = 30`$ mm | Pignon d'entrée du réducteur |
+| Roue | $`z_2 = 40`$ | Rapport de réduction 2 |
 | Entraxe | 90,1 mm | 0,1 mm de plus que la valeur théorique : jeu de fonctionnement |
-| Arêtes de tête | Arrondies à 0,25 mm | Comme sur une denture réelle ébavurée |
+| Arêtes de tête | Arrondies à 0,25 mm | Comme une denture réelle ébavurée |
+| Contact | Pénalité, sans frottement, entre toutes les dents | Calcule quelles dents se touchent et comment l'effort se partage |
+| Rotation | Pas de 2,25° du pignon, la roue suit dans le rapport 2 | Suit une dent pendant tout son passage |
 | Maillage | 137 941 triangles, 0,1 mm sur les dentures en prise | Contact et pied de dent finement décrits |
 
-| Denture | Rayon de tête de l'outil | Déport pignon / roue |
-|---|---|---|
-| A (d'origine) | 0,1 m = 0,3 mm | 0 / 0 |
-| C (optimisée) | 0,38 m = 1,14 mm | + 0,3 / − 0,3 |
+**Méthode de chargement :** à chaque position, l'angle imposé au pignon est augmenté en 6 paliers ; COMSOL donne le couple transmis et la contrainte au pied à chaque palier, puis les résultats sont interpolés au couple nominal de 400 N·m (script Python). Ce pilotage en rotation est plus stable qu'un couple imposé quand les dents entrent et sortent du contact.
 
-### 5.2 Matériau
+## 4. Phénomènes étudiés
 
-| Pièces | Matériau | Propriétés |
-|---|---|---|
-| Pignon et roue | 18CrNiMo7-6 cémenté-trempé | $`E = 210`$ GPa ; $`\nu = 0{,}3`$ ; $`\sigma_{F,lim} = 500`$ MPa (ISO 6336-5, qualité MQ) |
+**Engrènement et rapport de conduite.** Pendant la rotation, le point de contact entre deux dents glisse le long du flanc. Le rapport de conduite $`\varepsilon_\alpha`$ indique combien de paires de dents sont en prise en moyenne. Ici $`\varepsilon_\alpha = 1{,}64`$ : deux dents se partagent l'effort la plupart du temps, mais **une seule dent porte tout l'effort** pendant une partie du passage.
 
-### 5.3 Physique et conditions aux limites
+**Flexion de la dent.** La dent se comporte comme une petite poutre encastrée dans la jante. L'effort de la roue la fait fléchir : son pied est tendu du côté du flanc qui pousse et comprimé de l'autre.
 
-| Élément | Condition dans COMSOL | Rôle |
-|---|---|---|
-| Hypothèse 2D | Déformations planes, épaisseur $`b`$ | Denture droite de 30 mm, 10 fois plus large que le module |
-| Roue | Alésage bloqué | Représente la charge entraînée |
-| Pignon | Alésage rigide, tourné d'un petit angle imposé | Le moteur pousse le pignon contre la roue |
-| Dentures en prise | Contact sans frottement (pénalité) | Calcule quelles dents se touchent et comment l'effort se partage |
-| Position de l'engrenage | Rotation pas à pas de 2,25° du pignon (la roue suit dans le rapport 2) | Suit la dent étudiée pendant tout son passage |
+**Concentration de contrainte.** Au raccordement entre le flanc et le fond de dent, la forme change brusquement : la contrainte y est bien plus forte que la contrainte de flexion moyenne. Plus le raccordement est serré, plus le pic est élevé.
 
-### 5.4 Méthode de chargement
+**Fatigue.** Chaque dent est chargée une fois par tour, soit 2 millions de cycles par jour à 1 450 tr/min. Une contrainte répétée, même inférieure à la limite élastique, finit par amorcer une fissure au point le plus tendu, qui progresse à chaque tour jusqu'à la rupture.
 
-Pour chaque position, l'angle imposé au pignon est augmenté en 6 paliers. COMSOL donne à chaque palier le couple transmis $`M`$ et la contrainte au pied. Les résultats sont ensuite **interpolés au couple nominal de 400 N·m** (script Python). Cette méthode, pilotée en rotation, est beaucoup plus stable qu'un couple imposé directement quand les dents entrent et sortent du contact.
+**Déport de denture.** Lors du taillage, on éloigne l'outil du centre du pignon (déport $`x > 0`$) : la dent est plus épaisse au pied. La roue reçoit le déport opposé ($`-x`$) pour garder le même entraxe.
 
-### 5.5 Paramètres du problème
+**Grenaillage de précontrainte.** On projette à grande vitesse de petites billes d'acier sur le pied de dent. Le métal tassé en surface reste comprimé ; or une fissure de fatigue a besoin de traction pour s'ouvrir : son départ est retardé.
 
-| Symbole | Expression | Valeur | Description |
-|---|---|---|---|
-| $`T_1`$ | donnée | 400 N·m | Couple sur le pignon (moteur de 60 kW à 1 450 tr/min) |
-| $`d_1`$ | $`m\,z_1`$ | 60 mm | Diamètre primitif du pignon |
-| $`F_t`$ | $`2\,T_1/d_1`$ | 13 333 N | Effort tangentiel |
-| $`F_n`$ | $`F_t/\cos\alpha`$ | 14 189 N | Effort normal sur la dent |
-| $`K_A`$ | donnée | 1,25 | Facteur d'application (chocs modérés du convoyeur) |
-| $`K_v`$ | donnée | 1,10 | Facteur dynamique |
-| $`K_{F\beta}`$ | donnée | 1,20 | Répartition de la charge sur la largeur (défaut d'alignement) |
-| $`K`$ | $`K_A\,K_v\,K_{F\beta}`$ | 1,65 | Facteur de charge global |
-| $`Y_{ST}`$ | donnée | 2 | Facteur de correction de l'éprouvette (ISO 6336) |
-| $`S_{F,min}`$ | donnée | 1,5 | Sécurité minimale visée en fatigue |
+## 5. Résultats : denture d'origine (problème)
 
-## 6. Formulations mathématiques
+### 5.1 Animation de l'engrènement
 
-### 6.1 Efforts sur la dent
+![Engrènement, denture d'origine](results/E16_engrenement_A.gif)
 
-```math
-F_t = \frac{2\,T_1}{d_1} = \frac{2 \times 400}{0{,}060} = 13\,333~\text{N}
-\qquad
-F_n = \frac{F_t}{\cos\alpha} = 14\,189~\text{N}
-```
+**Comment lire l'animation :**
+1. **À gauche :** la paire complète. Flèche rouge : le pignon moteur tourne dans le sens trigonométrique ; flèche bleue : la roue menée tourne dans le sens horaire. Le cercle rouge suit la dent étudiée.
+2. **À droite :** le zoom sur cette dent, avec les dents de la roue qui appuient sur son flanc gauche (petite tache bleu foncé : contact comprimé).
+3. **Sous le zoom :** le nombre de dents en prise et la part d'effort portée par la dent étudiée ; le cartouche rappelle que, au contact, les deux dentures défilent vers la gauche.
+4. **En bas :** la contrainte au pied au fil de la rotation ; le cercle rouge suit l'instant affiché, le pointillé est la limite admissible.
 
-### 6.2 Rapport de conduite
+**Ce qu'on observe :** quand la dent devient seule en prise, une tache rouge apparaît au raccordement du pied, côté flanc qui pousse : 516 MPa, au-dessus de l'admissible. C'est le lieu exact d'amorçage des fissures relevé sur les dents cassées.
 
-```math
-\varepsilon_\alpha = \frac{\sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a\,\sin\alpha}{\pi\,m\,\cos\alpha} = 1{,}64
-```
-
-$`r_a`$ : rayons de tête, $`r_b = r\cos\alpha`$ : rayons de base, $`a`$ : entraxe.
-
-### 6.3 Contrainte au pied selon ISO 6336-3 (méthode B)
-
-```math
-\sigma_{F0} = \frac{F_t}{b\,m}\;Y_F\,Y_S
-```
-
-$`Y_F`$ : facteur de forme de la dent, $`Y_S`$ : facteur de concentration de contrainte au raccordement. Je les ai calculés pour chaque denture par la procédure de la norme (script `iso6336.py`).
-
-| Denture | $`Y_F`$ | $`Y_S`$ | $`\sigma_{F0}`$ |
-|---|---|---|---|
-| A | 1,79 | 2,00 | 529 MPa |
-| C | 1,27 | 2,12 | 400 MPa |
-
-### 6.4 Coefficient de sécurité en fatigue
-
-```math
-S_F = \frac{\sigma_{F,lim}\,Y_{ST}}{K\,\sigma_F}
-```
-
-$`\sigma_F`$ : contrainte au pied au couple nominal ; $`\sigma_{F,lim}\,Y_{ST} = 1\,000`$ MPa pour l'acier cémenté. La sécurité visée $`S_{F,min} = 1{,}5`$ correspond à une contrainte admissible de $`1\,000 / (1{,}5 \times 1{,}65) = 404`$ MPa.
-
-## 7. Résultats et interprétations
-
-### 7.1 Comparaison ISO 6336 et COMSOL
-
-| Contrainte maximale au pied | ISO 6336 | COMSOL (paire complète) | Écart |
-|---|---|---|---|
-| Denture A | 529 MPa | 516 MPa | − 2,5 % |
-| Denture C | 400 MPa | 366 MPa | − 8,5 % |
-
-Les deux approches concordent. COMSOL est légèrement plus bas parce qu'il calcule le partage réel de la charge, alors que la norme considère la dent seule au point le plus défavorable.
-
-### 7.2 Contrainte au pied pendant l'engrènement
+### 5.2 Contrainte au pied pendant l'engrènement
 
 ![Contrainte au pied pendant l'engrènement](results/E16_contrainte_engrenement.png)
 
+**Ce que montre le graphe :** la contrainte de traction au pied de la dent étudiée, au couple nominal, de son entrée en prise (à gauche) à sa sortie (à droite), pour les deux dentures.
+
 **Lecture technologique :**
-* La contrainte **double brutalement** quand la dent devient seule en prise. C'est cette marche, répétée à chaque tour, qui fatigue le pied de dent.
-* Denture A : 516 MPa, bien au-dessus de la limite admissible de 404 MPa. Denture C : 366 MPa, en dessous.
-* Entre deux passages, la contrainte retombe à zéro : le pied de dent subit un cycle complet de traction à chaque tour, le cas le plus sévère en fatigue.
+* La contrainte **double brutalement** quand la dent devient seule en prise : c'est cette marche, répétée à chaque tour, qui fatigue le pied.
+* Denture A (rouge) : pic de 516 MPa, au-dessus de l'admissible de 404 MPa. Denture C (vert) : 366 MPa, en dessous sur tout le passage.
+* Entre deux passages, la contrainte retombe à zéro : le pied subit un cycle complet de traction à chaque tour, le cas le plus sévère en fatigue.
 
-**Prédiction :** une erreur de pas, une usure ou un défaut d'alignement qui supprime le partage de charge prolongerait la zone à une seule dent : la denture A dépasserait alors 550 MPa et la rupture serait encore plus rapide.
+**Prédiction :** une usure, une erreur de pas ou un défaut d'alignement qui réduit le partage de charge allonge la zone à une seule dent : la denture A dépasserait 550 MPa et casserait encore plus tôt.
 
-### 7.3 Partage de la charge entre les dents
+### 5.3 Partage de la charge entre les dents
 
 ![Partage de la charge](results/E16_partage_charge.png)
 
+**Ce que montre le graphe :** la part de l'effort total portée par la dent étudiée, calculée par le contact (et non imposée).
+
 **Lecture technologique :**
-* Le partage n'est pas « moitié-moitié » : la dent porte 40 % de l'effort en entrant, puis de plus en plus, jusqu'à 100 % quand sa voisine sort du contact. Le contact le calcule à partir de la flexion réelle des dents.
-* Sous charge, les dents fléchissent et la dent suivante touche plus tôt : la zone à une seule dent est plus courte que la théorie géométrique. Un calcul sans contact ne peut pas voir cet effet.
+* La dent porte 40 % de l'effort en entrant en prise, puis de plus en plus, jusqu'à 100 % quand sa voisine sort du contact.
+* Sous charge, les dents fléchissent et la dent suivante touche plus tôt que ne le prévoit la géométrie : la zone à une seule dent est plus courte. Un calcul sans contact ne voit pas cet effet.
+* Les deux dentures montent toutes deux à 100 % : le partage de charge est semblable. Le gain de la denture C (vert) vient donc de la forme de son pied, pas d'un meilleur partage.
 
-**Interprétation industrielle :** les logiciels de calcul d'engrenages (KISSsoft, Romax) font ce même calcul de partage de charge pour définir les corrections de profil (dépouille de tête) qui adoucissent l'entrée en prise et réduisent les chocs.
+**Interprétation industrielle :** les logiciels de calcul d'engrenages (KISSsoft, Romax) font ce calcul de partage pour définir les corrections de profil (dépouille de tête) qui adoucissent l'entrée en prise et réduisent les chocs.
 
-### 7.4 Zone critique : comparaison des deux dentures
+### 5.4 Lecture des couleurs
+
+La couleur est la **première contrainte principale**, c'est-à-dire la traction maximale en chaque point, de 0 (bleu) à 500 MPa (rouge). C'est la grandeur qui ouvre une fissure de fatigue.
+
+| Zone | Couleur | Signification mécanique | Signification technologique |
+|---|---|---|---|
+| Pied du pignon, côté flanc qui pousse | Rouge (A), jaune-vert (C) | Pied tendu par la flexion, amplifié par la concentration de contrainte | Lieu d'amorçage de la fissure : la dent casse ici |
+| Point de contact entre les dents | Petite tache bleu foncé | Contact localement comprimé | Use le flanc (autre mode de défaillance), ne casse pas la dent |
+| Pied de la dent de la roue | Jaune | La roue fléchit aussi | Moins critique : la dent de la roue, plus épaisse au pied, résiste mieux |
+| Jantes et moyeux | Bleu foncé | Peu sollicités | Pas de risque |
+
+**Le rouge veut-il dire rupture immédiate ?** Non : 516 MPa reste sous la limite élastique d'un acier cémenté. Le danger est la répétition : des millions de cycles à ce niveau amorcent une fissure. Le critère est donc $`S_F`$.
+
+## 6. Justification analytique (ISO 6336-3, méthode B)
+
+Modèle : dent isolée en flexion, chargée au point le plus défavorable, avec un facteur de forme et un facteur de concentration de contrainte.
+
+```math
+F_t = \frac{2\,T_1}{d_1}
+\qquad
+\sigma_{F0} = \frac{F_t}{b\,m}\,Y_F\,Y_S
+\qquad
+S_F = \frac{\sigma_{F,lim}\,Y_{ST}}{K\,\sigma_F}
+\qquad
+\varepsilon_\alpha = \frac{\sqrt{r_{a1}^2 - r_{b1}^2} + \sqrt{r_{a2}^2 - r_{b2}^2} - a\,\sin\alpha}{\pi\,m\,\cos\alpha}
+```
+
+| Nom | Expression | Valeur | Description |
+|---|---|---|---|
+| $`T_1`$ | donnée | 400 N·m | Couple sur le pignon |
+| $`d_1`$ | $`m\,z_1`$ | 60 mm | Diamètre primitif du pignon |
+| $`F_t`$ | $`2\,T_1/d_1`$ | 13 333 N | Effort tangentiel sur la dent |
+| $`r_a`$, $`r_b`$ | $`r_b = r\cos\alpha`$ | | Rayons de tête et de base ; $`a`$ : entraxe |
+| $`\varepsilon_\alpha`$ | formule ci-dessus | 1,64 | Rapport de conduite |
+| $`Y_F`$ | ISO 6336-3 | 1,79 (A) ; 1,27 (C) | Facteur de forme de la dent |
+| $`Y_S`$ | ISO 6336-3 | 2,00 (A) ; 2,12 (C) | Facteur de concentration de contrainte au raccordement |
+| $`\sigma_{F0}`$ | $`F_t\,Y_F\,Y_S/(b\,m)`$ | 529 MPa (A) ; 400 MPa (C) | Contrainte au pied selon la norme |
+| $`K`$ | $`K_A\,K_v\,K_{F\beta} = 1{,}25 \times 1{,}10 \times 1{,}20`$ | 1,65 | Facteur de charge : chocs du convoyeur, effet dynamique, défaut d'alignement |
+| $`\sigma_{F,lim}\,Y_{ST}`$ | ISO 6336-5 | 1 000 MPa | Limite de fatigue en pied de l'acier cémenté |
+| $`\sigma_{adm}`$ | $`1\,000/(1{,}5\,K)`$ | 404 MPa | Contrainte admissible pour $`S_F = 1{,}5`$ |
+| $`\sigma_{Sim}`$ | relevé COMSOL | 516 MPa (A) ; 366 MPa (C) | Contrainte maximale au pied, paire complète |
+| $`\varepsilon`$ | $`\lvert \sigma_{Sim} - \sigma_{F0} \rvert / \sigma_{F0}`$ | 2,5 % (A) ; 8,5 % (C) | Écart simulation / norme |
+
+L'ordre de grandeur est validé. COMSOL est légèrement plus bas que la norme parce qu'il calcule le partage réel de la charge, alors que la norme suppose la dent seule au point le plus défavorable. Le dimensionnement est mené sur $`\sigma_{Sim}`$.
+
+Calcul reproductible : [iso6336.py](scripts/iso6336.py)
+
+## 7. Vérification de la tenue et choix de la denture
+
+### 7.1 Comparaison dans les mêmes conditions
+
+La comparaison est faite **toutes choses égales par ailleurs** : seule la forme de la denture change, pour que l'écart de contrainte soit dû uniquement à elle.
+
+| Paramètre | Denture A (d'origine) | Denture C (optimisée) |
+|---|---|---|
+| Couple, sens de rotation | 400 N·m ; pignon trigonométrique, roue horaire | identique |
+| Module, nombres de dents, largeur, entraxe | 3 mm ; 20 et 40 ; 30 mm ; 90,1 mm | identique |
+| Matériau, conditions aux limites, contact | 18CrNiMo7-6 ; roue bloquée, pignon entraîné ; pénalité | identique |
+| Maillage, pas de rotation | 0,1 mm ; 2,25° | identique |
+| **Rayon de tête de l'outil de taillage** | **0,1 × m = 0,3 mm** | **0,38 × m = 1,14 mm** |
+| **Déport pignon / roue** | **0 / 0** | **+ 0,3 / − 0,3** |
+
+### 7.2 Animation de la denture optimisée
+
+![Engrènement, denture optimisée](results/E16_engrenement_C.gif)
+
+**Ce qu'on observe :** même sens de rotation, même couple, même lecture que l'animation 5.1. Quand la dent est seule en prise, le pied devient jaune-vert au lieu de rouge : 366 MPa, sous l'admissible. Le pied plus épais fléchit moins et le raccordement arrondi étale la contrainte.
+
+### 7.3 Comparaison avant / après
+
+![Comparaison avant et après](results/E16_comparaison_avant_apres.gif)
+
+**Comment lire l'animation :** le cadre bleu rappelle ce qui est identique et ce qui change. Les deux zooms montrent la dent étudiée **au même instant de son engrènement**, avec le sens de rotation de chaque roue (↻ roue menée, sens horaire ; ↺ pignon moteur, sens trigonométrique). En bas, les deux courbes de contrainte sont tracées en fonction de l'avancement de la dent (0 % : entrée en prise, 100 % : sortie) ; les cercles suivent l'instant affiché.
+
+**Ce que montre la comparaison :** pendant tout le passage, la courbe verte reste sous la rouge et sous la limite admissible. Au moment le plus chargé, la tache au pied passe du rouge (516 MPa) au jaune-vert (366 MPa) : − 29 %, pour la seule modification de l'outil de taillage.
+
+### 7.4 Zone critique au moment le plus chargé
 
 ![Pied de dent A et C](results/E16_zoom_pied_A_C.png)
 
-**Lecture des couleurs :** sur la denture A, la tache rouge est petite et intense : le raccordement serré concentre la contrainte sur une très petite surface. Sur la denture C, le raccordement plus large et le pied plus épais étalent la contrainte : la tache devient jaune-vert et le pic tombe de 516 à 366 MPa.
+**Lecture :** sur la denture A, la tache rouge est petite et intense : le raccordement serré concentre la contrainte sur une très petite surface. Sur la denture C, le raccordement plus large étale la contrainte, d'où une tache plus diffuse et moins intense.
 
-**Interprétation industrielle :** la position de la tache rouge correspond à l'origine des cassures observées sur les dents rompues (faciès de fatigue avec lignes d'arrêt partant du raccordement). C'est la signature d'une rupture par fatigue de flexion, et non d'une surcharge unique.
+**Interprétation industrielle :** la position de la tache rouge coïncide avec l'origine des cassures sur les dents rompues (faciès de fatigue avec lignes d'arrêt partant du raccordement) : c'est une rupture par fatigue de flexion, et non une surcharge unique.
 
-### 7.5 Sécurité en fatigue
+### 7.5 Verdict
 
-| Denture | Contrainte COMSOL | $`K\,\sigma_F`$ | $`S_F`$ | Verdict |
-|---|---|---|---|---|
-| A d'origine | 516 MPa | 851 MPa | **1,18** | Insuffisant : rupture probable en service |
-| C optimisée | 366 MPa | 604 MPa | **1,66** | **Conforme** ($`\geq 1{,}5`$) |
-| C + grenaillage du pied | 366 MPa | 604 MPa | 1,99 | Marge supplémentaire (limite de fatigue + 20 %) |
+| Nom | Expression | Denture A | Denture C |
+|---|---|---|---|
+| $`\sigma_{Sim}`$ | relevé COMSOL | 516 MPa | 366 MPa |
+| $`K\,\sigma_{Sim}`$ | $`1{,}65\,\sigma_{Sim}`$ | 851 MPa | 604 MPa |
+| $`S_F`$ | $`1\,000/(K\,\sigma_{Sim})`$ | **1,18** | **1,66** |
+| $`S_F`$ avec grenaillage | limite de fatigue + 20 % | 1,41 | 1,99 |
+| Verdict | $`S_F \geq 1{,}5`$ | **Non conforme** : rupture probable en service | **Conforme** |
 
-## 8. Solution retenue
+Même grenaillée, la denture A reste insuffisante : la forme de la dent doit être corrigée.
 
-La denture optimisée C suffit à elle seule : $`S_F`$ passe de 1,18 à 1,66.
+## 8. Préconisations
+
+**Solution retenue : denture optimisée C.** Le réducteur, l'entraxe et les arbres sont conservés ; $`S_F`$ passe de 1,18 à 1,66.
 
 | Action | Effet |
 |---|---|
-| Outil de taillage avec un rayon de tête plein (0,38 m) | Raccordement plus arrondi au pied : moins de concentration de contrainte |
+| Outil de taillage à rayon de tête plein (0,38 × m) | Raccordement plus arrondi : moins de concentration de contrainte |
 | Déport + 0,3 sur le pignon, − 0,3 sur la roue | Pied de dent plus épais, même entraxe |
-| En option : grenaillage du pied de dent | Surface en compression : marge supplémentaire contre la fatigue |
+| En option : grenaillage du pied de dent | Marge supplémentaire ($`S_F = 1{,}99`$), pour un convoyeur à chocs sévères |
 
 **Mise en œuvre :**
-* Commander les pignons de remplacement avec un outil à rayon de tête plein (« full radius »).
-* Recalculer la roue avec un déport $`-0{,}3`$ pour garder l'entraxe de 90 mm.
-* Contrôler à la mise en service la portée de denture (bleu de Prusse) : un mauvais alignement augmente $`K_{F\beta}`$ et réduirait le gain.
+* Commander les pignons de remplacement avec un outil à rayon de tête plein (« full radius »), et la roue avec un déport $`-0{,}3`$.
+* Contrôler la portée de denture au montage (bleu de Prusse) : un mauvais alignement augmente $`K_{F\beta}`$ et réduirait le gain.
+* Sens de rotation : le calcul vaut pour le pignon moteur tournant dans le sens trigonométrique. Si le convoyeur tourne dans les deux sens, c'est l'autre flanc qui pousse et l'autre côté du pied qui est tendu ; la denture étant symétrique, la conclusion reste valable.
 
-## 9. Bilan et limites
+## 9. Conclusion
 
-| Point | Conclusion |
-|---|---|
-| Cause de la rupture | Fatigue de flexion au pied, au raccordement serré, côté flanc qui pousse |
-| Moment critique | Quand la dent est seule en prise : elle porte alors tout l'effort |
-| Solution | Rayon de pied adouci et déport positif : $`S_F`$ de 1,18 à 1,66 |
+- La dent casse par **fatigue de flexion**, au raccordement du pied, du côté du flanc qui pousse, quand elle est **seule en prise** : 516 MPa, $`S_F = 1{,}18`$.
+- Dans les mêmes conditions, la **denture optimisée** (raccordement arrondi et déport + 0,3) ramène la contrainte à 366 MPa : $`S_F = 1{,}66`$, **conforme**.
+- Le calcul éléments finis et la norme ISO 6336 concordent à moins de 9 %.
 
 **Limites :**
-* Modèle 2D : la répartition de la charge sur la largeur est prise en compte par le facteur $`K_{F\beta}`$.
-* Quelques positions n'ont pas convergé : celles où une nouvelle paire de dents entre en contact par son arête de tête. La fin exacte de la zone à une seule dent en fait partie ; d'après un modèle simplifié à 3 dents, la contrainte y serait 5 à 10 % plus haute que le maximum calculé, ce qui ne change pas les conclusions.
-* Contact sans frottement, calcul statique à chaque position : les effets dynamiques sont représentés par le facteur $`K_v`$.
+* Modèle 2D : la répartition de la charge sur la largeur est prise en compte par $`K_{F\beta}`$.
+* Quelques positions n'ont pas convergé : celles où une nouvelle paire de dents entre en contact par son arête de tête, dont la fin exacte de la zone à une seule dent. D'après un modèle simplifié à 3 dents, la contrainte y serait 5 à 10 % plus haute, ce qui ne change pas les conclusions.
+* Calcul statique sans frottement à chaque position : les effets dynamiques sont représentés par $`K_v`$.
 
-## 10. Compétences mobilisées
+## 10. Fichiers et environnement
 
-* Dessin exact d'une denture par simulation du taillage (Python, Shapely).
-* Modèle 2D d'une paire d'engrenages complète avec contact, rotation pas à pas et pilotage en déplacement.
-* Analyse de l'engrènement : rapport de conduite, partage de charge calculé, contrainte au pied.
-* Calcul ISO 6336-3 (méthode B) et comparaison avec les éléments finis.
-* Post-traitement et animations en Python.
-
-## 11. Environnement logiciel
-
-* COMSOL Multiphysics 2027 : Mécanique du solide 2D, contact, balayages paramétriques.
-* Python (NumPy, Shapely, Matplotlib, Pillow) : génération des dentures, calcul ISO 6336, interpolation au couple nominal, graphiques et animations.
+COMSOL Multiphysics 2027 (Mécanique du solide 2D, contact, balayages paramétriques) ; Python (NumPy, Shapely, Matplotlib, Pillow).
 
 | Fichier | Contenu |
 |---|---|
 | `scripts/gear_pair.py` | Dessin du pignon et de la roue par simulation du taillage |
 | `scripts/iso6336.py` | Facteurs $`Y_F`$ et $`Y_S`$ selon ISO 6336-3, méthode B |
 | `scripts/pair_post.py` | Interpolation des résultats COMSOL au couple nominal |
-| `scripts/graphes_paire.py`, `scripts/figs_paire.py`, `scripts/anim_pair.py`, `scripts/anim_comparaison.py` | Graphiques, figures et animations commentées |
+| `scripts/graphes_paire.py`, `scripts/figs_paire.py` | Graphiques et figures |
+| `scripts/anim_pair.py`, `scripts/anim_comparaison.py`, `scripts/sens.py` | Animations commentées et flèches du sens de rotation |
 | `results/E16_paire_A_400Nm.csv`, `results/E16_paire_C_400Nm.csv` | Contrainte au pied et part de charge pour chaque position |

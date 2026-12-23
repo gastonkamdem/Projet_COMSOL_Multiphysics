@@ -6,6 +6,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, __import__("os").path.dirname(__file__))
+from sens import sens_vue_ensemble, sens_zoom
 
 img_dir, csv400, V, out = sys.argv[1:5]
 K = 1.25 * 1.10 * 1.20
@@ -68,7 +70,10 @@ for i, th in enumerate(TH):
     dr.text((cxp + 26, cyp + 10), "dent étudiée", font=f15, fill="#c0392b")
     dr.text((20, 90), "roue menée\n(40 dents)", font=f15, fill="#111")
     dr.text((20, 80 + full.height - 60), "pignon moteur\n(20 dents)", font=f15, fill="#111")
-    dr.text((20 + full.width + 4, 80 + full.height // 2 - 40), "→", font=f22, fill="#c0392b")
+    # sens de rotation : pignon moteur trigonométrique, roue menée horaire
+    (px0, py0), (wx0, wy0) = f(0, 0), f(0, A_ENT)
+    sens_vue_ensemble(dr, (20 + px0 * 0.16, 80 + py0 * 0.16), (20 + wx0 * 0.16, 80 + wy0 * 0.16),
+                      43 * s * 0.16, 71 * s * 0.16, f15)
     # zoom sur la dent étudiée
     zx, zy = f(*rot(0, 29.0, th)); hw = 7.5 * s
     z = raw.crop((int(zx - hw), int(zy - hw), int(zx + hw), int(zy + hw))).resize((560, 560))
@@ -87,6 +92,7 @@ for i, th in enumerate(TH):
     dr.rounded_rectangle((X0 + 380, Y0 + 30, X0 + 548, Y0 + 58), 6, fill="white")
     dr.text((X0 + 388, Y0 + 34), "dents de la roue", font=f15, fill="#111")
     dr.text((X0 + 8, Y0 + 6), "zoom sur la dent étudiée", font=f15, fill="#111")
+    sens_zoom(dr, X0 + 260, 646, f13, ImageFont.truetype(FB, 13))
     # étape de l'engrènement
     sh = SH[i]
     if sh < 0.05:

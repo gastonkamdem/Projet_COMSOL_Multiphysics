@@ -7,6 +7,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, __import__("os").path.dirname(__file__))
+from sens import sens_zoom, ROUGE, BLEU
 
 img_dir, csv_dir, out = sys.argv[1:4]
 K = 1.25 * 1.10 * 1.20
@@ -58,27 +60,38 @@ frames, durs = [], []
 grid = np.linspace(0, 1, 14)
 for g in grid:
     pA = int(np.argmin(np.abs(D["A"][3] - g))); pC = int(np.argmin(np.abs(D["C"][3] - g)))
-    W, H = 1180, 960
+    W, H = 1180, 1080
+    DY = 110
     img = Image.new("RGB", (W, H), "white"); dr = ImageDraw.Draw(img)
-    dr.text((20, 12), "E16 : même pignon, même couple (400 N·m), avant et après optimisation", font=f24, fill="#111")
+    dr.text((20, 12), "E16 : comparaison avant / après optimisation de la denture", font=f24, fill="#111")
     dr.text((20, 48), "Zoom sur la dent étudiée au même moment de l'engrènement. Couleur : traction de 0 à 500 MPa.",
             font=f15, fill="#444")
+    dr.rounded_rectangle((20, 76, 1160, 176), 8, fill="#f2f6fb", outline="#1f4e9c")
+    dr.text((32, 82), "Toutes choses égales par ailleurs : seule la forme de la denture change", font=f18, fill="#1f4e9c")
+    for j, l in enumerate(("Identique : couple 400 N·m, entraxe 90,1 mm, acier 18CrNiMo7-6, module 3, 20 et 40 dents, largeur 30 mm,",
+                           "maillage 0,1 mm, mêmes conditions aux limites, même sens de rotation, dent comparée au même instant de son engrènement.",
+                           "Modifié : rayon de tête de l'outil de taillage (0,3 → 1,14 mm) et déport (0 → + 0,3 pignon, − 0,3 roue).")):
+        dr.text((32, 110 + 20 * j), l, font=f15, fill="#111")
     for k, (v, p) in enumerate((("A", pA), ("C", pC))):
         th, sg, sh, u = D[v]; x0 = 20 + k * 560
-        dr.text((x0, 80), CFG[v]["tit"], font=f18, fill=CFG[v]["col"])
-        img.paste(zoom(v, th[p]), (x0, 110))
-        dr.rectangle((x0, 110, x0 + 520, 630), outline="#444")
+        dr.text((x0, 80 + DY), CFG[v]["tit"], font=f18, fill=CFG[v]["col"])
+        img.paste(zoom(v, th[p]), (x0, 110 + DY))
+        dr.rectangle((x0, 110 + DY, x0 + 520, 630 + DY), outline="#444")
+        dr.rounded_rectangle((x0 + 8, 118 + DY, x0 + 250, 146 + DY), 5, fill="white")
+        dr.text((x0 + 14, 121 + DY), "roue menée  ↻ sens horaire", font=f15, fill=BLEU)
+        dr.rounded_rectangle((x0 + 8, 594 + DY, x0 + 330, 622 + DY), 5, fill="white")
+        dr.text((x0 + 14, 597 + DY), "pignon moteur  ↺ sens trigonométrique", font=f15, fill=ROUGE)
         sf = 1000 / (K * sg[p])
         etat = "seule en prise" if sh[p] > 0.85 else f"porte {sh[p] * 100:.0f} % de l'effort"
-        dr.text((x0, 640), f"Dent {etat}", font=f15, fill="#111")
-        dr.text((x0, 664), f"Contrainte au pied : {sg[p]:4.0f} MPa   S_F = {sf:4.2f}"
+        dr.text((x0, 640 + DY), f"Dent {etat}", font=f15, fill="#111")
+        dr.text((x0, 664 + DY), f"Contrainte au pied : {sg[p]:4.0f} MPa   S_F = {sf:4.2f}"
                 + ("  (insuffisant)" if sf < 1.5 else "  (conforme)"), font=f15, fill=CFG[v]["col"] if sf < 1.5 or v == "C" else "#111")
-    bx, by, bh = 1135, 130, 380
+    bx, by, bh = 1135, 130 + DY, 380
     for j in range(bh):
         c = jet(1 - j / bh); dr.line((bx, by + j, bx + 16, by + j), fill=tuple(int(255 * t) for t in c[:3]))
     for val in (0, 250, 500):
         dr.text((bx - 8, by + bh - bh * val / 500 + 4 if val == 0 else by + bh - bh * val / 500 - 18), f"{val}", font=f13, fill="#111")
-    img.paste(chart(pA, pC), (20, 700))
+    img.paste(chart(pA, pC), (20, 700 + DY))
     frames.append(img)
     peak = sh[p] > 0.85
     durs.append(1800 if D["A"][2][pA] > 0.95 or D["C"][2][pC] > 0.95 else 800)
