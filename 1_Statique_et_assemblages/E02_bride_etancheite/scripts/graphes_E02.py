@@ -23,7 +23,7 @@ ax.grid(axis="y", color="#e6e6e6", lw=0.8)
 ax.plot(bal["p_bar"][A], bal["Qg_MPa"][A], "-o", color=CP, lw=2, ms=6, mec="white", mew=1.5,
         label="Problème : bride plate, joint large, 100 N·m à sec")
 ax.plot(opt["p_bar"], opt["Qg_MPa"], "-o", color=CS, lw=2, ms=6, mec="white", mew=1.5,
-        label="Solution : collerette, joint Ø140 × Ø162, mêmes vis, 52 N·m lubrifié")
+        label="Solution : collerette, joint Ø140 × Ø162, mêmes vis, 100 N·m à sec")
 ax.axhline(QSMIN, color=GRIS, ls="--", lw=1.4)
 ax.text(40.5, QSMIN + 0.6, r"$Q_{S,min}$ = 15 MPa", ha="right", color=TXT)
 pA = (bal["Qg_MPa"][A][0] - QSMIN) / ((bal["Qg_MPa"][A][0] - bal["Qg_MPa"][A][-1]) / 40)

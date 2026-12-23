@@ -15,7 +15,7 @@ p_service, p_epreuve = 16e5, 24e5
 
 # 2. Les deux cas : (nom, couple T, coefficient K, joint d_g1, d_g2, PHI COMSOL, précharge COMSOL)
 CAS = [("Problème : bride plate, joint 115 x 162, 100 N.m à sec", 100.0, 0.29, 0.115, 0.162, 0.035, 21.45e3),
-       ("Solution : collerette, joint 140 x 162, mêmes vis, 52 N.m lubrifié", 52.0, 0.15, 0.140, 0.162, 0.53, 21.46e3)]
+       ("Solution : collerette, joint 140 x 162, mêmes vis, 100 N.m à sec", 100.0, 0.29, 0.140, 0.162, 0.53, 21.46e3)]
 
 
 def analyse(nom, T, K, d_g1, d_g2, PHI, Fp):
