@@ -1,51 +1,60 @@
 # Projet COMSOL Multiphysics
 
-Simulations par éléments finis réalisées sous COMSOL Multiphysics, chacune partant d'un **problème industriel réel** et aboutissant à une **solution optimisée**, simulée et comparée au problème dans les mêmes conditions.
+Des études de bureau d'études réalisées sous COMSOL Multiphysics. Chacune part d'un **problème industriel réel** (une pièce qui casse, fuit, vibre ou chauffe), en trouve la cause par la simulation, puis vérifie une **solution** dans exactement les mêmes conditions.
 
-**Méthode commune à chaque note de calcul :** objet ; données et hypothèses ; modèle (géométrie, maillage, physique et conditions aux limites telles qu'appliquées dans l'interface COMSOL) ; résultats commentés ; justification analytique ; vérification problème / solution ; préconisations ; conclusion.
+**Chaque fiche se lit en deux minutes, puis se refait :**
+
+1. le contexte, la problématique et l'intérêt du projet ;
+2. ce qui a été modifié, et le résultat problème / solution côte à côte ;
+3. le modèle en un coup d'œil ;
+4. **la procédure clic par clic** pour refaire l'étude dans COMSOL ;
+5. comment vérifier son résultat ;
+6. ce qu'il faut retenir pour le bureau d'études.
 
 ## Projets par catégorie
 
 ### 1. Statique et assemblages
 
-| Étude | Problème industriel | Ce qui est démontré |
+| Étude | Le problème | Ce qu'on apprend |
 |---|---|---|
-| [Clé mixte M8](1_Statique_et_assemblages/cle_M8_flexion) | Une clé plastifie quand l'opérateur force | Statique linéaire, vérification RDM, choix du matériau (50CrV4) |
-| [E01 : console de tuyauterie DN200](1_Statique_et_assemblages/E01_console_tuyauterie) | Un support mural fissure dans l'angle | Concentration de contrainte, deux solutions comparées (tôle épaissie, congé plein) |
-| [E03 : réservoir sous pression DN1000](1_Statique_et_assemblages/E03_reservoir_fond) | Un fond de réservoir reste gonflé après l'épreuve | Axisymétrique, élastoplasticité, montée / décharge, EN 13445 ; fond elliptique 2:1 à même épaisseur : pic − 61 %, aucune déformation permanente |
-| [E03 bis : cuve horizontale complète en 3D](1_Statique_et_assemblages/E03b_cuve_3D) | Où une cuve sous pression avec piquages, brides et berceaux est-elle la plus sollicitée ? | Coque 3D complète, ouvertures, cornes de berceaux, surface de remplacement EN 13445 ; renforts locaux : maxi 916 → 240 MPa, toutes les zones améliorées |
-| [E02 : bride DN100 PN16](1_Statique_et_assemblages/E02_bride_etancheite) | Une bride fuit alors que les vis sont serrées | Assemblage boulonné 3D, précharge, rotation de bride ; solution : mêmes vis, joint × 2, tube − 45 %, vis − 10 %, étanche au-delà de 40 bar |
+| [Clé M8](1_Statique_et_assemblages/cle_M8_flexion) | Une clé se tord quand l'opérateur force | Valider une pièce, choisir le matériau |
+| [E01 : console de tuyauterie](1_Statique_et_assemblages/E01_console_tuyauterie) | Une console murale plie sous le poids d'un tuyau | Concentration de contrainte, deux renforts comparés |
+| [E02 : bride boulonnée](1_Statique_et_assemblages/E02_bride_etancheite) | Une bride fuit alors que les vis sont serrées | Précharge de vis, rotation de bride, étanchéité |
+| [E03 : fond de réservoir](1_Statique_et_assemblages/E03_reservoir_fond) | Un réservoir reste gonflé après son épreuve | Axisymétrie, plasticité, charge et décharge |
+| [E03 bis : cuve complète](1_Statique_et_assemblages/E03b_cuve_3D) | Une cuve ne passe pas son épreuve hydraulique | Coques 3D, piquages, berceaux, renforts locaux |
 
 ### 2. Dynamique et vibrations
 
-| Étude | Problème industriel | Ce qui est démontré |
+| Étude | Le problème | Ce qu'on apprend |
 |---|---|---|
-| [E04 : châssis de motopompe](2_Dynamique_et_vibrations/E04_chassis_motopompe) | Une motopompe fait vibrer tout son châssis | Analyse modale et réponse au balourd, ISO 10816-3 ; même machine, même vitesse, seule la structure change : 1er mode 27 → 124 Hz, 48 → 0,05 mm/s |
-| [E15 : rotor / stator de turbocompresseur](2_Dynamique_et_vibrations/E15_rotor_stator_turbo) | La roue touche son carter | Rotor de Jeffcott sur paliers, vitesse critique (écart analytique 0,1 %), contact aube / carter en dynamique explicite |
+| [E04 : châssis de motopompe](2_Dynamique_et_vibrations/E04_chassis_motopompe) | Une motopompe fait vibrer tout son châssis | Modes propres, résonance, réponse au balourd |
+| [E15 : rotor et carter](2_Dynamique_et_vibrations/E15_rotor_stator_turbo) | Une roue risque de toucher son carter | Vitesse critique, orbite, contact en dynamique explicite |
 
 ### 3. Fatigue et transmissions
 
-| Étude | Problème industriel | Ce qui est démontré |
+| Étude | Le problème | Ce qu'on apprend |
 |---|---|---|
-| [E16 : dent d'engrenage](3_Fatigue_et_transmissions/E16_dent_engrenage) | Une dent casse au pied | Paire pignon / roue avec contact, partage de charge, ISO 6336 ; sécurité en fatigue de 1,18 à 1,66 |
+| [E16 : dent d'engrenage](3_Fatigue_et_transmissions/E16_dent_engrenage) | Un pignon perd ses dents | Engrènement avec contact, fatigue, norme ISO 6336 |
 
 ### 4. Mécanique des fluides numérique (CFD)
 
-**CFD** : *Computational Fluid Dynamics*, en français **mécanique des fluides numérique (MFN)** : le volume de fluide est maillé et le logiciel résout les équations de Navier-Stokes pour obtenir en chaque point la vitesse, la pression et la température. Intérêt industriel : voir et chiffrer ce qui se passe à l'intérieur des conduites et des machines (décollements, pertes de charge, échauffement, cavitation, mélange) et comparer des solutions sans prototype. Définitions, intérêt et programme de la campagne : [4_Mecanique_des_fluides_CFD](4_Mecanique_des_fluides_CFD).
-
-| Étude | Problème industriel | Ce qui est démontré |
+| Étude | Le problème | Ce qu'on apprend |
 |---|---|---|
-| [E12 : circuit hydraulique](4_Mecanique_des_fluides_CFD/E12_circuit_hydraulique) | Un circuit hydraulique chauffe et perd de la pression | CFD turbulente k-ε 3D stationnaire et instationnaire (démarrage de la pompe), décollement dans un coude vif, pertes de charge (écart Blasius 5 %) ; solution : perte ÷ 11, 785 W de chaleur en moins, pic de démarrage ÷ 2,6 |
+| [E12 : circuit hydraulique](4_Mecanique_des_fluides_CFD/E12_circuit_hydraulique) | L'huile d'une presse chauffe et perd de la pression | Écoulement turbulent, pertes de charge, démarrage de pompe |
+
+Qu'est-ce que la CFD et à quoi elle sert : [présentation de la catégorie](4_Mecanique_des_fluides_CFD).
 
 ### 5. Projets de portfolio
 
-| Étude | Problème | Ce qui est démontré |
+| Projet | Le problème | Ce qu'on apprend |
 |---|---|---|
-| [P01 : cadre de vélo](5_Projets_portfolio/P01_cadre_velo) | Un cadre en aluminium fissure au nœud de selle | Mécanique du solide 3D, concentration de contrainte aux raccords soudés ; haubans recentrés + manchon : 707 → 228 MPa, sécurité 0,39 → 1,21 |
-| [P02 : fuselage d'hélicoptère composite](5_Projets_portfolio/P02_fuselage_helicoptere) | Les plis carbone cassent aux coins de porte, à la jonction de la poutre et à la fixation BTP | Coques multicouches, critère de rupture pli par pli, théorie des stratifiés ; drapage ±45° + coins R 150 + doubleurs : indice de rupture 10,7 → 0,92 |
-| [P03 : fer à repasser](5_Projets_portfolio/P03_fer_a_repasser) | La semelle roussit le tissu (285 °C) et la pointe reste froide (108 °C) | Effet Joule couplé à la thermique, thermostat, régime établi et chauffe ; résistance allongée + semelle 6 mm + thermostat au centre : 159-219 °C, 79 % de la surface utile |
-| [P04 : train d'atterrissage](5_Projets_portfolio/P04_train_atterrissage) | L'amortisseur talonne à l'atterrissage (2,68 g) et la jambe dépasse sa limite d'élasticité | Dynamique transitoire à 2 degrés de liberté (équations globales), 3 lois d'amortissement, contrainte 3D de la jambe ; aiguille de dosage : 1,54 g, rendement 38 → 87 %, 1 085 → 623 MPa |
-| [P05 : fuselage avec hublots](5_Projets_portfolio/P05_fuselage_hublots) | Un fuselage pressurisé fissure aux coins des hublots | Coques minces, non-linéarité géométrique, validation pR/t à 1 % ; coins arrondis + cadre de hublot : 723 → 245 MPa, sécurité 0,48 → 1,41 |
+| [P01 : cadre de vélo](5_Projets_portfolio/P01_cadre_velo) | Un cadre en aluminium fissure au nœud de selle | Tubes soudés, concentration de contrainte |
+| [P02 : cellule d'hélicoptère composite](5_Projets_portfolio/P02_fuselage_helicoptere) | Les plis carbone cassent autour des portes et des fixations | Coques multicouches, rupture pli par pli |
+| [P03 : fer à repasser](5_Projets_portfolio/P03_fer_a_repasser) | La semelle roussit le linge et la pointe reste froide | Effet Joule couplé à la thermique, thermostat |
+| [P04 : train d'atterrissage](5_Projets_portfolio/P04_train_atterrissage) | L'amortisseur talonne à l'atterrissage | Dynamique transitoire, amortisseur oléopneumatique |
+| [P05 : fuselage avec hublots](5_Projets_portfolio/P05_fuselage_hublots) | La peau fissure aux coins des hublots | Coques, charges de vol, durée de vie en fatigue |
+
+*P02, P04 et P05 sont en cours de refonte vers des modèles plus complets (cellule réaliste, train complet avec roues, tronçon de fuselage en vol).*
 
 ## Compétences
 
