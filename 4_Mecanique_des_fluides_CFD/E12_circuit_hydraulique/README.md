@@ -37,9 +37,11 @@ Sur une presse hydraulique, l'huile monte à plus de 70 °C en quelques heures e
 
 ## 3. Modèle éléments finis
 
-![Maillage](results/E12_maillage.png)
+**Ce qu'on maille en CFD :** le **fluide**, c'est-à-dire le volume d'huile à l'intérieur du tube. Le tube d'acier n'est pas maillé : on ne calcule pas ses contraintes, sa paroi intérieure sert seulement de condition aux limites (*Paroi* : l'huile y a une vitesse nulle). C'est l'inverse d'un calcul de structure, où l'on maille la pièce et non l'air qui l'entoure. On maille la moitié du tube, coupée par son plan de symétrie.
 
-**Lecture du maillage :** environ 184 000 éléments sur le demi-tube (problème). Des couches de prismes fines le long de la paroi décrivent la couche limite, où se crée la perte par frottement ; les tétraèdres sont plus fins dans le coude, où l'écoulement décolle.
+![Maillages du problème et de la solution](results/E12_maillages.png)
+
+**Lecture :** en haut, le maillage fin du calcul stationnaire, qui donne les pertes de charge de la note. Des couches de prismes très fines le long de la paroi décrivent la couche limite, où naît le frottement, et les mailles sont resserrées dans le coude, où l'écoulement décolle. En bas, le maillage allégé (8 fois moins d'éléments, sans couches de prismes) du calcul instationnaire de démarrage. Il est assez précis pour montrer l'écoulement qui s'établit (4 à 8 % d'écart sur la perte de charge), et le calcul passe de plusieurs heures à 4 minutes.
 
 ### 3.1 Physique du problème et conditions aux limites
 
