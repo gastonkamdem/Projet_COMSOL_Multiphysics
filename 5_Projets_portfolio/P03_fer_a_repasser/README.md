@@ -29,6 +29,8 @@ Un fabricant de petit électroménager reçoit des retours clients sur son nouve
 
 ![Chauffe animée](results/P03_chauffe.gif)
 
+![Montée en température](results/P03_chauffe.png)
+
 Le prix à payer : la semelle pèse 157 g de plus et la première coupure du thermostat arrive 6 s plus tard.
 
 ## 1. Le modèle en un coup d'œil

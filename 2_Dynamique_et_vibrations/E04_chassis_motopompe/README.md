@@ -30,6 +30,12 @@ Seules les pièces vertes sont ajoutées : 4 traverses sous les pattes et un rai
 | 1er mode propre | à la vitesse de service : résonance | 4,6 fois au-dessus |
 | Vibration (ISO 10816-3) | zone D : dommages | zone A : neuf |
 
+![Modes propres](results/E04_modes.png)
+
+![Réponse en fréquence](results/E04_reponse.png)
+
+*Le pic du problème tombe exactement sur la vitesse de service ; celui de la solution est repoussé loin au-dessus.*
+
 ### Et si le châssis était une plaque pleine ?
 
 ![Variantes](results/E04_variantes.png)
