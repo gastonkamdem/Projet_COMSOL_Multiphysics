@@ -40,6 +40,14 @@ Démarche : dessin des dentures par simulation du taillage, modèle de la paire 
 
 ![Engrènement, denture optimisée](results/E16_engrenement_C.gif)
 
+### 4.3 Comparaison avant / après
+
+![Comparaison avant et après](results/E16_comparaison_avant_apres.gif)
+
+*Même pignon, même couple, même instant de l'engrènement : à gauche la denture d'origine (problème), à droite la denture optimisée (solution). En bas, les deux courbes de contrainte au pied ; les cercles suivent l'instant affiché.*
+
+**Ce que montre la comparaison :** au moment où la dent est seule en prise, la tache au pied passe du rouge (516 MPa) au jaune-vert (366 MPa). La courbe verte reste sous la limite admissible pendant tout l'engrènement, la rouge la dépasse : la sécurité en fatigue passe de 1,18 (rupture probable) à 1,66 (conforme).
+
 **Comment lire les animations :**
 1. **À gauche, la paire complète.** Le pignon (20 dents, en bas) est entraîné par le moteur ; il fait tourner la roue (40 dents, en haut). Le cercle rouge suit **la dent étudiée** pendant qu'elle traverse la zone d'engrènement.
 2. **À droite, le zoom sur cette dent.** On voit sa forme, les dents de la roue qui appuient sur elle, et le **pied de la dent**, là où la fissure démarre.
@@ -48,7 +56,7 @@ Démarche : dessin des dentures par simulation du taillage, modèle de la paire 
 
 À comparer entre les deux animations : la couleur au pied de la dent quand elle est seule en prise (rouge pour la denture d'origine, jaune-vert pour la denture optimisée) et la hauteur du pic sur le graphe.
 
-### 4.3 Définitions
+### 4.4 Définitions
 
 **Engrènement et rapport de conduite.** Pendant la rotation, le point de contact entre deux dents glisse du pied vers la tête de la dent du pignon. Le rapport de conduite $`\varepsilon_\alpha`$ indique combien de paires de dents sont en prise en moyenne. Ici $`\varepsilon_\alpha = 1{,}64`$ : la charge est partagée entre deux dents la plupart du temps, mais **une seule dent porte tout l'effort** pendant une partie du passage.
 
@@ -62,7 +70,7 @@ Démarche : dessin des dentures par simulation du taillage, modèle de la paire 
 
 **Grenaillage de précontrainte.** C'est un traitement de surface : on projette à grande vitesse de petites billes d'acier sur le pied de dent. Chaque bille tasse le métal en surface, qui reste ensuite comprimé. Une fissure de fatigue a besoin de traction pour s'ouvrir : cette compression permanente retarde son départ. C'est un renfort supplémentaire courant sur les engrenages, les ressorts et les arbres.
 
-### 4.4 Phénomènes observés sur le modèle simulé
+### 4.5 Phénomènes observés sur le modèle simulé
 
 | Phénomène | Ce qu'on voit | Valeur calculée (denture d'origine) |
 |---|---|---|
@@ -71,7 +79,7 @@ Démarche : dessin des dentures par simulation du taillage, modèle de la paire 
 | **Concentration de contrainte** | Tache rouge au raccordement, côté flanc qui pousse | Pic de 516 MPa |
 | **Effet de l'optimisation** | Tache jaune-vert, plus diffuse, sur la denture optimisée | 366 MPa, soit − 29 % |
 
-### 4.5 Lecture des couleurs
+### 4.6 Lecture des couleurs
 
 **Ce que représente la couleur :** la première contrainte principale, c'est-à-dire la **traction** maximale en chaque point, de 0 (bleu) à 500 MPa (rouge), au couple nominal de 400 N·m. C'est la grandeur qui ouvre une fissure de fatigue.
 
@@ -276,5 +284,5 @@ La denture optimisée C suffit à elle seule : $`S_F`$ passe de 1,18 à 1,66.
 | `scripts/gear_pair.py` | Dessin du pignon et de la roue par simulation du taillage |
 | `scripts/iso6336.py` | Facteurs $`Y_F`$ et $`Y_S`$ selon ISO 6336-3, méthode B |
 | `scripts/pair_post.py` | Interpolation des résultats COMSOL au couple nominal |
-| `scripts/graphes_paire.py`, `scripts/figs_paire.py`, `scripts/anim_pair.py` | Graphiques, figures et animations commentées |
+| `scripts/graphes_paire.py`, `scripts/figs_paire.py`, `scripts/anim_pair.py`, `scripts/anim_comparaison.py` | Graphiques, figures et animations commentées |
 | `results/E16_paire_A_400Nm.csv`, `results/E16_paire_C_400Nm.csv` | Contrainte au pied et part de charge pour chaque position |
