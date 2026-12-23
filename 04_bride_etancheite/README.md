@@ -142,20 +142,13 @@ Seul le frottement du filetage change ; tout le reste est identique.
 | Contrainte nominale dans les vis | 137 MPa (21 % de $`R_e`$) | 264 MPa (41 % de $`R_e`$) |
 | **Verdict à l'épreuve (24 bar)** | **Fuite** | **Étanche** |
 
-### 6.2 Coupe déformée simulée : problème et solution
+### 6.2 Problème et solution simulés
 
-![Coupe déformée, cas A et cas B](results/E02_coupe_A_B.png)
+![Problème et solution, mêmes conditions](results/E02_coupe_A_B.png)
 
-**Lecture des couleurs :** contrainte de von Mises dans l'acier, de 0 (bleu) à 400 MPa (rouge), même échelle pour les deux cas ; déformée amplifiée 80 fois. **La couleur ne montre pas l'étanchéité :** le cas B est plus rouge parce que ses vis sont serrées deux fois plus fort, ce qui est voulu ; c'est justement ce serrage qui comprime le joint à 30,9 MPa au lieu de 15,2 MPa. L'étanchéité se lit sur l'animation et sur les graphes du joint (partie 4).
-
-| Zone | Cas A | Cas B | Signification |
-|---|---|---|---|
-| Bride | Bleu | Bleu à cyan | Peu sollicitée : elle ne casse pas, elle pivote |
-| Bord intérieur du joint | Écarté | Écarté, mais joint serré à 30,9 MPa | Dans le cas B, la rotation existe toujours mais le joint garde le double du seuil |
-| Vis | Jaune | Rouge | Précharge doublée : 264 MPa nominal, encore loin de $`R_e`$ = 640 MPa |
-| Raccordement tube/bride | Cyan | Rouge | Flexion du tube due à la rotation de bride |
-
-**Point de vigilance du cas B :** au pied de la soudure, le tube atteint localement 360 à 400 MPa en calcul élastique, au-dessus de $`R_e`$ ≈ 250 MPa ; à 6 mm du pied de soudure, il redescend à 230 MPa. C'est une contrainte de flexion **secondaire** (imposée par la rotation de la bride, elle disparaît dès que le métal s'adapte), sous la limite d'adaptation de l'EN 13445-3, $`2\,R_e`$ = 500 MPa. Une plastification locale au premier serrage est donc admise. Sur une ligne qui cycle souvent en pression, ce point est à suivre en fatigue.
+**Lecture :** à gauche le problème (cas A), à droite la solution (cas B), à 16 bar dans les mêmes conditions.
+* **① Étanchéité, le critère qui décide :** joint vu de dessous, couleur = serrage du joint, **noir = sous 15 MPa**. Cas A : large anneau noir au bord intérieur, l'eau entre et la bride fuit dès 18 bar. Cas B : anneau jaune à rouge, seul un fin liseré reste noir : étanche jusqu'à 40 bar.
+* **② Résistance, la vérification :** coupe déformée, couleur = contrainte de von Mises dans l'acier (0 à 400 MPa). La solution paraît plus rouge parce que les vis serrent deux fois plus : c'est attendu et ce n'est pas un défaut. Vis : 264 MPa, loin de $`R_e`$ = 640 MPa. Tube : 360 à 400 MPa au pied de la soudure, redescendant à 230 MPa à 6 mm ; c'est une flexion **secondaire**, imposée par la rotation de bride, sous la limite d'adaptation de l'EN 13445-3 ($`2\,R_e`$ = 500 MPa). Une plastification locale au premier serrage est admise ; sur une ligne qui cycle souvent en pression, ce point est à suivre en fatigue.
 
 ## 7. Préconisations
 
