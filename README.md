@@ -43,6 +43,7 @@ Simulations par éléments finis réalisées sous COMSOL Multiphysics, chacune p
 |---|---|---|
 | [P01 : cadre de vélo](5_Projets_portfolio/P01_cadre_velo) | Un cadre en aluminium fissure au nœud de selle | Mécanique du solide 3D, concentration de contrainte aux raccords soudés ; haubans recentrés + manchon : 707 → 228 MPa, sécurité 0,39 → 1,21 |
 | [P02 : fuselage d'hélicoptère composite](5_Projets_portfolio/P02_fuselage_helicoptere) | Les plis carbone cassent aux coins de porte, à la jonction de la poutre et à la fixation BTP | Coques multicouches, critère de rupture pli par pli, théorie des stratifiés ; drapage ±45° + coins R 150 + doubleurs : indice de rupture 10,7 → 0,92 |
+| [P03 : fer à repasser](5_Projets_portfolio/P03_fer_a_repasser) | La semelle roussit le tissu (285 °C) et la pointe reste froide (108 °C) | Effet Joule couplé à la thermique, thermostat, régime établi et chauffe ; résistance allongée + semelle 6 mm + thermostat au centre : 159-219 °C, 79 % de la surface utile |
 | [P05 : fuselage avec hublots](5_Projets_portfolio/P05_fuselage_hublots) | Un fuselage pressurisé fissure aux coins des hublots | Coques minces, non-linéarité géométrique, validation pR/t à 1 % ; coins arrondis + cadre de hublot : 723 → 245 MPa, sécurité 0,48 → 1,41 |
 
 ## Compétences

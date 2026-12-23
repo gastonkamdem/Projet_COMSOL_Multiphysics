@@ -1,0 +1,2 @@
+Ts aveTh(T) "Température lue par le thermostat (moyenne sur la pastille)"
+Lw intCore(1)/Ac "Longueur développée de l'élément chauffant"
