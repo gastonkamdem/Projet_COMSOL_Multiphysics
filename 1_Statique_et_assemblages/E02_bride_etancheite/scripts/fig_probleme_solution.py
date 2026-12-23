@@ -10,12 +10,19 @@ U, out = sys.argv[1], sys.argv[2]
 JA = Image.open(f"{U}/frames/J_1_05.png").convert("RGB").crop((240, 160, 770, 735))
 JO = Image.open(f"{U}/frames/JO_1_05.png").convert("RGB").crop((240, 160, 770, 735))
 crop = (250, 560, 1500, 1500)
-SA = Image.open(f"{U}/E02_coupe_A400_raw.png").convert("RGB").crop(crop)
-SO = Image.open(f"{U}/E02_coupe_O400_raw.png").convert("RGB").crop(crop)
+SA = Image.open(f"{U}/E02_coupe_A_reel_raw.png").convert("RGB").crop(crop)
+SO = Image.open(f"{U}/E02_coupe_O_reel_raw.png").convert("RGB").crop(crop)
 fig = plt.figure(figsize=(17, 16), dpi=100)
 box = dict(boxstyle="round,pad=0.25", fc="white", ec="none", alpha=0.9)
-L = [("Raccordement\ntube/bride", (810, 1220), (330, 1120)), ("Bride", (950, 1290), (1000, 1080)),
-     ("Vis M16", (1080, 1400), (1260, 1230)), ("Joint", (860, 1395), (330, 1420))]
+LA = [("Tube", (790, 800), (450, 760)), ("Bride plate", (900, 1380), (450, 1200)), ("Joint large", (900, 1458), (450, 1440)),
+      ("Écrou", (1100, 1260), (1300, 1120)), ("Vis M16 (tige)", (1055, 1420), (1300, 1400))]
+LO = [("Tube", (790, 800), (450, 760)), ("Collerette", (850, 1240), (450, 1080)), ("Bride", (900, 1380), (450, 1250)),
+      ("Joint étroit", (880, 1458), (450, 1440)), ("Écrou", (1040, 1090), (1300, 960)), ("Douille de 30 mm", (1108, 1200), (1300, 1110)),
+      ("Vis M16 (tige)", (1035, 1380), (1300, 1380))]
+JL = {0: [("Tube DN100", (265, 90), (40, 40)), ("Bride plate", (480, 420), (430, 530)), ("Écrous des 8 vis M16", (155, 270), (10, 200)),
+          ("Joint Ø115 × Ø162", (415, 385), (380, 200)), ("Noir : joint trop peu serré", (300, 480), (20, 560))],
+      1: [("Tube DN100", (265, 90), (40, 40)), ("Bride à collerette", (480, 420), (380, 530)), ("Écrous sur douilles", (155, 185), (10, 230)),
+          ("Joint Ø115 × Ø140", (405, 380), (380, 200))]}
 fig.text(0.02, 0.988, "Mêmes conditions : 16 bar, même précharge 21,4 kN par vis, mêmes vis M16 8.8, même tube, même perçage",
          fontsize=15, va="top")
 cols = [("PROBLÈME : bride plate, joint large\nvis 8.8, 100 N·m sur filetage sec", "#c0392b", JA, SA,
@@ -24,17 +31,19 @@ cols = [("PROBLÈME : bride plate, joint large\nvis 8.8, 100 N·m sur filetage s
         ("SOLUTION : collerette, joint étroit, douilles\nd'allongement, 52 N·m sur filetage lubrifié", "#1e8449", JO, SO,
          "Joint : 31,9 MPa en moyenne, aucune zone noire :\nÉTANCHE au-delà de 40 bar",
          "Tube : 127 MPa, collerette 191 MPa (76 % de Re).\nVis : 211 MPa en fibre extrême (33 % de Re), soit − 26 %.")]
-LS = L + [("Douille", (1170, 1150), (1300, 1000))]
 for k, (t, c, J, S, cap1, cap2) in enumerate(cols):
     x0 = 0.02 + k * 0.46
     fig.text(x0, 0.945, t, fontsize=17, color=c, fontweight="bold", va="top")
     ax = fig.add_axes([x0, 0.54, 0.40, 0.33]); ax.imshow(J); ax.axis("off")
+    for txt, p, t2 in JL[k]:
+        ax.annotate(txt, p, t2, fontsize=10, fontweight="bold", bbox=box, va="center", arrowprops=dict(arrowstyle="-", lw=1),
+                    annotation_clip=False)
     ax.set_title("① Étanchéité : serrage du joint, vu de dessous", fontsize=13, loc="left")
     fig.text(x0, 0.53, cap1, fontsize=13, color=c, va="top", fontweight="bold")
-    fig.text(x0, 0.455, "② Résistance : contrainte dans l'acier, coupe déformée × 80", fontsize=13, va="top")
+    fig.text(x0, 0.455, "② Résistance : contrainte dans l'acier, coupe à l'échelle réelle", fontsize=13, va="top")
     fig.text(x0, 0.43, cap2, fontsize=12.5, color=c, va="top", fontweight="bold")
     ax = fig.add_axes([x0, 0.01, 0.44, 0.36]); ax.imshow(S); ax.axis("off")
-    for txt, (px, py), (tx, ty) in (L if k == 0 else LS):
+    for txt, (px, py), (tx, ty) in (LA if k == 0 else LO):
         ax.annotate(txt, (px - crop[0], py - crop[1]), (tx - crop[0], ty - crop[1]), fontsize=10, fontweight="bold",
                     bbox=box, va="center", arrowprops=dict(arrowstyle="-", lw=1))
 cax = fig.add_axes([0.93, 0.59, 0.012, 0.24])

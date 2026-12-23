@@ -136,7 +136,8 @@ Même tube, même diamètre et même épaisseur de bride, même perçage, **mêm
 
 **Lecture :** à gauche le problème, à droite la solution, à 16 bar.
 * **① Étanchéité :** couleur = serrage du joint, **noir = sous 15 MPa**. Problème : large anneau noir, l'eau entre. Solution : anneau jaune à orange, aucune zone noire.
-* **② Résistance :** couleur = contrainte de von Mises dans l'acier, même échelle. La collerette supprime la tache au raccordement tube/bride. La vis porte le même effort, mais la douille la rend 2,4 fois plus longue : pour la même rotation de bride, elle fléchit beaucoup moins (211 MPa au lieu de 287 MPa). Le petit point rouge sous l'écrou est une arête vive collée du modèle (singularité numérique), présente dans les deux cas et sans signification physique.
+* **② Résistance :** couleur = contrainte de von Mises dans l'acier, même échelle. La géométrie est montrée **à l'échelle réelle** : les déplacements sont de quelques centièmes de millimètre et la bride ne pivote que de 2 millièmes de radian, invisibles à l'œil. Ce petit pivotement suffit pourtant à décomprimer le bord intérieur du joint : c'est lui qui fait fuir la bride plate. La collerette rigidifie la bride : le raccordement tube/bride passe de 216 à 127 MPa.
+* **Pourquoi la vis paraît différente :** c'est la même vis M16 8.8, mais plus longue de 30 mm. La **douille d'allongement** (tube d'acier Ø24 × Ø18) est glissée sous l'écrou ; dans la coupe on voit donc, de bas en haut, la tige de la vis entourée de la douille, puis l'écrou. Plus longue, la vis fléchit moins quand la bride pivote : 211 MPa au lieu de 287 MPa. Les petits points rouges sous l'écrou sont des arêtes vives collées du modèle (singularités numériques), sans signification physique.
 
 ## 7. Préconisations
 

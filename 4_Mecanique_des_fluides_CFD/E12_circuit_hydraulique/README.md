@@ -11,6 +11,10 @@ Sur une presse hydraulique, l'huile monte à plus de 70 °C en quelques heures e
 
 **Lecture :** coupe du tube dans son plan de symétrie, même échelle de couleur et de longueur. Problème : l'huile arrive à 8,3 m/s ; dans le coude vif, elle décolle de la paroi intérieure (zone bleue : tourbillons, aucune vitesse utile) et se plaque en jet contre la paroi extérieure (rouge : 14,5 m/s). Cette agitation transforme la pression en chaleur. Solution : 3,4 m/s, le coude cintré guide l'huile sans décollement.
 
+![Particules d'huile dans les deux coudes](results/E12_particules.gif)
+
+**Lecture de l'animation :** des particules d'huile sont transportées par le champ de vitesse calculé, dans le plan de symétrie, au ralenti (71 ms de temps réel). Couleur = vitesse de chaque particule. Problème : les particules accélèrent jusqu'à 14,5 m/s contre la paroi extérieure ; la zone vide le long de la paroi intérieure est la zone décollée, où l'huile ne s'écoule plus ; au fond du perçage, l'huile stagne (bleu foncé). Solution : les particules suivent le coude à vitesse régulière, 3 fois plus lentement.
+
 ## 2. Données d'entrée et hypothèses
 
 | Élément | Donnée |
@@ -121,3 +125,4 @@ L'écart de 5 % entre la CFD et la loi de Blasius, et le coefficient du coude vi
 |---|---|
 | `E12_probleme.mph`, `E12_solution.mph` | Modèles COMSOL (sur le PC) |
 | `scripts/E12_analyse.py` | Pertes de charge, coefficient de coude, extrapolation à la ligne, graphiques |
+| `scripts/E12_anim_particules.py` | Animation des particules à partir du champ de vitesse exporté de COMSOL (*Point 3D*, grille de 0,5 mm) |
