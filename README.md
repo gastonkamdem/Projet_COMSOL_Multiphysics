@@ -42,6 +42,7 @@ Simulations par éléments finis réalisées sous COMSOL Multiphysics, chacune p
 | Étude | Problème | Ce qui est démontré |
 |---|---|---|
 | [P01 : cadre de vélo](5_Projets_portfolio/P01_cadre_velo) | Un cadre en aluminium fissure au nœud de selle | Mécanique du solide 3D, concentration de contrainte aux raccords soudés ; haubans recentrés + manchon : 707 → 228 MPa, sécurité 0,39 → 1,21 |
+| [P05 : fuselage avec hublots](5_Projets_portfolio/P05_fuselage_hublots) | Un fuselage pressurisé fissure aux coins des hublots | Coques minces, non-linéarité géométrique, validation pR/t à 1 % ; coins arrondis + cadre de hublot : 723 → 245 MPa, sécurité 0,48 → 1,41 |
 
 ## Compétences
 
