@@ -12,6 +12,7 @@ Simulations par éléments finis réalisées sous COMSOL Multiphysics, chacune p
 |---|---|---|
 | [Clé mixte M8](1_Statique_et_assemblages/cle_M8_flexion) | Une clé plastifie quand l'opérateur force | Statique linéaire, vérification RDM, choix du matériau (50CrV4) |
 | [E01 : console de tuyauterie DN200](1_Statique_et_assemblages/E01_console_tuyauterie) | Un support mural fissure dans l'angle | Concentration de contrainte, deux solutions comparées (tôle épaissie, congé plein) |
+| [E03 : réservoir sous pression DN1000](1_Statique_et_assemblages/E03_reservoir_fond) | Un fond de réservoir reste gonflé après l'épreuve | Axisymétrique, élastoplasticité, montée / décharge, EN 13445 ; fond elliptique 2:1 à même épaisseur : pic − 61 %, aucune déformation permanente |
 | [E02 : bride DN100 PN16](1_Statique_et_assemblages/E02_bride_etancheite) | Une bride fuit alors que les vis sont serrées | Assemblage boulonné 3D, précharge, rotation de bride ; solution : mêmes vis, joint × 2, tube − 45 %, vis − 10 %, étanche au-delà de 40 bar |
 
 ### 2. Dynamique et vibrations
@@ -44,6 +45,7 @@ Simulations par éléments finis réalisées sous COMSOL Multiphysics, chacune p
 | Dynamique des rotors : modes, vitesses critiques, balourd, dynamique explicite | E15 |
 | Engrenages : taillage simulé, engrènement, ISO 6336-3 | E16 |
 | Fatigue, concentration de contrainte, critères normatifs | E01, E16 |
+| Appareils à pression : axisymétrie, plasticité avec décharge, EN 13445-3 | E03 |
 | CFD turbulente (k-ε) stationnaire et instationnaire, suivi de particules, pertes de charge, bilan thermique d'un circuit | E12 |
 | Vérification analytique (RDM, modèles à deux masses, normes, Darcy-Weisbach) | toutes les études |
 | Post-traitement et animations en Python (NumPy, Matplotlib), pilotage de COMSOL (MPh) | toutes les études |
