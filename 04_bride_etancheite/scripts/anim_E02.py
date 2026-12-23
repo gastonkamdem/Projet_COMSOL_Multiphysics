@@ -1,11 +1,13 @@
-"""Animation E02 : mise en pression de la bride, cas A (filetage sec) et cas B (lubrifié)."""
+"""Animation E02 : mise en pression, problème (bride plate, filetage sec) et solution optimisée.
+Usage : python anim_E02.py dossier_images balayage_probleme.csv balayage_solution.csv sortie"""
 import sys
 import numpy as np
 import matplotlib
 from PIL import Image, ImageDraw, ImageFont
 
-src, csv, out = sys.argv[1:4]
-bal = np.genfromtxt(csv, delimiter=",", names=True)
+src, csvA, csvO, out = sys.argv[1:5]
+QA = np.genfromtxt(csvA, delimiter=",", names=True)["Qg_MPa"][:11]
+QO = np.genfromtxt(csvO, delimiter=",", names=True)["Qg_MPa"]
 FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FR = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 f26, f18, f16, f14, f13 = (ImageFont.truetype(FB, 26), ImageFont.truetype(FB, 18),
@@ -15,7 +17,7 @@ W, H = 1240, 860
 jet = matplotlib.colormaps["jet"]
 
 def panel(cas, lv):
-    im = Image.open(f"{src}/J_{cas}_{lv:02d}.png").convert("RGB").crop((240, 160, 770, 735))
+    im = Image.open(f"{src}/{'J_1' if cas == 1 else 'JO_1'}_{lv:02d}.png").convert("RGB").crop((240, 160, 770, 735))
     return im.resize((560, int(560 * im.height / im.width)))
 
 def gauge(d, x, y, w, q, ok):
@@ -37,16 +39,15 @@ for lv in range(1, 12):
     d.text((24, 52), "Couleur : contrainte de compression du joint (MPa). Noir : joint trop peu serré, non étanche (σ < 15 MPa)",
            font=f14, fill="#444")
     d.text((W / 2 - 150, 82), f"Pression intérieure : {p:2d} bar", font=f26, fill="#c0392b" if p >= 16 else "#111")
-    for k, (cas, titre, sous) in enumerate(((1, "Cas A : couple 100 N·m, filetage sec",
-                                             "K ≈ 0,29, précharge 21,4 kN par vis"),
-                                            (2, "Cas B : couple 100 N·m, filetage lubrifié",
-                                             "K ≈ 0,15, précharge 41,5 kN par vis"))):
+    for k, (cas, titre, sous) in enumerate(((1, "PROBLÈME : bride plate, joint Ø115 × Ø162",
+                                             "vis 8.8, 100 N·m à sec : 21,4 kN par vis"),
+                                            (2, "SOLUTION : collerette, joint Ø115 × Ø140",
+                                             "vis 10.9, 52 N·m lubrifié : 21,4 kN par vis"))):
         x0 = 30 + k * 600
-        d.text((x0, 128), titre, font=f18, fill="#111")
+        d.text((x0, 128), titre, font=f18, fill="#c0392b" if cas == 1 else "#1e8449")
         d.text((x0, 152), sous, font=f14, fill="#555")
         img.paste(panel(cas, lv), (x0, 175))
-        i = (cas - 1) * 11 + (lv - 1)
-        q = bal["Qg_MPa"][i]
+        q = (QA if cas == 1 else QO)[lv - 1]
         ok = q >= QS
         gauge(d, x0 + 10, 790, 520, q, ok)
         if not ok:
