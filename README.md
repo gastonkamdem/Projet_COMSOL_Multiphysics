@@ -12,7 +12,7 @@ Simulations par éléments finis réalisées sous COMSOL Multiphysics, chacune p
 |---|---|---|
 | [Clé mixte M8](1_Statique_et_assemblages/cle_M8_flexion) | Une clé plastifie quand l'opérateur force | Statique linéaire, vérification RDM, choix du matériau (50CrV4) |
 | [E01 : console de tuyauterie DN200](1_Statique_et_assemblages/E01_console_tuyauterie) | Un support mural fissure dans l'angle | Concentration de contrainte, deux solutions comparées (tôle épaissie, congé plein) |
-| [E02 : bride DN100 PN16](1_Statique_et_assemblages/E02_bride_etancheite) | Une bride fuit alors que les vis sont serrées | Assemblage boulonné 3D, précharge, rotation de bride ; solution : joint × 2, tube − 41 %, vis − 26 %, étanche au-delà de 40 bar |
+| [E02 : bride DN100 PN16](1_Statique_et_assemblages/E02_bride_etancheite) | Une bride fuit alors que les vis sont serrées | Assemblage boulonné 3D, précharge, rotation de bride ; solution : mêmes vis, joint × 2, tube − 45 %, vis − 10 %, étanche au-delà de 40 bar |
 
 ### 2. Dynamique et vibrations
 

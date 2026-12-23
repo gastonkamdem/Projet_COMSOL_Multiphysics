@@ -19,7 +19,7 @@ Sur une ligne d'eau DN100 PN16, une bride fuit pendant l'épreuve hydraulique à
 | Bride | Plate EN 1092-1 type 01, PN16, Ø220 × 20 mm, 8 trous Ø18 sur Ø180, acier P250GH |
 | Joint | Fibre comprimée EN 1514-1, Ø115 × Ø162 × 2 mm, $`E_g`$ = 400 MPa |
 | Vis | 8 × M16 classe 8.8, $`A_s`$ = 157 mm², $`R_e`$ = 640 MPa ; dans le modèle, tige de Ø14,1 mm (même section résistante $`A_s`$) et écrou Ø24 (cote sur plats) |
-| Solution étudiée | Bride à collerette EN 1092-1 type 11 (même Ø220 × 20 mm, même perçage, collerette Ø131 sur 20 mm, congé R8) ; joint fibre Ø115 × Ø140 ; mêmes vis M16 8.8, rallongées par des douilles d'allongement de 30 mm sous les écrous ; 52 N·m sur filetage lubrifié ($`K`$ = 0,15) : même précharge 21,4 kN |
+| Solution étudiée | Bride à collerette EN 1092-1 type 11 (même Ø220 × 20 mm, même perçage, collerette Ø131 sur 20 mm, congé R8) ; joint fibre étroit Ø140 × Ø162, déplacé vers les vis ; **mêmes vis M16 8.8 et mêmes écrous, de même longueur** ; 52 N·m sur filetage lubrifié ($`K`$ = 0,15) : même précharge 21,4 kN |
 | Serrage | 100 N·m sur filetage sec ($`K`$ = 0,29) : précharge 21,4 kN par vis |
 | Pressions | Service 16 bar, épreuve 24 bar, calcul de 0 à 40 bar |
 | Comportement | Élastique linéaire, petites déformations, statique |
@@ -62,9 +62,9 @@ Interface *Mécanique du solide*, étude *Stationnaire*. Deux actions pilotent l
 | ⑥ | Écrou / bride, joint / bride | *Mécanique du solide > Continuité* | Paires créées par *Constituer un assemblage* | Liaisons collées |
 | | Autres faces | *Libre* | Aucun | Surfaces extérieures, trou de vis avec jeu |
 
-**Comment on applique la précharge :** un premier calcul avec `dB` = −0,01 mm donne l'effort dans la vis ; l'assemblage étant élastique, une règle de trois donne le raccourcissement qui produit la précharge voulue, 21,4 kN : −0,106 mm pour le problème, −0,211 mm pour la solution (vis plus longue et joint plus étroit, donc plus souples). On garde ensuite `dB` fixe et on balaye `p` de 0 à 40 bar.
+**Comment on applique la précharge :** un premier calcul avec `dB` = −0,01 mm donne l'effort dans la vis ; l'assemblage étant élastique, une règle de trois donne le raccourcissement qui produit la précharge voulue, 21,4 kN : −0,106 mm pour le problème, −0,123 mm pour la solution (joint plus étroit, donc plus souple). On garde ensuite `dB` fixe et on balaye `p` de 0 à 40 bar.
 
-**Modèle optimisé :** même fichier, quatre modifications seulement : profil de la bride dans le *Plan de travail 1* (collerette Ø131 sur 20 mm, congé de 8 mm par *Congé*) ; paramètre `rg2` = 70 mm (joint Ø140) ; douille Ø24 × Ø18 de hauteur `Ld` = 30 mm sous l'écrou (*Cylindre*, *Différence*, *Union* avec la bride), tige de vis allongée d'autant et paire *Écrou / douille* en *Continuité* ; `dB` recalé. Conditions aux limites, maillage et étude sont identiques.
+**Modèle optimisé :** même fichier, trois modifications seulement : profil de la bride dans le *Plan de travail 1* (collerette Ø131 sur 20 mm, congé de 8 mm par *Congé*) ; paramètres `rg1` = 70 mm et `rg2` = 81 mm (joint Ø140 × Ø162) ; `dB` recalé. Vis, écrous, conditions aux limites, maillage et étude sont identiques.
 
 ## 4. Résultats
 
@@ -72,13 +72,13 @@ Interface *Mécanique du solide*, étude *Stationnaire*. Deux actions pilotent l
 
 ![Serrage moyen du joint en fonction de la pression](results/E02_serrage_vs_pression.png)
 
-**Lecture :** à précharge égale, le joint de la solution est **deux fois plus serré** (34,1 MPa contre 16,8 MPa au montage), car l'effort des vis se répartit sur une surface deux fois plus petite. Le problème coupe le seuil à **18 bar** : fuite à l'épreuve de 24 bar, comme sur le chantier. La solution garde 28,5 MPa à 40 bar. **Prédiction :** avec 20 % de relaxation du joint (courant pour un joint fibre), le problème fuirait dès la mise en service ; la solution garderait encore 25 MPa à 16 bar.
+**Lecture :** à précharge égale, le joint de la solution est **deux fois plus serré** (32,8 MPa contre 16,8 MPa au montage), car l'effort des vis se répartit sur une surface deux fois plus petite. Le problème coupe le seuil à **18 bar** : fuite à l'épreuve de 24 bar, comme sur le chantier. La solution garde 27,3 MPa à 40 bar. **Prédiction :** avec 20 % de relaxation du joint (courant pour un joint fibre), le problème fuirait dès la mise en service ; la solution garderait encore 24 MPa à 16 bar.
 
 ### 4.2 Répartition du serrage sur la largeur du joint
 
 ![Profil du serrage du joint](results/E02_profil_joint.png)
 
-**Lecture :** dans le problème, le joint est 4 fois plus serré au bord extérieur qu'au bord intérieur : la bride plate pivote (rotation de bride) et plus de la moitié de la largeur passe sous le seuil. Dans la solution, la collerette rigidifie la bride et le joint étroit est porté près du tube : le serrage est presque uniforme (25 à 36 MPa) et partout au-dessus du seuil.
+**Lecture :** dans le problème, le joint est 4 fois plus serré au bord extérieur qu'au bord intérieur : la bride plate pivote (rotation de bride) et plus de la moitié de la largeur passe sous le seuil. Dans la solution, la collerette rigidifie la bride et le joint étroit est porté près des vis : le bras de levier vis / joint passe de 23 à 10 mm, la bride pivote beaucoup moins et le serrage est presque uniforme (25 à 33 MPa à 16 bar), partout au-dessus du seuil.
 
 ## 5. Justification analytique
 
@@ -97,15 +97,15 @@ p_f = \frac{n\,F_p - Q_{S,min}\,A_g}{(1-\Phi)\,\pi\,d_{g1}^2/4}
 | $`T`$, $`K`$ | données | 100 N·m, 0,29 (problème) ; 52 N·m, 0,15 (solution) | Couple et coefficient de couple |
 | $`d`$, $`n`$ | données | 16 mm ; 8 | Diamètre et nombre de vis |
 | $`F_p`$ | $`T/(K\,d)`$ | 21,6 kN (les deux cas) | Précharge par vis |
-| $`A_g`$ | $`\pi\,(d_{g2}^2 - d_{g1}^2)/4`$ | 10 226 mm² (Ø162) ; 5 007 mm² (Ø140) | Surface du joint |
-| $`H`$ | $`p\,\pi\,d_{g1}^2/4`$ | 16,6 kN à 16 bar | Effet de fond |
-| $`\Phi`$ | $`\Delta F_{vis}/H`$, relevé COMSOL | 3,5 % ; 33 % | Part de l'effet de fond reprise par les vis (joint étroit plus souple) |
-| $`p_f`$ | formule ci-dessus | 18,2 bar ; 138 bar | Pression de fuite |
+| $`A_g`$ | $`\pi\,(d_{g2}^2 - d_{g1}^2)/4`$ | 10 226 mm² (Ø115 × Ø162) ; 5 218 mm² (Ø140 × Ø162) | Surface du joint |
+| $`H`$ | $`p\,\pi\,d_{g1}^2/4`$ | 16,6 kN ; 24,6 kN à 16 bar | Effet de fond |
+| $`\Phi`$ | $`\Delta F_{vis}/H`$, relevé COMSOL | 3,5 % ; 53 % | Part de l'effet de fond reprise par les vis (joint étroit plus souple) |
+| $`p_f`$ | formule ci-dessus | 18,2 bar ; 129 bar | Pression de fuite |
 
 | Grandeur | Analytique | COMSOL | Écart |
 |---|---|---|---|
-| Serrage au montage, problème / solution | 16,8 / 34,2 MPa | 16,8 / 34,1 MPa | 0,1 % / 0,3 % |
-| Serrage à 16 bar, problème / solution | 15,2 / 32,0 MPa | 15,2 / 31,9 MPa | 0,1 % / 0,3 % |
+| Serrage au montage, problème / solution | 16,8 / 32,9 MPa | 16,8 / 32,8 MPa | 0,1 % / 0,2 % |
+| Serrage à 16 bar, problème / solution | 15,2 / 30,7 MPa | 15,2 / 30,7 MPa | 0,1 % / 0,1 % |
 | Pression de fuite, problème | 18,2 bar | 18,1 bar | 0,6 % |
 
 L'ordre de grandeur est validé. Le calcul à la main vérifie l'équilibre des efforts ; seul le modèle 3D donne la rotation de bride, la flexion des vis et la répartition du serrage sur la largeur du joint.
@@ -121,12 +121,12 @@ Même tube, même diamètre et même épaisseur de bride, même perçage, **mêm
 | Grandeur | Problème | Solution optimisée | Effet |
 |---|---|---|---|
 | Bride | Plate, type 01 | **À collerette, type 11** | Bride plus rigide |
-| Joint | Ø115 × Ø162 | **Ø115 × Ø140** | Surface divisée par 2 |
-| Vis, serrage | M16 8.8 ; 100 N·m à sec | **M16 8.8 + douilles de 30 mm ; 52 N·m lubrifié** | Même précharge, vis plus longue et plus souple |
-| Serrage du joint au montage / à 16 bar | 16,8 / 15,2 MPa | **34,1 / 31,9 MPa** | × 2,1 |
-| Pression de fuite | 18 bar | **> 40 bar** (138 bar en analytique) | Épreuve à 24 bar validée |
-| Tube au raccordement | 216 MPa (86 % de $`R_e`$) | **127 MPa** tube, 191 MPa collerette (76 %) | − 41 % sur le tube |
-| Vis, fibre la plus tendue | 287 MPa : 45 % de $`R_e`$ | **211 MPa : 33 % de $`R_e`$** | − 26 % : la vis fléchit beaucoup moins |
+| Joint | Ø115 × Ø162 | **Ø140 × Ø162**, près des vis | Surface divisée par 2, bras de levier 23 → 10 mm |
+| Vis, serrage | M16 8.8 ; 100 N·m à sec | **mêmes M16 8.8 et écrous ; 52 N·m lubrifié** | Même précharge, même vis |
+| Serrage du joint au montage / à 16 bar | 16,8 / 15,2 MPa | **32,8 / 30,7 MPa** | × 2 |
+| Pression de fuite | 18 bar | **> 40 bar** (129 bar en analytique) | Épreuve à 24 bar validée |
+| Tube au raccordement | 216 MPa (86 % de $`R_e`$) | **118 MPa** tube et collerette (47 %) | − 45 % |
+| Vis, fibre la plus tendue | 287 MPa : 45 % de $`R_e`$ | **257 MPa : 40 % de $`R_e`$** | − 10 % : la vis fléchit moins |
 | Dispersion de la précharge | ± 25 à 30 % (couple à sec) | **± 15 à 20 %** (filetage lubrifié, couple contrôlé) | Précharge minimale garantie |
 | **Verdict à l'épreuve (24 bar)** | **Fuite** | **Étanche** | |
 
@@ -135,16 +135,16 @@ Même tube, même diamètre et même épaisseur de bride, même perçage, **mêm
 ![Problème et solution, mêmes conditions](results/E02_probleme_solution.png)
 
 **Lecture :** à gauche le problème, à droite la solution, à 16 bar.
-* **① Étanchéité :** couleur = serrage du joint, **noir = sous 15 MPa**. Problème : large anneau noir, l'eau entre. Solution : anneau jaune à orange, aucune zone noire.
-* **② Résistance :** couleur = contrainte de von Mises dans l'acier, même échelle. La géométrie est montrée **à l'échelle réelle** : les déplacements sont de quelques centièmes de millimètre et la bride ne pivote que de 2 millièmes de radian, invisibles à l'œil. Ce petit pivotement suffit pourtant à décomprimer le bord intérieur du joint : c'est lui qui fait fuir la bride plate. La collerette rigidifie la bride : le raccordement tube/bride passe de 216 à 127 MPa.
-* **Pourquoi la vis paraît différente :** c'est la même vis M16 8.8, mais plus longue de 30 mm. La **douille d'allongement** (tube d'acier Ø24 × Ø18) est glissée sous l'écrou ; dans la coupe on voit donc, de bas en haut, la tige de la vis entourée de la douille, puis l'écrou. Plus longue, la vis fléchit moins quand la bride pivote : 211 MPa au lieu de 287 MPa. Les petits points rouges sous l'écrou sont des arêtes vives collées du modèle (singularités numériques), sans signification physique.
+* **① Étanchéité :** couleur = serrage du joint, **noir = sous 15 MPa**. Problème : large anneau noir, l'eau entre. Solution : anneau jaune, aucune zone noire.
+* **② Résistance :** couleur = contrainte de von Mises dans l'acier, même échelle. La géométrie est montrée **à l'échelle réelle** : les déplacements sont de quelques centièmes de millimètre et la bride ne pivote que de 2 millièmes de radian, invisibles à l'œil. Ce petit pivotement suffit pourtant à décomprimer le bord intérieur du joint : c'est lui qui fait fuir la bride plate. La collerette rigidifie la bride : le raccordement tube/bride passe de 216 à 118 MPa.
+* **Vis et écrous :** identiques dans les deux coupes (même M16, même longueur, même écrou). Seuls la bride et la position du joint changent. Le joint étant plus près des vis, la bride pivote moins et la vis fléchit moins : 257 MPa au lieu de 287 MPa. Les petits points rouges sous l'écrou sont des arêtes vives collées du modèle (singularités numériques), sans signification physique.
 
 ## 7. Préconisations
 
 **Solution retenue, pour le remplacement des brides de la ligne :**
 * Bride à collerette EN 1092-1 type 11 DN100 PN16 (même encombrement, même perçage, soudure bout à bout).
-* Joint fibre à portée réduite Ø115 × Ø140 × 2 mm.
-* Vis M16 8.8 plus longues avec douilles d'allongement de 30 mm sous les écrous (acier, Ø24 × Ø18) : la vis devient plus élastique, fléchit moins et garde mieux sa précharge.
+* Joint fibre à portée réduite Ø140 × Ø162 × 2 mm, placé contre le cercle de perçage.
+* Vis M16 8.8 et écrous inchangés.
 * Filetage et faces d'appui lubrifiés (pâte MoS₂), serrage à 52 N·m en croix, 3 passes (30 %, 70 %, 100 %) puis une passe circulaire (ASME PCC-1).
 * Resserrer après 4 heures ou après la première montée en température (relaxation du joint).
 
@@ -153,7 +153,7 @@ Même tube, même diamètre et même épaisseur de bride, même perçage, **mêm
 ## 8. Conclusion
 
 - La bride fuit parce que 100 N·m sur filetage sec ne donnent que **21 kN** par vis et que la bride plate pivote : le bord intérieur du joint se décomprime, fuite dès **18 bar**.
-- Le **modèle optimisé**, à précharge égale, serre le joint deux fois plus (31,9 MPa en service), reste **étanche au-delà de 40 bar**, réduit de 41 % la contrainte du tube et de 26 % celle des vis.
+- Le **modèle optimisé**, à précharge égale, avec les mêmes vis et écrous, serre le joint deux fois plus (30,7 MPa en service), reste **étanche au-delà de 40 bar**, réduit de 45 % la contrainte du tube et de 10 % celle des vis.
 - Toutes les pièces sont améliorées sans augmenter l'effort de serrage.
 
 **Limites :** joint élastique linéaire et collé (valable tant qu'il reste comprimé, ce qui est le cas ici) ; $`Q_{S,min}`$ typique, à remplacer par la fiche EN 13555 du joint réel ; température et relaxation non modélisées.
