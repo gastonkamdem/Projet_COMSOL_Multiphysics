@@ -15,7 +15,7 @@ RA = {"A": (33.0, 63.0), "C": (33.9, 62.1)}  # rayons de tête pignon, roue
 A_ENT = 90.1
 
 def load(v):
-    d = np.genfromtxt(f"{src}/pair_{v}.csv", delimiter=",", names=True, invalid_raise=False)
+    d = np.genfromtxt(f"{src}/paire_{v}.csv", delimiter=",", names=True, invalid_raise=False)
     rows = {}
     for r in d:
         if np.isnan(r["M_Nm"]) or r["M_Nm"] <= 0:
@@ -31,7 +31,7 @@ def load(v):
         res.append((th, np.interp(T, M[o], s[o]), np.interp(T, M[o], sh[o])))
     return np.array(res)
 
-data = {v: load(v) for v in ("A", "C") if os.path.exists(f"{src}/pair_{v}.csv")}
+data = {v: load(v) for v in ("A", "C") if os.path.exists(f"{src}/paire_{v}.csv")}
 for v, r in data.items():
     np.savetxt(f"{out}/E16_paire_{v}_400Nm.csv", r, delimiter=",", fmt="%.4f",
                header="angle_pignon_deg,contrainte_pied_MPa,part_de_charge", comments="")

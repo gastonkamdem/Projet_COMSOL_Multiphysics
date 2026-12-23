@@ -66,18 +66,26 @@ for i, th in enumerate(TH):
     cxp, cyp = f(*rot(0, 29, th)); cxp, cyp = 20 + cxp * 0.16, 80 + cyp * 0.16
     dr.ellipse((cxp - 22, cyp - 22, cxp + 22, cyp + 22), outline="#c0392b", width=3)
     dr.text((cxp + 26, cyp + 10), "dent étudiée", font=f15, fill="#c0392b")
-    dr.text((20 + full.width * 0.5 - 60, 80 + full.height * 0.25), "roue (40 dents)", font=f15, fill="white")
-    dr.text((20 + full.width * 0.5 - 70, 80 + full.height * 0.83), "pignon (20 dents)", font=f15, fill="white")
+    dr.text((20, 90), "roue menée\n(40 dents)", font=f15, fill="#111")
+    dr.text((20, 80 + full.height - 60), "pignon moteur\n(20 dents)", font=f15, fill="#111")
+    dr.text((20 + full.width + 4, 80 + full.height // 2 - 40), "→", font=f22, fill="#c0392b")
     # zoom sur la dent étudiée
-    zx, zy = f(*rot(0, 28.6, th)); hw = 9.5 * s
+    zx, zy = f(*rot(0, 29.0, th)); hw = 7.5 * s
     z = raw.crop((int(zx - hw), int(zy - hw), int(zx + hw), int(zy + hw))).resize((560, 560))
     X0, Y0 = 560, 80
     img.paste(z, (X0, Y0))
     dr.rectangle((X0, Y0, X0 + 560, Y0 + 560), outline="#444", width=1)
     px, py = f(*rot(*FISS, th)); qx = X0 + (px - (zx - hw)) / (2 * hw) * 560; qy = Y0 + (py - (zy - hw)) / (2 * hw) * 560
-    dr.line((qx - 6, qy + 6, qx - 120, qy + 120), fill="#111", width=3)
-    dr.rounded_rectangle((qx - 300, qy + 118, qx - 60, qy + 168), 6, fill="white", outline="#111")
-    dr.text((qx - 292, qy + 124), "pied de dent tendu :\nla fissure démarre ici", font=f13, fill="#111")
+    bx0, by0 = X0 + 14, Y0 + 470
+    dr.line((qx, qy, bx0 + 120, by0), fill="#111", width=3)
+    dr.rounded_rectangle((bx0, by0, bx0 + 250, by0 + 52), 6, fill="white", outline="#111")
+    dr.text((bx0 + 8, by0 + 6), "pied de dent tendu :\nla fissure démarre ici", font=f15, fill="#111")
+    tx, ty = f(*rot(0, 31.0, th)); tx = X0 + (tx - (zx - hw)) / (2 * hw) * 560; ty = Y0 + (ty - (zy - hw)) / (2 * hw) * 560
+    dr.rounded_rectangle((X0 + 330, Y0 + 470, X0 + 548, Y0 + 522), 6, fill="white", outline="#c0392b")
+    dr.text((X0 + 338, Y0 + 476), "dent étudiée\n(pignon)", font=f15, fill="#c0392b")
+    dr.line((tx, ty, X0 + 400, Y0 + 470), fill="#c0392b", width=3)
+    dr.rounded_rectangle((X0 + 380, Y0 + 30, X0 + 548, Y0 + 58), 6, fill="white")
+    dr.text((X0 + 388, Y0 + 34), "dents de la roue", font=f15, fill="#111")
     dr.text((X0 + 8, Y0 + 6), "zoom sur la dent étudiée", font=f15, fill="#111")
     # étape de l'engrènement
     sh = SH[i]
