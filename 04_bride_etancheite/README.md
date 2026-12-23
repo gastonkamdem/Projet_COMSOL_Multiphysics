@@ -146,7 +146,7 @@ Seul le frottement du filetage change ; tout le reste est identique.
 
 ![Coupe déformée, cas A et cas B](results/E02_coupe_A_B.png)
 
-**Lecture des couleurs :** contrainte de von Mises dans l'acier, de 0 (bleu) à 400 MPa (rouge), même échelle pour les deux cas ; déformée amplifiée 80 fois.
+**Lecture des couleurs :** contrainte de von Mises dans l'acier, de 0 (bleu) à 400 MPa (rouge), même échelle pour les deux cas ; déformée amplifiée 80 fois. **La couleur ne montre pas l'étanchéité :** le cas B est plus rouge parce que ses vis sont serrées deux fois plus fort, ce qui est voulu ; c'est justement ce serrage qui comprime le joint à 30,9 MPa au lieu de 15,2 MPa. L'étanchéité se lit sur l'animation et sur les graphes du joint (partie 4).
 
 | Zone | Cas A | Cas B | Signification |
 |---|---|---|---|
