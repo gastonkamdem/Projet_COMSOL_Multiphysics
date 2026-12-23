@@ -103,3 +103,17 @@ for k in range(1, 25):
         dr.text((1250, 120 + 300 - 300 * q / 50 - 7), f"{q}", font=f12, fill="#333")
     frames.append(img)
 frames[0].save(f"{out}/E04_vibration.gif", save_all=True, append_images=frames[1:], duration=60, loop=0)
+
+# 7. Ce qui change : géométrie 3D problème / solution (tôle de dessus transparente, pièces ajoutées en vert)
+fig, axs = plt.subplots(2, 2, figsize=(20, 13), dpi=100)
+for i, (v_, t) in enumerate((("G", "vue de dessus, tôle transparente"), ("GB", "vue de dessous"))):
+    for j, (k, tt, c) in enumerate((("P", "PROBLÈME", ROUGE), ("S", "SOLUTION", VERT))):
+        ax = axs[i, j]; ax.imshow(im(f"{v_}_{k}", (0, 0, 1600, 950))); ax.axis("off")
+        ax.set_title(f"{tt} : {t}", color=c, fontsize=14, fontweight="bold", loc="left")
+ann(axs[0, 0], "tôle de dessus 10 mm\nposée sur 2 longerons :\nportée libre de 700 mm", (800, 520), (40, 820), ROUGE)
+ann(axs[0, 1], "4 traverses sous les pattes\ndu moteur et de la pompe", (1050, 420), (1050, 70), VERT)
+ann(axs[1, 1], "raidisseur longitudinal central", (820, 600), (900, 900), VERT)
+ann(axs[1, 0], "rien entre les longerons", (800, 560), (900, 900), ROUGE)
+fig.text(0.01, 0.015, "Géométrie COMSOL. Gris : pièces identiques dans les deux cas (tôle 10 mm, longerons, semelles, ancrages, machine en blanc transparent). "
+         "Vert : seules pièces ajoutées, tôles de 10 mm et 160 mm de haut (+ 55 kg).", fontsize=12)
+fig.subplots_adjust(left=0.005, right=0.995, top=0.96, bottom=0.05, wspace=0.02, hspace=0.08); fig.savefig(f"{out}/E04_ce_qui_change.png"); plt.close(fig)

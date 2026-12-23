@@ -4,6 +4,14 @@
 >
 > **Réponse de la simulation.** Le premier mode propre du châssis (27,0 Hz) coïncide avec la vitesse de service (27 Hz) : la tôle sous le moteur est en **résonance**, 48 mm/s, zone D de l'ISO 10816-3 (dommages). La vitesse ne pouvant pas changer, c'est **la structure** qu'on modifie : quatre traverses sous les pattes et un raidisseur central (même tôle, mêmes longerons, mêmes ancrages, même machine, même vitesse) repoussent le premier mode à **124 Hz** et la vibration tombe à **0,05 mm/s**.
 
+## La solution adoptée, avant les résultats
+
+![Ce qui change](results/E04_ce_qui_change.png)
+
+Seules les pièces vertes sont ajoutées : 4 traverses sous les pattes du moteur et de la pompe, et un raidisseur longitudinal central, en tôle de 10 mm sur 160 mm de haut, soudés aux longerons. Tout le reste est identique : tôle de dessus, longerons, semelles, ancrages, moteur, pompe, vitesse de service et balourd.
+
+## Le résultat
+
 ![Problème et solution](results/E04_probleme_solution.png)
 
 ![Animation](results/E04_vibration.gif)
