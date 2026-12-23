@@ -42,7 +42,7 @@ soit 43 N au nominal et 52 N à 27 Hz.
 
 ### 3.1 Géométrie et maillage
 
-Le châssis est modélisé en **coque** : tôle de dessus, âmes et semelles des deux longerons, traverses. Les traverses de la solution existent dans les deux modèles mais n'ont ni raideur ni masse quand `renf = 0` : **même géométrie, même maillage**, seul le paramètre change.
+Le châssis est modélisé en **coque** : tôle de dessus, âmes et semelles des deux longerons, traverses. Le problème et la solution ne diffèrent que par les traverses ajoutées ; tout le reste (tôle, longerons, ancrages, masses, balourd) est identique.
 
 ![Structure](results/E04_structure.png)
 
@@ -54,16 +54,71 @@ Le châssis est modélisé en **coque** : tôle de dessus, âmes et semelles des
 
 ![Conditions aux limites](results/E04_conditions_limites.png)
 
-| Nœud dans l'interface COMSOL | Sélection | Réglage |
+| Condition | Où | Pourquoi |
 |---|---|---|
-| Composant 1 › **Coque (shell)** | toutes les frontières | Épaisseur : `dS` (variable : tôle, âmes, semelles, traverses selon `renf`) |
-| Coque › Matériau élastique linéaire › **Amortissement** | toutes | Facteur de perte isotrope $\eta$ = 0,02 |
-| Coque › **Masse ajoutée 1** | emprise du moteur | Masse totale `mM` = 210 kg |
-| Coque › **Masse ajoutée 2** | emprise de la pompe | Masse totale `mP` = 160 kg |
-| Coque › **Encastrement** | 4 pattes d'ancrage | Déplacements et rotations bloqués |
-| Coque › **Chargement surfacique** (balourd) | emprise du moteur | Force par unité de surface : $(0,\ F_u,\ -i\,F_u)/(a_M b_M)$ : force tournante, $i$ donne le quart de tour de déphasage |
-| Étude 1 › **Fréquence propre** + Balayage paramétrique | — | 8 modes ; `renf` = 0, 1 |
-| Étude 2 › **Domaine fréquentiel** + Balayage paramétrique | — | 5 à 60 Hz par pas de 0,5 Hz ; `renf` = 0, 1 |
+| ① Masse du moteur, 210 kg | emprise du moteur (magenta) | le moteur pèse sur la tôle |
+| ② Masse de la pompe pleine, 160 kg | emprise de la pompe (jaune) | idem |
+| ③ Encastrement | 4 pattes d'ancrage (rouge) | tiges de scellement dans le massif béton |
+| ④ Balourd tournant | emprise du moteur | une force qui tourne une fois par tour d'arbre, de 43 N au nominal |
+| ⑤ Amortissement de l'acier soudé | tout le châssis | facteur de perte 0,02 |
+
+### 3.3 Reproduire le modèle dans COMSOL, clic par clic
+
+Le fichier à charger est [comsol/parametres.txt](comsol/parametres.txt). Les noms de menus sont ceux de COMSOL 6.x en français.
+
+**Étape 1 : nouveau modèle**
+Fichier › Nouveau › **Assistant de modèle** › **3D** › Mécanique des structures › **Coque (shell)** › Ajouter › Étude › **Fréquence propre** › Terminer.
+
+**Étape 2 : paramètres**
+Définitions globales › **Paramètres 1** › **Charger depuis un fichier** › `parametres.txt`.
+
+**Étape 3 : géométrie** (ruban **Géométrie**, chaque tôle est un **Plan de travail** contenant un **Rectangle**)
+
+| Tôle | Plan de travail | Rectangle |
+|---|---|---|
+| Tôle de dessus | xy, z = `H` | `Lx` × `Ly`, centré ; ajouter dans le même plan deux rectangles pour les emprises : moteur `aM` × `bM` centré en (`xM`, 0), pompe `aP` × `bP` centré en (`xP`, 0) |
+| Âmes des longerons (× 2) | zx, y = ± `Ly/2` | `H` × `Lx` |
+| Semelles (× 2) | xy, z = 0 | `Lx` × `bf` ; ajouter à chaque bout un rectangle `la` × `bf` : ce sont les pattes d'ancrage |
+| Traverses d'extrémité (× 2) | yz, x = ± `Lx/2` | `Ly` × `H` |
+| **Solution seulement** : traverses sous les pattes (× 4) | yz, x = `xM-aM/2`, `xM+aM/2`, `xP-aP/2`, `xP+aP/2` | `Ly` × `H` |
+| **Solution seulement** : raidisseur central | zx, y = 0 | `H` × `Lx` |
+| Assemblage | Booléens › **Union**, tout sélectionner, décocher **Conserver les frontières intérieures** › Construire tout | |
+
+Pour passer du problème à la solution dans l'interface : clic droit sur les 5 plans de travail « solution » › **Activer** (ou **Désactiver** pour le problème), puis Construire tout. Tout le reste est identique.
+
+**Étape 4 : matériau**
+Ruban Matériaux › Ajouter un matériau › Fer et acier › acier S235 : Module d'Young 210 GPa, Poisson 0,3, Masse volumique 7850 kg/m³.
+
+**Étape 5 : physique** (Composant 1 › Coque)
+
+| Nœud | Comment le créer | Sélection | Réglage à taper |
+|---|---|---|---|
+| Épaisseur et décalage 1 | existe déjà | toutes | `tw` (8 mm) |
+| Épaisseur et décalage 2 | clic droit sur Coque › Épaisseur et décalage | faces de la tôle de dessus | `tp` (10 mm) |
+| Épaisseur et décalage 3 | idem | semelles et pattes | `tf` (10 mm) |
+| Épaisseur et décalage 4 | idem | traverses de la solution | `tr` (10 mm) |
+| Amortissement | clic droit sur Matériau élastique linéaire 1 › **Amortissement** | toutes | Type : **Facteur de perte isotrope**, η = `eta` |
+| Masse ajoutée 1 | clic droit sur Coque › Masse et moment d'inertie › **Masse ajoutée** | emprise du moteur | Type : Masse totale, `mM` |
+| Masse ajoutée 2 | idem | emprise de la pompe | Masse totale, `mP` |
+| Encastrement | clic droit sur Coque › **Encastrement** | les 4 pattes d'ancrage | aucun réglage |
+| Chargement surfacique : balourd | clic droit sur Coque › **Chargement surfacique** | emprise du moteur | Type : Force par unité de surface ; y : `mr*eU*(2*pi*freq)^2/(aM*bM)` ; z : `-i*mr*eU*(2*pi*freq)^2/(aM*bM)` |
+
+Le `i` dans la composante z décale la force verticale d'un quart de tour par rapport à la force horizontale : c'est ce qui en fait une **force tournante**, comme un vrai balourd.
+
+**Étape 6 : maillage**
+Maillage 1 › Taille › Personnalisé : maximale **25 mm**, minimale **3 mm** › clic droit › **Triangulaire libre** › Construire tout.
+
+**Étape 7 : études**
+1. Étude 1 (Fréquence propre) : Nombre de fréquences propres **8**, Rechercher autour de **1 Hz** › Calculer.
+2. Ruban Étude › Ajouter une étude › **Domaine fréquentiel** ; Fréquences : `range(5,0.5,60)` › Calculer.
+3. Dans le nœud Chargement surfacique (balourd), vérifier qu'il est actif pour l'étude 2 (case cochée dans le tableau **Physique et variables** de l'étape d'étude).
+
+**Étape 8 : résultats**
+- Modes : Groupe de graphiques 3D › Surface `shell.disp`, sous-nœud **Déformation**.
+- Vitesse vibratoire : Surface, expression `2*pi*freq*sqrt(abs(u)^2+abs(v)^2+abs(w)^2)/sqrt(2)`, unité mm/s, plage 0 à 50, table Rainbow.
+- Courbe en fréquence : Résultats › Valeurs dérivées › **Maximum sur surface**, même expression, toutes les frontières › Évaluer › Tableau › Graphique.
+- Animation : clic droit sur le groupe de graphiques › **Animation** › Type de balayage : **Phase dynamique**.
+
 
 ## 4. Résultats commentés
 

@@ -53,31 +53,70 @@ Toute la cuve est modélisée en **coque** (surface moyenne des tôles) : virole
 
 ![Conditions aux limites](results/E03b_conditions_limites.png)
 
-| Nœud dans l'interface COMSOL | Sélection | Réglage |
+| Condition | Où | Pourquoi |
 |---|---|---|
-| Composant 1 › **Coque (shell)** | toutes les frontières | Épaisseur : `dShell` (variable, voir ci-dessous) |
-| Coque › **Matériau élastique linéaire 1** | toutes | Matériau P265GH : $E$ = 210 GPa, $\nu$ = 0,3 |
-| Coque › **Chargement surfacique 1** (pint) | toutes (filtré par `wet`) | Type : Pression suiveuse ; `wet*(pe+rhow*g_const*max(R-z,0))` |
-| Coque › **Poids propre** (pp) | toutes | Gravité −z |
-| Coque › **Déplacement imposé 1** (bfix) | semelle du berceau droit | $u_x = u_y = u_z = 0$ : **berceau fixe** |
-| Coque › **Déplacement imposé 2** (bglis) | semelle du berceau gauche | $u_y = u_z = 0$, $u_x$ libre : **berceau coulissant** |
-| Étude 1 › **Stationnaire** › Balayage auxiliaire | — | `renf` = 0 (problème), 1 (solution) |
+| ① Pression 14,3 bar + hauteur d'eau | toutes les faces mouillées (virole, fonds, cols) | épreuve hydraulique |
+| ② Berceau fixe | semelle du berceau droit, déplacements bloqués | ancré au sol |
+| ③ Berceau coulissant | semelle du berceau gauche, glissement libre dans l'axe | trous oblongs : la cuve s'allonge sous pression sans contrainte parasite |
+| ④ Poids de l'acier | toutes les tôles | poids propre |
 
-La variable d'épaisseur (Définitions › Variables) :
+### 3.3 Reproduire le modèle dans COMSOL, clic par clic
 
-$$
-d_{shell} =
-\begin{cases}
-e + \text{renf}\,(e_p\,z_M + e_{pB}\,z_B + e_{pN}\,z_N + e_{pS}\,z_S) & \text{sur la virole et les fonds}\\
-t_s & \text{sur les berceaux}\\
-t_f & \text{sur les brides et goujons}\\
-e_{col} + \text{renf}\,\Delta e_{col} & \text{sur les cols}
-\end{cases}
-$$
+Les deux fichiers à charger sont dans [comsol/](comsol) : [parametres.txt](comsol/parametres.txt) et [variables.txt](comsol/variables.txt). Les noms de menus sont ceux de COMSOL 6.x en français.
 
-où $z_M, z_B, z_N, z_S$ valent 1 dans l'emprise de la plaque de renfort du trou d'homme, des plaques d'appui des berceaux, du piquage d'entrée et des petits piquages, 0 ailleurs.
+**Étape 1 : nouveau modèle**
+1. Fichier › Nouveau › **Assistant de modèle** › **3D**.
+2. Mécanique des structures › **Coque (shell)** › Ajouter › Étude › **Stationnaire** › Terminer.
 
-**Pourquoi un berceau fixe et un berceau coulissant :** c'est la réalisation industrielle courante (trous oblongs sur un berceau). Bloquer les deux berceaux empêcherait la virole de s'allonger sous pression (effet de fond $\sigma_z$) et créerait une contrainte parasite qui n'existe pas en service.
+**Étape 2 : paramètres et variables**
+1. Arbre du modèle › Définitions globales › **Paramètres 1** › bouton **Charger depuis un fichier** › `parametres.txt`.
+2. Composant 1 › clic droit sur **Définitions** › **Variables** › bouton **Charger depuis un fichier** › `variables.txt`.
+   Ces variables ne servent qu'à une chose : donner à chaque face son épaisseur (`dShell`) et repérer les faces mouillées (`wet`), sans avoir à découper la géométrie à la main.
+
+**Étape 3 : géométrie** (ruban **Géométrie**)
+
+| Pièce | Commande | Réglages |
+|---|---|---|
+| Virole | Cylindre | Rayon `R`, Hauteur `Lc`, Position (`-Lc/2`, 0, 0), Axe : x |
+| Fonds elliptiques (× 2) | Ellipsoïde | Demi-axes (`B`, `R`, `R`), Position (± `Lc/2`, 0, 0) |
+| Trou d'homme | Cylindre | Rayon `Rm`, Hauteur `Hm+R`, Position (`xm`, 0, 0), Axe : z |
+| Piquage d'entrée | Cylindre | Rayon `Rn`, Hauteur `R+230[mm]`, Position (`xn`, 0, 0), Axe : z |
+| DN80, vidange, latéral | Cylindre | Rayons `Rp`, `Ro`, `Rl` ; axes +z, −z, −y |
+| Brides (× 5) | Plan de travail (xy, ou zx pour le latéral) à la cote de la bride › Cercle extérieur − Cercle intérieur (Booléens › **Différence**) | ex. trou d'homme : z = `Hm+R`, rayons `Rm+90[mm]` et `Rm` |
+| Goujons | Cylindre r = 12 mm, h = 40 mm sur la couronne, puis Transformations › **Rotation** avec « Conserver les objets d'entrée » coché | 16 au trou d'homme, 8 sur DN150 / DN80 / DN100, 4 sur DN50 |
+| Âme de berceau (× 2) | Plan de travail yz en x = ± `xs` › Rectangle − Cercle de rayon `R` | largeur `2*R*sin(ths/2)`, hauteur jusqu'à z = `-R-hs` |
+| Semelle (× 2) | Plan de travail xy en z = `-R-hs` › Rectangle | 300 mm × (`2*R*sin(ths/2)+80[mm]`) |
+| Raidisseurs (× 4) | Plan de travail zx en y = ± `0.55*R*sin(ths/2)` › Rectangle | 280 mm de long |
+| Assemblage | Booléens › **Union** (tout sélectionner), décocher **Conserver les frontières intérieures** | puis **Construire tout** |
+
+Comme on calcule en coque, ce sont les **faces** de ces volumes qui deviennent les tôles.
+
+**Étape 4 : matériau**
+Ruban Matériaux › Ajouter un matériau › Fer et acier : choisir un acier, puis entrer Module d'Young 210 GPa, Coefficient de Poisson 0,3, Masse volumique 7850 kg/m³. Sélection : toutes les frontières.
+
+**Étape 5 : physique** (Composant 1 › Coque)
+
+| Nœud | Comment le créer | Sélection | Réglage à taper |
+|---|---|---|---|
+| Épaisseur et décalage 1 | existe déjà | toutes | Épaisseur : `dShell` |
+| Chargement surfacique 1 : pression | clic droit sur Coque › **Chargement surfacique** | toutes | Type de charge : **Pression suiveuse** ; Pression : `wet*(pe+rhow*g_const*max(R-z,0[mm]))` |
+| Chargement surfacique 2 : poids propre | clic droit sur Coque › **Chargement surfacique** | toutes | Type : Force par unité de surface ; z : `-7850[kg/m^3]*g_const*dShell` |
+| Déplacement imposé 1 : berceau fixe | clic droit sur Coque › **Déplacement imposé** | semelle du berceau x > 0 | cocher x, y, z ; valeurs 0 |
+| Déplacement imposé 2 : berceau coulissant | clic droit sur Coque › **Déplacement imposé** | semelle du berceau x < 0 | cocher y et z seulement ; x reste libre |
+
+Astuce : pour sélectionner une semelle, Définitions › clic droit › Sélections › **Boîte**, avec z entre `-R-hs-1[mm]` et `-R-hs+1[mm]`, et Condition d'inclusion : **Entité entièrement à l'intérieur de la boîte**.
+
+**Étape 6 : maillage**
+Maillage 1 › Taille › Personnalisé : taille maximale **25 mm**, taille minimale **3 mm** › clic droit › **Triangulaire libre** › Construire tout.
+
+**Étape 7 : étude**
+Étude 1 › clic droit › **Balayage paramétrique** › ajouter le paramètre `renf`, liste `0 1` › **Calculer**. La solution 1 est le problème, la solution 2 la solution renforcée.
+
+**Étape 8 : résultats**
+Clic droit sur Résultats › Groupe de graphiques 3D › Surface : expression `max(shell.mises_top,shell.mises_bot)`, unité MPa, Plage de couleurs 0 à 250, table **Rainbow**. Le choix de la valeur du paramètre `renf` dans le groupe de graphiques bascule entre le problème et la solution.
+
+**Pourquoi un berceau fixe et un berceau coulissant :** c'est la réalisation industrielle courante (trous oblongs sur un berceau). Bloquer les deux berceaux empêcherait la virole de s'allonger sous pression et créerait une contrainte qui n'existe pas en service.
+
 
 ## 4. Résultats commentés
 
