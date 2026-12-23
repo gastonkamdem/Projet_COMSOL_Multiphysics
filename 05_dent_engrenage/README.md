@@ -50,40 +50,16 @@ Le pignon d'un réducteur de convoyeur perd une dent après quelques mois de ser
 
 Interface *Mécanique du solide*, 2D, étude *Stationnaire*. L'engrenage tourne en réalité ; le calcul le représente par une suite de positions, tous les 2,25° de pignon, chacune résolue en statique.
 
-![Conditions aux limites](results/E16_conditions_limites.png)
+![Conditions aux limites dans l'interface COMSOL](results/E16_CL_interface.png)
 
-| Couleur | Bords | Nœud dans l'interface COMSOL | Réglages | Sens physique |
+| Étape | Bords sélectionnés | Nœud dans l'interface COMSOL | Réglages | Sens physique |
 |---|---|---|---|---|
-| Rouge | Alésage de la roue | *Mécanique du solide > Contrainte fixe* | Aucun | Arbre de la roue, retenu par la charge du convoyeur |
-| Orange | Alésage du pignon | *Mécanique du solide > Connecteur rigide* | Centre *Automatique* ; *Déplacement imposé* x et y = 0 ; *Rotation imposée* = `phiP` | Le moteur fait tourner le pignon contre la roue |
-| Bleu et vert | Flancs de la roue et du pignon en prise | *Définitions > Paire de contact*, puis *Mécanique du solide > Contact* | Source : flancs de la roue ; destination : flancs du pignon ; méthode *Pénalité*, *Automatique, souple* | Transmission de l'effort de dent à dent |
-| Gris | Autres bords | *Libre* | Aucun | Dents hors engrènement, jantes |
-| (interface) | Toute la paire | *Mécanique du solide* | *Approximation 2D* : déformations planes ; épaisseur `b` | Denture droite de 30 mm |
+| ① | Alésage de la roue | *Mécanique du solide > Contrainte fixe* | Aucun | Arbre de la roue, retenu par la charge du convoyeur |
+| ② | Alésage du pignon | *Mécanique du solide > Connecteur rigide* | Centre *Automatique* ; *Déplacement imposé* x et y = 0 ; *Rotation imposée* = `phiP` | Le moteur fait tourner le pignon contre la roue |
+| ③ | Flancs de la roue (source) et du pignon (destination) | *Définitions > Paire de contact*, puis *Mécanique du solide > Contact* | Méthode *Pénalité*, *Automatique, souple* ; sans frottement | Transmission de l'effort de dent à dent |
+| | Autres bords | *Libre* | Aucun | Dents hors engrènement, jantes |
 
-**Comment on applique les 400 N·m :** on n'impose pas directement le couple, car le calcul diverge quand une dent entre ou sort du contact. On fait tourner le pignon d'un petit angle `phiP`, et COMSOL calcule le couple $`T_1`$ que cet angle transmet. On garde le résultat qui correspond à $`T_1`$ = 400 N·m.
-
-### 3.2 Reproduire le modèle dans l'interface COMSOL
-
-1. **Paramètres** : `m` = 3[mm], `z1` = 20, `z2` = 40, `b` = 30[mm], `da` = 0.1[mm], `a` = 90[mm]+da, `th` = 0[deg] (position du pignon), `phiP` = 0.8e-3 (rotation imposée, rad), `rcut` = 27.6[mm] (A) ou 28.5[mm] (C) (limite de la zone de pied).
-2. **Géométrie** (mm) : *Polygone*, source *Table*, fichier `geometrie/PA.txt` (ou `PC.txt`) ; *Cercle* R12 en (0, 0) et *Différence*. *Polygone* `geometrie/WA.txt` (ou `WC.txt`), *Déplacer* de (0, `da`), *Cercle* R35 en (0, `a`) et *Différence*. *Rotation* du pignon de `th` autour de (0, 0), de la roue de `-th*z1/z2` autour de (0, `a`). *Finaliser* : *Constituer un assemblage*.
-3. **Matériau** : $`E`$ = 210 GPa, $`\nu`$ = 0,3.
-4. **Conditions aux limites** : tableau ci-dessus.
-5. **Définitions** : *Intégration* `iC` sur les flancs du pignon de la paire ; *Maximum* `mxP` sur le pignon ; *Variables* `xr = x*cos(th)+y*sin(th)`, `yr = -x*sin(th)+y*cos(th)`, `rr = sqrt(x^2+y^2)`, `inT = abs(atan2(xr,yr))<pi/z1` (vaut 1 sur la dent étudiée).
-6. **Maillage** : taille maximale 2 mm ; *Taille* locale 0,1 mm sur les flancs et les pieds en prise ; *Triangle libre*.
-7. **Étude** : *Stationnaire*, *Balayage auxiliaire* `phiP` = `0.8e-3 1.2e-3 1.6e-3 2.0e-3 2.4e-3 2.8e-3` ; relancer pour chaque position `th` = −21° à + 13,5°, pas de 2,25°.
-8. **Résultats** (*Évaluation globale*) :
-
-| Grandeur | Expression | Unité |
-|---|---|---|
-| Couple transmis $`T_1`$ | `b*iC(solid.Tn*(x*solid.ny-y*solid.nx))` | N·m |
-| Contrainte au pied $`\sigma_F`$ | `mxP(solid.sp1*inT*(xr<0)*(rr<rcut))` | MPa |
-| Part de charge de la dent | `iC(solid.Tn*inT)/iC(solid.Tn)` | 1 |
-
-Pour chaque position, on prend les deux paliers qui encadrent 400 N·m et on interpole :
-
-```math
-\sigma_{F} = \sigma_{F,k} + \left( 400 - T_{1,k} \right) \frac{\sigma_{F,k+1} - \sigma_{F,k}}{T_{1,k+1} - T_{1,k}}
-```
+**Comment on applique les 400 N·m :** on n'impose pas directement le couple, car le calcul diverge quand une dent entre ou sort du contact. On fait tourner le pignon d'un petit angle `phiP` (balayage de 0,8 à 2,8 mrad), COMSOL calcule le couple $`T_1`$ transmis, et on garde le résultat qui correspond à $`T_1`$ = 400 N·m, par interpolation entre les deux angles qui l'encadrent.
 
 ## 4. Résultats
 
@@ -173,6 +149,6 @@ L'ordre de grandeur est validé. COMSOL est un peu plus bas car il calcule le pa
 | `geometrie/PA.txt`, `WA.txt`, `PC.txt`, `WC.txt` | Contours des dentures A et C (x, y en mm), à importer avec *Polygone*, source *Table* |
 | `scripts/gear_pair.py` | Dessin des dentures par simulation du taillage |
 | `scripts/iso6336.py` | Facteurs $`Y_F`$ et $`Y_S`$ selon ISO 6336-3 |
-| `scripts/pair_post.py` | Interpolation à 400 N·m (même calcul que la formule de la partie 3.2) |
+| `scripts/pair_post.py` | Interpolation des résultats à 400 N·m |
 | `scripts/graphes_paire.py`, `figs_paire.py`, `anim_pair.py`, `anim_comparaison.py`, `sens.py` | Graphiques et animations |
 | `results/E16_paire_A_400Nm.csv`, `results/E16_paire_C_400Nm.csv` | Contrainte au pied et part de charge à 400 N·m pour chaque position |

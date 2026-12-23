@@ -49,29 +49,19 @@ Sur une ligne d'eau DN100 PN16, une bride fuit pendant l'épreuve hydraulique à
 
 Interface *Mécanique du solide*, étude *Stationnaire*. Deux actions pilotent le problème : la précharge des vis, puis la pression de l'eau.
 
-![Conditions aux limites](results/E02_conditions_limites.png)
+![Conditions aux limites dans l'interface COMSOL](results/E02_CL_interface.png)
 
-| Couleur | Faces | Nœud dans l'interface COMSOL | Réglages | Sens physique |
+| Étape | Faces sélectionnées | Nœud dans l'interface COMSOL | Réglages | Sens physique |
 |---|---|---|---|---|
-| Bleu | 6 faces de coupe du secteur | *Mécanique du solide > Symétrie* | Aucun | Le secteur se comporte comme s'il était entouré des 15 autres |
-| Vert | Plan médian du joint | *Mécanique du solide > Symétrie* (2e nœud) | Aucun | Remplace la bride opposée, identique |
-| Rouge | Section médiane de la vis | *Mécanique du solide > Déplacement prescrit* | Direction z seule cochée : $`u_z`$ = `dB` | Serrage de l'écrou, puis écrou bloqué (même `dB` pendant la mise en pression) |
-| Orange | Paroi du tube, alésage de bride, bord intérieur du joint | *Mécanique du solide > Charge sur la frontière* | Type *Pression*, valeur `p` | Pression de l'eau sur les faces mouillées |
-| Violet | Extrémité du tube | *Mécanique du solide > Charge sur la frontière* (2e nœud) | Type *Force par unité de surface*, z = `p*ri^2/(ro^2-ri^2)` | Effet de fond |
-| Jaune | Écrou / bride, joint / bride | *Mécanique du solide > Continuité* | Paires d'identité créées par *Finaliser > Constituer un assemblage* | Liaisons collées |
-| Gris | Autres faces | *Libre* | Aucun | Surfaces extérieures, trou de vis avec jeu |
+| ① | 6 faces de coupe du secteur | *Mécanique du solide > Symétrie* | Aucun | Le secteur se comporte comme s'il était entouré des 15 autres |
+| ② | Plan médian du joint | *Mécanique du solide > Symétrie* | Aucun | Remplace la bride opposée, identique |
+| ③ | Section médiane de la vis | *Mécanique du solide > Déplacement prescrit* | Direction z seule : $`u_z`$ = `dB` | Serrage de l'écrou, puis écrou bloqué |
+| ④ | Paroi du tube, alésage de bride, bord intérieur du joint | *Mécanique du solide > Charge sur la frontière* | Type *Pression*, valeur `p` | Pression de l'eau |
+| ⑤ | Extrémité du tube | *Mécanique du solide > Charge sur la frontière* | *Force par unité de surface*, z = `p*ri^2/(ro^2-ri^2)` | Effet de fond |
+| ⑥ | Écrou / bride, joint / bride | *Mécanique du solide > Continuité* | Paires créées par *Constituer un assemblage* | Liaisons collées |
+| | Autres faces | *Libre* | Aucun | Surfaces extérieures, trou de vis avec jeu |
 
-**Pourquoi un raccourcissement imposé plutôt qu'un effort ?** Une vis serrée est un ressort bloqué : son effort varie quand la bride se déforme. Imposer puis bloquer le raccourcissement reproduit ce comportement.
-
-### 3.2 Reproduire le modèle dans l'interface COMSOL
-
-1. **Géométrie** (mm) : profil bride, tube et soudure dans un *Plan de travail*, *Révolution* de 22,5° ; même méthode pour le joint ; vis et écrou par deux *Cylindres* réunis, coupés par un *Bloc* (*Intersection*) ; *Finaliser* : *Constituer un assemblage*.
-2. **Matériaux** : acier $`E`$ = 210 GPa, $`\nu`$ = 0,3 (bride, tube, vis) ; joint $`E_g`$ = 400 MPa, $`\nu`$ = 0,25.
-3. **Conditions aux limites** : tableau ci-dessus.
-4. **Maillage** : *Tétraèdres libres*, taille maximale 5 mm ; *Tailles* locales 1,2 mm (joint), 2 mm (vis), 1,5 mm (face d'appui du joint).
-5. **Étude 1, serrage** : *Stationnaire*, *Balayage auxiliaire* `dB` = −0,01 mm. On lit l'effort $`F_1`$ dans la vis et on règle la précharge par proportionnalité : $`\delta_B = -0{,}01 \times F_{cible}/F_1`$, soit −0,1058 mm (A) et −0,2117 mm (B).
-6. **Étude 2, mise en pression** : *Balayage auxiliaire* sur `dB` et `p` (*Combinaison spécifiée*) : chaque `dB` avec `p` = 0, 4, … , 40 bar.
-7. **Résultats** (*Valeurs dérivées*) : effort dans une vis = *Intégration surfacique* de `2*solid.sz` sur la section médiane de la vis ; serrage moyen du joint = *Moyenne surfacique* de `-solid.sz` sur le plan médian du joint ; pression de fuite = pression où $`Q`$ = 15 MPa, par interpolation linéaire dans le tableau.
+**Comment on applique la précharge :** un premier calcul avec `dB` = −0,01 mm donne l'effort dans la vis ; l'assemblage étant élastique, une règle de trois donne le raccourcissement qui produit la précharge voulue : −0,106 mm (cas A, 21,4 kN) et −0,212 mm (cas B, 41,5 kN). On garde ensuite `dB` fixe et on balaye `p` de 0 à 40 bar.
 
 ## 4. Résultats
 
