@@ -13,6 +13,7 @@ FR = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 f26, f18, f16, f14, f13 = (ImageFont.truetype(FB, 26), ImageFont.truetype(FB, 18),
                            ImageFont.truetype(FR, 16), ImageFont.truetype(FR, 14), ImageFont.truetype(FR, 13))
 QS = 15.0
+f13b = ImageFont.truetype(FB, 13)
 W, H = 1240, 860
 from matplotlib.colors import LinearSegmentedColormap
 TRAF = LinearSegmentedColormap.from_list("feu", ["#6e0a14", "#dc3c36", "#e69e38", "#e7d738", "#96c31e", "#28aa08", "#006e00"])
@@ -20,6 +21,32 @@ TRAF = LinearSegmentedColormap.from_list("feu", ["#6e0a14", "#dc3c36", "#e69e38"
 def panel(cas, lv):
     im = Image.open(f"{src}/{'TA' if cas == 1 else 'TO'}_{lv:02d}.png").convert("RGB").crop((240, 160, 770, 735))
     return im.resize((560, int(560 * im.height / im.width)))
+
+
+# Étiquettes des pièces : (texte, point visé, coin haut-gauche du texte) en pixels de l'image recadrée (avant mise à l'échelle)
+ETIQ = {1: [("TUBE DN100", (265, 90), (10, 20), "#555555"),
+            ("écrou M16", (155, 270), (5, 175), "#555555"),
+            ("bord intérieur ROUGE :\njoint desserré, l'eau passe", (145, 395), (5, 270), "#c0392b"),
+            ("JOINT LARGE\nØ115 × Ø162", (100, 405), (5, 500), "#c0392b"),
+            ("BRIDE PLATE", (470, 470), (380, 540), "#c0392b")],
+        2: [("TUBE DN100", (265, 90), (10, 20), "#555555"),
+            ("même écrou M16", (155, 270), (5, 175), "#555555"),
+            ("tout VERT :\njoint serré partout", (440, 365), (350, 235), "#1e8449"),
+            ("JOINT ÉTROIT Ø140 × Ø162\ncontre les vis", (100, 390), (5, 500), "#1e8449"),
+            ("BRIDE À COLLERETTE", (470, 470), (330, 540), "#1e8449")]}
+
+def etiquette(d, x0, y0, sc, txt, p, t, col):
+    """Cadre blanc bordé de couleur + trait vers la pièce."""
+    px, py = x0 + p[0] * sc, y0 + p[1] * sc
+    tx, ty = x0 + t[0] * sc, y0 + t[1] * sc
+    bb = d.multiline_textbbox((tx, ty), txt, font=f13b, spacing=2)
+    box = (bb[0] - 5, bb[1] - 4, bb[2] + 5, bb[3] + 4)
+    cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+    ax = min(max(px, box[0]), box[2]); ay = min(max(py, box[1]), box[3])
+    d.line((ax, ay, px, py), fill=col, width=2)
+    d.ellipse((px - 4, py - 4, px + 4, py + 4), fill=col)
+    d.rounded_rectangle(box, 5, fill="white", outline=col, width=2)
+    d.multiline_text((tx, ty), txt, font=f13b, fill=col, spacing=2)
 
 def gauge(d, x, y, w, q, ok):
     """Jauge horizontale : contrainte moyenne du joint Q comparée à Q_S,min."""
@@ -48,6 +75,8 @@ for lv in range(1, 12):
         d.text((x0, 128), titre, font=f18, fill="#c0392b" if cas == 1 else "#1e8449")
         d.text((x0, 152), sous, font=f14, fill="#555")
         img.paste(panel(cas, lv), (x0, 175))
+        for txt, pp, tt, col in ETIQ[cas]:
+            etiquette(d, x0, 175, 560 / 530, txt, pp, tt, col)
         q = (QA if cas == 1 else QO)[lv - 1]
         ok = q >= QS
         gauge(d, x0 + 10, 790, 520, q, ok)
