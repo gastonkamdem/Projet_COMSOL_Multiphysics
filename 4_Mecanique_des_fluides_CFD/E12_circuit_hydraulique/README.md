@@ -11,9 +11,9 @@ Sur une presse hydraulique, l'huile monte à plus de 70 °C en quelques heures e
 
 **Lecture :** coupe du tube dans son plan de symétrie, même échelle de couleur et de longueur. Problème : l'huile arrive à 8,3 m/s ; dans le coude vif, elle décolle de la paroi intérieure (zone bleue : tourbillons, aucune vitesse utile) et se plaque en jet contre la paroi extérieure (rouge : 14,5 m/s). Cette agitation transforme la pression en chaleur. Solution : 3,4 m/s, le coude cintré guide l'huile sans décollement.
 
-![Particules d'huile dans les deux coudes](results/E12_particules.gif)
+![Démarrage de la pompe, calcul instationnaire COMSOL](results/E12_demarrage.gif)
 
-**Lecture de l'animation :** des particules d'huile sont transportées par le champ de vitesse calculé, dans le plan de symétrie, au ralenti (71 ms de temps réel). Couleur = vitesse de chaque particule. Problème : les particules accélèrent jusqu'à 14,5 m/s contre la paroi extérieure ; la zone vide le long de la paroi intérieure est la zone décollée, où l'huile ne s'écoule plus ; au fond du perçage, l'huile stagne (bleu foncé). Solution : les particules suivent le coude à vitesse régulière, 3 fois plus lentement.
+**Lecture de l'animation :** calcul COMSOL **instationnaire** du démarrage de la pompe (la vanne s'ouvre en 50 ms), suivi pendant 0,3 s, au ralenti. Couleur : vitesse de l'huile dans le plan de symétrie. Points noirs : particules d'huile lâchées en continu à l'entrée et transportées par l'écoulement calculé (*Suivi de particules* de COMSOL). En bas : pression à l'entrée du tronçon, le curseur suit le temps. Problème : dès 60 ms le jet rouge se plaque contre la paroi extérieure et une zone morte bleue apparaît le long de la paroi intérieure ; la pression monte à 2,5 bar pendant l'ouverture. Solution : les particules suivent le coude à vitesse régulière, la pression ne dépasse pas 0,94 bar.
 
 ## 2. Données d'entrée et hypothèses
 
@@ -66,6 +66,43 @@ Interface *Écoulement turbulent, k-ε*, étude *Stationnaire*. Le tronçon simu
 
 **Lecture :** extrapolée à la ligne réelle (5 m, 6 coudes), la perte passe de 5,2 bar à 0,45 bar, et la puissance transformée en chaleur de 861 W à 76 W. **Prédiction :** sans refroidisseur, 861 W chauffent les 100 L du réservoir de 19 °C par heure : l'huile dépasse 70 °C en moins de 3 heures, sa viscosité chute, les fuites internes des pompes et des distributeurs augmentent et l'huile s'oxyde deux fois plus vite par tranche de 10 °C.
 
+### 4.1 Démarrage de la pompe (calcul instationnaire)
+
+**Phénomène :** au démarrage, l'huile au repos doit être mise en mouvement. Pendant l'accélération, la pompe fournit en plus du frottement la pression qui accélère toute la colonne d'huile : c'est l'**effet d'inertie**, d'autant plus fort que la vitesse visée est grande.
+
+```math
+\Delta p_{acc} = \rho\,L\,\frac{dU}{dt}
+```
+
+| Nom | Description | Valeur |
+|---|---|---|
+| $`\rho`$ | masse volumique de l'huile | 860 kg/m³ |
+| $`L`$ | longueur du tronçon simulé | 0,8 m |
+| $`U`$ | vitesse moyenne visée | 8,3 m/s (problème) ; 3,4 m/s (solution) |
+| $`t_r`$ | durée d'ouverture de la vanne | 50 ms |
+
+**Ce qui change dans COMSOL par rapport au calcul stationnaire :** même modèle, mêmes conditions aux limites, avec trois réglages en plus.
+
+| Nœud dans l'interface COMSOL | Réglage | Sens physique |
+|---|---|---|
+| *Définitions globales > Paramètres* | `tr = 0.05[s]`, `trans = 1` | Durée d'ouverture de la vanne |
+| *Écoulement turbulent > Entrée* | Vitesse moyenne `U0*(trans*flc2hs(t/tr-0.5,0.5)+(1-trans))` | La vitesse passe de 0 à `U0` en 50 ms, sans à-coup (`trans = 0` redonne le calcul stationnaire) |
+| *Étude 2 > Dépendant du temps* | Temps `range(0,0.005,0.3)`, balayage auxiliaire `trans = 1`, tolérance relative 0,01 | Calcul de 0 à 0,3 s, résultats toutes les 5 ms |
+| *Maillage 2* | Taille *Plus grossière* (21 000 et 28 000 éléments) | 0,02 s demandait 29 min sur le maillage fin ; avec ce maillage, le calcul complet prend 4 min |
+| *Résultats > Groupe 3D > Suivi de particules* | 9 points sur un diamètre de l'entrée, lâchés toutes les 4 ms | Particules d'huile de l'animation |
+
+| Grandeur | Problème | Solution |
+|---|---|---|
+| Pic de pression à l'entrée pendant le démarrage | **2,48 bar** à 30 ms | **0,94 bar** à 25 ms |
+| Pression établie (maillage allégé / maillage fin) | 0,885 / 0,848 bar | 0,078 / 0,072 bar |
+| Écoulement établi après | 60 ms | 60 ms |
+
+**Vérification :** la rampe `flc2hs` a une pente maximale égale à 1,875 fois sa pente moyenne, d'où $`\Delta p_{acc,max} = 1{,}875\,\rho\,L\,U/t_r`$ = 2,14 bar (problème) et 0,88 bar (solution). On y ajoute le frottement à mi-vitesse, soit environ 0,3 et 0,05 bar : on retrouve 2,5 et 0,93 bar, comme COMSOL.
+
+**Lecture :** pendant l'ouverture, le problème demande 2,8 fois sa pression de service, car il faut accélérer l'huile jusqu'à 8,3 m/s. La solution, à 3,4 m/s, demande 2,6 fois moins de pression au démarrage. Après 60 ms, l'écoulement est établi et redonne le calcul stationnaire à 4 % (problème) et 8 % (solution) près, écart dû au maillage allégé : les pertes de charge de la note restent celles du maillage fin.
+
+**Conséquences technologiques :** à chaque démarrage, les pics de pression sollicitent les raccords, les flexibles et le limiteur de pression ; une ligne à 8,3 m/s fait ouvrir le limiteur plus souvent et vieillit plus vite. Réduire la vitesse est la mesure la plus efficace, avant d'agir sur la rampe d'ouverture (distributeur proportionnel, démarrage progressif de la pompe). **Limite :** l'huile est supposée incompressible ; une fermeture brusque de vanne (coup de bélier) demande un modèle compressible (interface *Écoulement en conduites* avec onde de pression).
+
 ## 5. Justification analytique
 
 ```math
@@ -115,6 +152,7 @@ L'écart de 5 % entre la CFD et la loi de Blasius, et le coefficient du coude vi
 
 - L'huile chauffe parce que la ligne Ø16 mm fait circuler l'huile à 8,3 m/s et que les coudes vifs la font décoller : 5,2 bar perdus et 861 W de chaleur.
 - La ligne Ø25 mm à coudes cintrés, à débit égal, perd 11 fois moins (0,45 bar, 76 W).
+- Au démarrage, le calcul instationnaire montre un pic de 2,5 bar pour le problème contre 0,94 bar pour la solution.
 - La CFD retrouve la loi de Blasius à 5 % près et le coefficient de coude des tables.
 
 **Limites :** viscosité constante (l'échauffement réel la fait baisser, ce qui réduit un peu les pertes), paroi lisse, extrapolation de la ligne par superposition des pertes ; les singularités réelles (raccords, distributeur) s'ajoutent.
@@ -125,4 +163,5 @@ L'écart de 5 % entre la CFD et la loi de Blasius, et le coefficient du coude vi
 |---|---|
 | `E12_probleme.mph`, `E12_solution.mph` | Modèles COMSOL (sur le PC) |
 | `scripts/E12_analyse.py` | Pertes de charge, coefficient de coude, extrapolation à la ligne, graphiques |
-| `scripts/E12_anim_particules.py` | Animation des particules à partir du champ de vitesse exporté de COMSOL (*Point 3D*, grille de 0,5 mm) |
+| `scripts/E12_anim_demarrage.py` | Assemblage de l'animation de démarrage à partir des images COMSOL (*Export > Animation*, séquence d'images) et de la pression d'entrée |
+| `results/E12_demarrage.csv` | Pression d'entrée et vitesse moyenne en fonction du temps, problème et solution |

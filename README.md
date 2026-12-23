@@ -32,7 +32,7 @@ Simulations par éléments finis réalisées sous COMSOL Multiphysics, chacune p
 
 | Étude | Problème industriel | Ce qui est démontré |
 |---|---|---|
-| [E12 : circuit hydraulique](4_Mecanique_des_fluides_CFD/E12_circuit_hydraulique) | Un circuit hydraulique chauffe et perd de la pression | CFD turbulente k-ε 3D, décollement dans un coude vif, pertes de charge (écart Blasius 5 %) ; solution : perte ÷ 11, 785 W de chaleur en moins |
+| [E12 : circuit hydraulique](4_Mecanique_des_fluides_CFD/E12_circuit_hydraulique) | Un circuit hydraulique chauffe et perd de la pression | CFD turbulente k-ε 3D stationnaire et instationnaire (démarrage de la pompe), décollement dans un coude vif, pertes de charge (écart Blasius 5 %) ; solution : perte ÷ 11, 785 W de chaleur en moins, pic de démarrage ÷ 2,6 |
 
 ## Compétences
 
@@ -44,6 +44,6 @@ Simulations par éléments finis réalisées sous COMSOL Multiphysics, chacune p
 | Dynamique des rotors : modes, vitesses critiques, balourd, dynamique explicite | E15 |
 | Engrenages : taillage simulé, engrènement, ISO 6336-3 | E16 |
 | Fatigue, concentration de contrainte, critères normatifs | E01, E16 |
-| CFD turbulente (k-ε), pertes de charge, bilan thermique d'un circuit | E12 |
+| CFD turbulente (k-ε) stationnaire et instationnaire, suivi de particules, pertes de charge, bilan thermique d'un circuit | E12 |
 | Vérification analytique (RDM, modèles à deux masses, normes, Darcy-Weisbach) | toutes les études |
 | Post-traitement et animations en Python (NumPy, Matplotlib), pilotage de COMSOL (MPh) | toutes les études |
