@@ -48,9 +48,33 @@ Cette note doit :
 | Roue | $`z_2 = 40`$ | Rapport de réduction 2 |
 | Entraxe | 90,1 mm | 0,1 mm de plus que la valeur théorique : jeu de fonctionnement |
 | Arêtes de tête | Arrondies à 0,25 mm | Comme une denture réelle ébavurée |
-| Contact | Pénalité, sans frottement, entre toutes les dents | Calcule quelles dents se touchent et comment l'effort se partage |
+| Contact | Pénalité, sans frottement, sur les flancs des dents de la zone d'engrènement | Calcule quelles dents se touchent et comment l'effort se partage |
 | Rotation | Pas de 2,25° du pignon, la roue suit dans le rapport 2 | Suit une dent pendant tout son passage |
 | Maillage | Triangles quadratiques : environ 137 000 (137 941 pour A, 136 812 pour C) ; 0,1 mm sur les dentures en prise | Contact et pied de dent finement décrits |
+
+### Physique du problème et conditions aux limites
+
+**Physique :** mécanique du solide 2D en déformations planes, statique, matériau élastique linéaire, avec contact entre les dentures. L'engrenage tourne en réalité ; le calcul le représente par une suite de positions, chacune résolue en statique.
+
+![Conditions aux limites](results/E16_conditions_limites.png)
+
+**Lecture de la figure :** à gauche, la paire complète avec le sens de rotation en service ; à droite, le zoom sur la zone d'engrènement, où sont définies les surfaces de contact. Chaque couleur est une condition appliquée sur des bords précis.
+
+| Couleur | Bords | Condition dans COMSOL | Comment elle est appliquée | Sens physique |
+|---|---|---|---|---|
+| Rouge | Alésage de la roue (Ø70) | Contrainte fixe | Déplacements nuls | L'arbre de la roue menée, retenu par la charge du convoyeur |
+| Orange | Alésage du pignon (Ø24) | Connecteur rigide, rotation imposée | Le bord reste indéformable et tourne d'un angle $`\varphi_P`$ autour du centre du pignon, en 6 paliers de 0,8 à 2,8 mrad | Le moteur pousse le pignon contre la roue ; le couple transmis $`M`$ est le résultat du calcul |
+| Bleu et vert | Flancs de la roue et du pignon dans la zone d'engrènement | Paire de contact, pénalité, sans frottement | Les deux surfaces ne peuvent pas s'interpénétrer ; l'effort de contact n'existe que là où elles se touchent | Transmission de l'effort de dent à dent ; le calcul trouve seul combien de dents portent la charge |
+| Gris | Autres bords | Libre | Aucun effort | Dents hors engrènement, jantes |
+| (hypothèse) | Toute la paire | Déformations planes, épaisseur $`b = 30`$ mm | Pas de déformation selon la largeur | Denture droite, large devant le module |
+
+**Pourquoi imposer une rotation plutôt qu'un couple ?** Quand une dent entre ou sort du contact, un couple imposé fait « tomber » le pignon dans le jeu et le calcul diverge. Une petite rotation imposée garde le pignon en position ; le couple transmis $`M`$ est relevé à chaque palier :
+
+```math
+M = b \oint_{\Gamma_C} T_n \left( x\,n_y - y\,n_x \right) \mathrm{d}s
+```
+
+avec $`T_n`$ la pression de contact, $`(n_x, n_y)`$ la normale au flanc et $`\Gamma_C`$ les flancs en contact.
 
 **Méthode de chargement :** à chaque position, l'angle imposé au pignon est augmenté en 6 paliers ; COMSOL donne le couple transmis et la contrainte au pied à chaque palier, puis les résultats sont interpolés au couple nominal de 400 N·m (script Python). Ce pilotage en rotation est plus stable qu'un couple imposé quand les dents entrent et sortent du contact.
 

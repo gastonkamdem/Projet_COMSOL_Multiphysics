@@ -95,6 +95,10 @@ Démarche : géométrie 3D, matériaux, liaisons, serrage des vis, mise en press
 
 **Symétries :** l'assemblage a 8 vis et deux brides identiques. Je ne calcule qu'un secteur de 22,5° (une demi-vis) et une seule bride, coupée au plan médian du joint. COMSOL reconstitue ensuite l'assemblage complet pour l'affichage. Le calcul est 32 fois plus léger, sans perte de précision.
 
+![Secteur calculé dans l'assemblage](results/E02_secteur_dans_assemblage.png)
+
+**Lecture :** le modèle 3D et le maillage sont **le même modèle**. Le secteur maillé (en cyan) est la seule partie réellement calculée ; l'assemblage gris est son image, reconstituée par COMSOL par rotation (16 secteurs) puis par miroir (deuxième bride). Toutes les vues en couleur de cette note (animation, coupe, joint vu de dessous) sont donc tracées à partir de la même solution que les graphes. J'ai relu les résultats directement dans le fichier COMSOL enregistré : précharge 21,46 kN (A) et 41,57 kN (B), serrage moyen du joint 16,77 → 15,20 MPa à 16 bar (A) et 32,40 MPa au montage (B), conformes aux valeurs publiées à 0,2 % près.
+
 ### 5.2 Matériaux
 
 | Composant | Matériau | Propriétés |
@@ -103,15 +107,25 @@ Démarche : géométrie 3D, matériaux, liaisons, serrage des vis, mise en press
 | Vis | Acier classe 8.8 | $`E = 210`$ GPa ; $`R_e = 640`$ MPa |
 | Joint | Fibre comprimée | Module de compression $`E_g = 400`$ MPa ; $`\nu = 0{,}25`$ |
 
-### 5.3 Physique, liaisons et conditions aux limites
+### 5.3 Physique du problème et conditions aux limites
 
-| Élément | Condition dans COMSOL | Rôle |
-|---|---|---|
-| Faces de coupe du secteur | Symétrie | Représentent les 15 autres secteurs |
-| Plan médian du joint | Symétrie | Représente la bride opposée |
-| Joint / bride | Liaison collée | Transmet la compression ; une traction signalerait une ouverture |
-| Écrou / bride | Liaison collée | Appui de l'écrou |
-| Section médiane de la vis | Raccourcissement imposé $`\delta_B`$ | Crée la précharge, puis reste bloqué pendant la mise en pression |
+**Physique :** mécanique du solide en statique linéaire (petites déformations, matériaux élastiques). Le problème est piloté par deux actions : la précharge des vis, puis la pression de l'eau.
+
+![Conditions aux limites](results/E02_conditions_limites.png)
+
+**Lecture de la figure :** chaque couleur est une condition appliquée sur des faces précises du secteur. Les deux vues (dessus et dessous) sont nécessaires : la précharge (rouge) et le plan du joint (vert) sont sur la face inférieure.
+
+| Couleur | Faces | Condition dans COMSOL | Comment elle est appliquée | Sens physique |
+|---|---|---|---|---|
+| Bleu | 6 faces de coupe du secteur (bride, tube, joint, vis, écrou) | Symétrie | Déplacement normal à la face nul, glissement libre dans le plan | Le secteur se comporte comme s'il était entouré des 15 autres |
+| Vert | Plan médian du joint | Symétrie | Déplacement vertical nul | Remplace la bride opposée, identique |
+| Rouge | Section médiane de la vis | Déplacement imposé | Étape 1 : raccourcissement $`\delta_B`$ (− 0,106 mm cas A, − 0,212 mm cas B) ; étape 2 : la même valeur est conservée | Serrage de l'écrou, puis écrou bloqué : la vis ne peut plus se raccourcir ni s'allonger librement |
+| Orange | Paroi du tube, alésage de bride, bord intérieur du joint | Pression suiveuse $`p`$ | De 0 à 40 bar par pas de 4 bar, perpendiculaire à la face déformée | Pression de l'eau sur toutes les faces mouillées |
+| Violet | Extrémité du tube | Effort réparti axial $`\sigma_{fond}`$ | Traction $`p\,r_i^2/(r_o^2 - r_i^2)`$ sur la section du tube | Poussée de l'eau sur le fond de la ligne, qui tend à ouvrir la bride |
+| Jaune | Écrou / bride et joint / bride | Continuité (liaisons collées) | Maillages raccordés : mêmes déplacements de part et d'autre | Appui de l'écrou ; un joint en traction signalerait une ouverture |
+| Gris | Autres faces | Libre | Aucun effort | Surfaces extérieures, trou de vis avec jeu |
+
+**Pourquoi un raccourcissement imposé plutôt qu'un effort ?** Une vis serrée se comporte comme un ressort bloqué : quand la pression monte, son effort varie avec la déformation de la bride. Imposer un effort constant cacherait ce phénomène ; imposer puis bloquer le raccourcissement le reproduit, et le calcul donne directement la variation d'effort dans la vis (+ 0,3 %).
 
 ### 5.4 Chargement en deux étapes
 
