@@ -37,6 +37,12 @@ Simulations par éléments finis réalisées sous COMSOL Multiphysics, chacune p
 |---|---|---|
 | [E12 : circuit hydraulique](4_Mecanique_des_fluides_CFD/E12_circuit_hydraulique) | Un circuit hydraulique chauffe et perd de la pression | CFD turbulente k-ε 3D stationnaire et instationnaire (démarrage de la pompe), décollement dans un coude vif, pertes de charge (écart Blasius 5 %) ; solution : perte ÷ 11, 785 W de chaleur en moins, pic de démarrage ÷ 2,6 |
 
+### 5. Projets de portfolio
+
+| Étude | Problème | Ce qui est démontré |
+|---|---|---|
+| [P01 : cadre de vélo](5_Projets_portfolio/P01_cadre_velo) | Un cadre en aluminium fissure au nœud de selle | Mécanique du solide 3D, concentration de contrainte aux raccords soudés ; haubans recentrés + manchon : 707 → 228 MPa, sécurité 0,39 → 1,21 |
+
 ## Compétences
 
 | Compétence | Où elle est mise en œuvre |
