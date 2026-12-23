@@ -20,6 +20,7 @@ Simulations par éléments finis réalisées sous COMSOL Multiphysics, chacune p
 
 | Étude | Problème industriel | Ce qui est démontré |
 |---|---|---|
+| [E04 : châssis de motopompe](2_Dynamique_et_vibrations/E04_chassis_motopompe) | Une motopompe fait vibrer tout son châssis | Analyse modale et réponse en fréquence au balourd sur toute la plage d'un variateur, ISO 10816-3 ; traverses sous les pattes : 1er mode 27 → 124 Hz, 52 → 0,06 mm/s |
 | [E15 : rotor / stator de turbocompresseur](2_Dynamique_et_vibrations/E15_rotor_stator_turbo) | La roue touche son carter | Rotor de Jeffcott sur paliers, vitesse critique (écart analytique 0,1 %), contact aube / carter en dynamique explicite |
 
 ### 3. Fatigue et transmissions
@@ -44,6 +45,7 @@ Simulations par éléments finis réalisées sous COMSOL Multiphysics, chacune p
 | Contact (pénalité), liaisons collées, assemblages boulonnés | E02, E15, E16 |
 | Précharge de vis, rotation de bride, critère d'étanchéité EN 1591 / EN 13555 | E02 |
 | Dynamique des rotors : modes, vitesses critiques, balourd, dynamique explicite | E15 |
+| Vibrations de structures : analyse modale, réponse en fréquence amortie, critères ISO 10816-3 | E04 |
 | Engrenages : taillage simulé, engrènement, ISO 6336-3 | E16 |
 | Fatigue, concentration de contrainte, critères normatifs | E01, E16 |
 | Appareils à pression : axisymétrie, plasticité avec décharge, coques 3D, renforts d'ouvertures, berceaux, EN 13445-3 | E03, E03 bis |
