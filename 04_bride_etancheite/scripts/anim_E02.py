@@ -42,7 +42,7 @@ for lv in range(1, 12):
     for k, (cas, titre, sous) in enumerate(((1, "PROBLÈME : bride plate, joint Ø115 × Ø162",
                                              "vis 8.8, 100 N·m à sec : 21,4 kN par vis"),
                                             (2, "SOLUTION : collerette, joint Ø115 × Ø140",
-                                             "vis 10.9, 52 N·m lubrifié : 21,4 kN par vis"))):
+                                             "douilles d'allongement, 52 N·m lubrifié : 21,4 kN"))):
         x0 = 30 + k * 600
         d.text((x0, 128), titre, font=f18, fill="#c0392b" if cas == 1 else "#1e8449")
         d.text((x0, 152), sous, font=f14, fill="#555")
