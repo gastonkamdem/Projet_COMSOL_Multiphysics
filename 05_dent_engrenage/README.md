@@ -38,6 +38,10 @@ Cette note doit :
 
 **Lecture des profils :** les dentures ne sont pas dessinées à la main, mais **par simulation du taillage** (script Python) : un outil en forme de crémaillère roule sur la pièce et enlève la matière, comme en atelier. On obtient donc la vraie forme du pied de dent. La denture C a un pied plus épais (déport + 0,3) et un raccordement plus arrondi (outil à rayon de tête plus grand) : c'est exactement la zone où la dent casse.
 
+![Maillage](results/E16_maillage.png)
+
+**Lecture du maillage :** à gauche, la paire complète ; le cadre rouge marque la zone d'engrènement agrandie à droite. Les éléments sont petits (0,1 mm) là où la contrainte varie vite : sur les flancs qui se touchent et dans les raccordements de pied, où la fissure démarre. Ils grossissent dans les jantes et autour des alésages, peu sollicités, pour limiter le temps de calcul. Un maillage trop grossier au pied lisserait le pic de contrainte et sous-estimerait le risque de rupture ; un maillage trop grossier sur les flancs donnerait un contact instable et un mauvais partage de la charge.
+
 | Donnée | Valeur | Choix |
 |---|---|---|
 | Pignon | $`z_1 = 20`$, module $`m = 3`$ mm, angle de pression $`\alpha = 20°`$, largeur $`b = 30`$ mm | Pignon d'entrée du réducteur |
@@ -46,7 +50,7 @@ Cette note doit :
 | Arêtes de tête | Arrondies à 0,25 mm | Comme une denture réelle ébavurée |
 | Contact | Pénalité, sans frottement, entre toutes les dents | Calcule quelles dents se touchent et comment l'effort se partage |
 | Rotation | Pas de 2,25° du pignon, la roue suit dans le rapport 2 | Suit une dent pendant tout son passage |
-| Maillage | 137 941 triangles, 0,1 mm sur les dentures en prise | Contact et pied de dent finement décrits |
+| Maillage | Triangles quadratiques : environ 137 000 (137 941 pour A, 136 812 pour C) ; 0,1 mm sur les dentures en prise | Contact et pied de dent finement décrits |
 
 **Méthode de chargement :** à chaque position, l'angle imposé au pignon est augmenté en 6 paliers ; COMSOL donne le couple transmis et la contrainte au pied à chaque palier, puis les résultats sont interpolés au couple nominal de 400 N·m (script Python). Ce pilotage en rotation est plus stable qu'un couple imposé quand les dents entrent et sortent du contact.
 

@@ -94,6 +94,8 @@ La géométrie a été construite et paramétrée dans COMSOL, puis assemblée e
 | ![Modèle 3D](results/A_modele_3D.png) | ![Maillage](results/A_maillage.png) |
 | Gris clair : rotor. Bleu : supports. Gris foncé : représentation fixe | Tétraèdres, 76 266 éléments |
 
+**Lecture du maillage :** les mailles sont fines sur les paliers, les ressorts et les amortisseurs, petites pièces qui fixent la raideur des supports, donc les vitesses critiques. L'arbre et le disque, de forme simple, ont des mailles plus grandes, et le socle encore plus. Pour une étude de vibrations, le maillage doit surtout reproduire la masse et la raideur de chaque pièce : un écart de raideur des supports se retrouverait directement sur la vitesse critique prédite.
+
 | Composant | Dimensions | Choix |
 |---|---|---|
 | Arbre | Ø20 mm, longueur 330 mm, entraxe des paliers 300 mm | Arbre flexible du modèle de Jeffcott |
@@ -339,6 +341,8 @@ Question : **que subissent les aubes si l'orbite dépasse le jeu ?** Cette étud
 |---|---|
 | ![Modèle 3D B](results/B_modele_3D.png) | ![Maillage B](results/B_maillage.png) |
 | Gris : roue (moyeu + 6 aubes). Bleu : carter | Tétraèdres, 31 573 éléments |
+
+**Lecture du maillage :** les mailles sont les plus fines dans le moyeu et à la base des aubes, là où la force centrifuge crée la contrainte maximale. Les aubes minces sont maillées sur leur épaisseur pour bien décrire leur flexion, et la jante extérieure a des mailles plus grandes. Un maillage trop grossier à la base des aubes sous-estimerait le pic de contrainte, donc la marge avant rupture.
 
 | Intervention | Ce qui a été fait | Pourquoi |
 |---|---|---|

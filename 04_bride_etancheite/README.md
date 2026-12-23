@@ -83,6 +83,8 @@ Démarche : géométrie 3D, matériaux, liaisons, serrage des vis, mise en press
 | ![Modèle 3D](results/E02_modele_3D.png) | ![Maillage](results/E02_maillage.png) |
 | Assemblage reconstitué par symétrie (vue en coupe) | 25 888 tétraèdres, 124 578 degrés de liberté |
 
+**Lecture du maillage :** seul le secteur de 22,5° est maillé. Les mailles sont fines là où se joue la fuite : 1,2 mm dans le joint, pour décrire la variation de son serrage sur sa largeur, et 2 mm dans la vis, qui transmet la précharge. La bride et le tube, qui servent surtout de raideur, ont des mailles de 5 mm. Un joint maillé trop grossièrement lisserait la chute de serrage sur son bord intérieur et retarderait la fuite prédite.
+
 | Composant | Dimensions | Choix |
 |---|---|---|
 | Tube | DN100 : Ø114,3 × 6 mm, 200 mm modélisés | Tube soudé sur la bride |
