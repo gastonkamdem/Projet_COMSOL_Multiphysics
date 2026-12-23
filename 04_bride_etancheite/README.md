@@ -105,7 +105,7 @@ p_f = \frac{n\,F_p - Q_{S,min}\,A_g}{(1-\Phi)\,\pi\,d_{g1}^2/4}
 | Grandeur | Analytique | COMSOL | Écart |
 |---|---|---|---|
 | Serrage au montage, problème / solution | 16,8 / 34,2 MPa | 16,8 / 34,1 MPa | 0,1 % / 0,3 % |
-| Serrage à 16 bar, problème / solution | 15,2 / 32,3 MPa | 15,2 / 31,9 MPa | 0,1 % / 1,2 % |
+| Serrage à 16 bar, problème / solution | 15,2 / 32,0 MPa | 15,2 / 31,9 MPa | 0,1 % / 0,3 % |
 | Pression de fuite, problème | 18,2 bar | 18,1 bar | 0,6 % |
 
 L'ordre de grandeur est validé. Le calcul à la main vérifie l'équilibre des efforts ; seul le modèle 3D donne la rotation de bride, la flexion des vis et la répartition du serrage sur la largeur du joint.
