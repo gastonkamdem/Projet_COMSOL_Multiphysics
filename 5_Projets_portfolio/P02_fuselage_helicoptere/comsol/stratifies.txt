@@ -1,0 +1,17 @@
+Empilements (angles en degrés, 0° = axe x du fuselage), pli de 0,25 mm, matériau « Pli UD carbone/époxy »
+
+Matériau multicouche 1 « Peau courante » (8 plis)
+  Problème : 0 / 90 / 0 / 90 / 90 / 0 / 90 / 0
+  Solution : 0 / 45 / -45 / 90 / 90 / -45 / 45 / 0
+
+Matériau multicouche 2 « Plancher sandwich » (identique dans les deux cas)
+  0 / 90 / Âme nid d'abeille 20 mm / 90 / 0
+
+Matériau multicouche 3 « Zones renforcées » (encadrement de porte, couronne BTP, jonction poutre)
+  Problème : identique à la peau courante (0 / 90 / 0 / 90 / 90 / 0 / 90 / 0)
+  Solution : 45 / -45 / 0 / 45 / -45 / 90 / 90 / -45 / 45 / 0 / -45 / 45  (12 plis : peau + doubleur de 4 plis ±45°)
+
+Pli UD carbone/époxy (T300/914, ordre de grandeur)
+  E1 = 135 GPa ; E2 = E3 = 10 GPa ; nu12 = 0,3 ; nu23 = 0,4 ; nu13 = 0,3 ; G12 = G13 = 5 GPa ; G23 = 3,6 GPa ; rho = 1600 kg/m3
+  Résistances : Xt = 1500 MPa ; Xc = 1200 MPa ; Yt = Zt = 50 MPa ; Yc = Zc = 250 MPa ; S23 = 40 MPa ; S13 = S12 = 70 MPa
+Âme Nomex : E = 140 MPa ; nu = 0,3 ; G = 54 MPa ; rho = 48 kg/m3
