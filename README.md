@@ -20,7 +20,7 @@ Simulations par éléments finis réalisées sous COMSOL Multiphysics, chacune p
 
 | Étude | Problème industriel | Ce qui est démontré |
 |---|---|---|
-| [E04 : châssis de motopompe](2_Dynamique_et_vibrations/E04_chassis_motopompe) | Une motopompe fait vibrer tout son châssis | Analyse modale et réponse en fréquence au balourd sur toute la plage d'un variateur, ISO 10816-3 ; traverses sous les pattes : 1er mode 27 → 124 Hz, 52 → 0,06 mm/s |
+| [E04 : châssis de motopompe](2_Dynamique_et_vibrations/E04_chassis_motopompe) | Une motopompe fait vibrer tout son châssis | Analyse modale et réponse au balourd, ISO 10816-3 ; même machine, même vitesse, seule la structure change : 1er mode 27 → 124 Hz, 48 → 0,05 mm/s |
 | [E15 : rotor / stator de turbocompresseur](2_Dynamique_et_vibrations/E15_rotor_stator_turbo) | La roue touche son carter | Rotor de Jeffcott sur paliers, vitesse critique (écart analytique 0,1 %), contact aube / carter en dynamique explicite |
 
 ### 3. Fatigue et transmissions

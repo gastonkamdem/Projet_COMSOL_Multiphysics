@@ -1,20 +1,20 @@
 # E04 : une motopompe fait vibrer tout son châssis
 
-> **Problème industriel.** Une motopompe (moteur 30 kW, 4 pôles, pompe centrifuge) est posée sur un châssis mécanosoudé de 1,6 m × 0,7 m. Depuis la pose d'un variateur de vitesse, le châssis « chante » et l'agent de maintenance mesure plus de 4,5 mm/s au nominal, et bien plus quand la consigne monte. Les roulements du moteur s'usent vite.
+> **Problème industriel.** Une motopompe (moteur 30 kW, 4 pôles, pompe centrifuge) est posée sur un châssis mécanosoudé de 1,6 m × 0,7 m. La vitesse de service, 1 620 tr/min, est imposée par le point de fonctionnement de la pompe : on ne peut pas la changer. En service, le châssis « chante », l'agent de maintenance mesure des vibrations très élevées et les roulements du moteur s'usent vite.
 >
-> **Réponse de la simulation.** Le premier mode propre du châssis (27,0 Hz) tombe **dans la plage de rotation** du variateur (21,7 à 27,5 Hz). À 1 620 tr/min, la tôle sous le moteur entre en **résonance** : 52 mm/s, zone D de l'ISO 10816-3 (dommages). Quatre traverses sous les pattes et un raidisseur central (même tôle, mêmes longerons, mêmes ancrages) repoussent le premier mode à **124 Hz** : la vibration tombe à **0,06 mm/s** sur toute la plage.
+> **Réponse de la simulation.** Le premier mode propre du châssis (27,0 Hz) coïncide avec la vitesse de service (27 Hz) : la tôle sous le moteur est en **résonance**, 48 mm/s, zone D de l'ISO 10816-3 (dommages). La vitesse ne pouvant pas changer, c'est **la structure** qu'on modifie : quatre traverses sous les pattes et un raidisseur central (même tôle, mêmes longerons, mêmes ancrages, même machine, même vitesse) repoussent le premier mode à **124 Hz** et la vibration tombe à **0,05 mm/s**.
 
 ![Problème et solution](results/E04_probleme_solution.png)
 
 ![Animation](results/E04_vibration.gif)
 
-*Un tour d'arbre à 27 Hz calculé par COMSOL, problème à gauche, solution à droite, même amplification de la déformée.*
+*Un tour d'arbre à la vitesse de service (27 Hz) calculé par COMSOL : même machine, même vitesse, même balourd ; seule la structure du châssis change. Problème à gauche, solution à droite, même amplification de la déformée.*
 
 ---
 
 ## 1. Objet
 
-Expliquer pourquoi le châssis vibre, chiffrer la vibration sur toute la plage de vitesse du variateur et dimensionner une modification du châssis qui le rend insensible au balourd du moteur.
+Expliquer pourquoi le châssis vibre à la vitesse de service, et dimensionner une modification **de la structure seule** (la machine et sa vitesse sont imposées par le constructeur) qui supprime la résonance.
 
 ## 2. Données et hypothèses
 
@@ -25,7 +25,7 @@ Expliquer pourquoi le châssis vibre, chiffrer la vibration sur toute la plage d
 | Acier S235 | $E,\ \nu,\ \rho$ | 210 GPa ; 0,3 ; 7850 kg/m³ |
 | Masse du moteur, de la pompe pleine | $m_M,\ m_P$ | 210 kg ; 160 kg |
 | Masse tournante (rotor + roue) | $m_r$ | 45 kg |
-| Vitesse nominale, plage du variateur | $N$ | 1470 tr/min ; 1300 à 1650 tr/min |
+| Vitesse de service (imposée, non modifiable) | $N$ | 1620 tr/min, soit 27 Hz |
 | Qualité d'équilibrage (ISO 21940) | $G$ | G6.3 : $e\,\Omega$ = 6,3 mm/s |
 | Amortissement structural (acier soudé) | $\eta$ | 0,02 |
 | Ancrage | | 4 pattes de 120 mm scellées |
@@ -33,10 +33,10 @@ Expliquer pourquoi le châssis vibre, chiffrer la vibration sur toute la plage d
 Hypothèses : moteur et pompe sont des masses réparties sur leur emprise (ils sont dessinés en gris sur les figures et suivent le déplacement moyen de cette emprise) ; le massif béton est infiniment rigide ; le balourd est une force tournante dans le plan perpendiculaire à l'arbre :
 
 $$
-F_u = m_r\, e\, \Omega^2, \qquad e = \frac{G}{\Omega_N}, \qquad \Omega = 2\pi f
+F_u = m_r\, e\, \Omega^2, \qquad e = \frac{G}{\Omega}, \qquad \Omega = 2\pi f
 $$
 
-soit 43 N au nominal et 52 N à 27 Hz.
+soit 48 N à la vitesse de service.
 
 ## 3. Modèle
 
@@ -59,7 +59,7 @@ Le châssis est modélisé en **coque** : tôle de dessus, âmes et semelles des
 | ① Masse du moteur, 210 kg | emprise du moteur (magenta) | le moteur pèse sur la tôle |
 | ② Masse de la pompe pleine, 160 kg | emprise de la pompe (jaune) | idem |
 | ③ Encastrement | 4 pattes d'ancrage (rouge) | tiges de scellement dans le massif béton |
-| ④ Balourd tournant | emprise du moteur | une force qui tourne une fois par tour d'arbre, de 43 N au nominal |
+| ④ Balourd tournant | emprise du moteur | une force de 48 N qui tourne une fois par tour d'arbre |
 | ⑤ Amortissement de l'acier soudé | tout le châssis | facteur de perte 0,02 |
 
 ### 3.3 Reproduire le modèle dans COMSOL, clic par clic
@@ -132,16 +132,15 @@ Maillage 1 › Taille › Personnalisé : maximale **25 mm**, minimale **3 mm** 
 | 2 | 32,1 (tôle sous la pompe) | 133 |
 | 3 | 59,2 | 162 |
 
-- **Problème** : la tôle de dessus de 10 mm porte le moteur sur une portée libre de 700 mm entre longerons. Chargée de 210 kg, elle se comporte comme une **membrane de tambour** avec une masse au centre : mode 1 à 27,0 Hz, **dans** la plage du variateur. Le mode 2 (pompe) est à 32 Hz, juste au-dessus.
-- **Solution** : les traverses sous les pattes ramènent les appuis du moteur et de la pompe directement aux longerons ; la tôle ne travaille plus en flexion. Le premier mode, un simple panneau local, monte à 124 Hz, au-dessus de 2× la rotation (55 Hz).
+- **Problème** : la tôle de dessus de 10 mm porte le moteur sur une portée libre de 700 mm entre longerons. Chargée de 210 kg, elle se comporte comme une **membrane de tambour** avec une masse au centre : mode 1 à 27,0 Hz, **exactement à la vitesse de service**. Le mode 2 (pompe) est à 32 Hz, juste au-dessus.
+- **Solution** : les traverses sous les pattes ramènent les appuis du moteur et de la pompe directement aux longerons ; la tôle ne travaille plus en flexion. Le premier mode, un simple panneau local, monte à 124 Hz, loin de 1× (27 Hz) et de 2× la rotation (54 Hz).
 
 ![Réponse en fréquence](results/E04_reponse.png)
 
-Lecture technologique de la courbe :
+Lecture technologique de la courbe (l'axe horizontal balaie la fréquence d'excitation pour montrer où sont les pics ; la machine, elle, tourne toujours à 27 Hz) :
 
-- **Nominal 1470 tr/min** : 4,5 mm/s sur le problème, à la limite C/D de l'ISO 10816-3 (groupe 2, 15 à 300 kW, massif rigide : A < 1,4 ; B < 2,8 ; C < 4,5 mm/s) : la machine n'est pas acceptable en service continu.
-- **1620 tr/min** : 52 mm/s, zone D. À cette amplitude, les roulements se dégradent en quelques semaines et les soudures du châssis fissurent en fatigue.
-- **Solution** : moins de 0,1 mm/s sur toute la plage de 5 à 60 Hz. La courbe verte ne montre aucun pic : le châssis se comporte en corps rigide et le variateur peut balayer toute sa plage.
+- **Problème, à la vitesse de service** : 48 mm/s, zone D de l'ISO 10816-3 (groupe 2, 15 à 300 kW, massif rigide : A < 1,4 ; B < 2,8 ; C < 4,5 mm/s). À cette amplitude, les roulements se dégradent en quelques semaines et les soudures du châssis fissurent en fatigue.
+- **Solution, à la même vitesse** : 0,05 mm/s, zone A. La courbe verte n'a aucun pic jusqu'à 60 Hz : le châssis se comporte en corps rigide.
 
 ## 5. Justification analytique
 
@@ -151,39 +150,38 @@ $$
 |H(r)| = \frac{1}{\sqrt{(1 - r^2)^2 + \eta^2}}
 $$
 
-Au nominal, $r$ = 24,5 / 27,0 = 0,907 et $|H|$ = 5,6 ; à la résonance, $|H| = 1/\eta$ = 50. Comme la force de balourd croît en $f^2$ et la vitesse en $f \times$ déplacement, le rapport attendu entre 27 Hz et 24,5 Hz vaut :
+Pour vérifier le modèle, on compare deux points de la courbe calculée par COMSOL : 24,5 Hz et 27 Hz. À 24,5 Hz, $r$ = 24,5 / 27,0 = 0,907 et $|H|$ = 5,6 ; à 27 Hz (résonance), $|H| = 1/\eta$ = 50. Comme la force de balourd croît en $f^2$ et la vitesse en $f \times$ déplacement, le rapport attendu vaut :
 
 $$
 \frac{v_{27}}{v_{24,5}} = \frac{50}{5{,}6} \times \left(\frac{27}{24{,}5}\right)^3 = 11{,}9
 $$
 
-COMSOL donne 4,5 mm/s à 24,5 Hz, donc la prévision est 4,5 × 11,9 = 54 mm/s ; le calcul donne **52 mm/s : écart 4 %**. Pour la solution, $r$ = 27/124 = 0,22 : $|H|$ = 1,05, la réponse est quasi statique, d'où l'absence de pic.
+COMSOL donne 4,1 mm/s à 24,5 Hz, donc la prévision est 4,1 × 11,9 = 49 mm/s ; le calcul donne **48 mm/s : écart 4 %**. Pour la solution, $r$ = 27/124 = 0,22 : $|H|$ = 1,05, la réponse est quasi statique, d'où l'absence de pic.
 
 ## 6. Vérification problème / solution, toutes choses égales par ailleurs
 
-Même moteur, même pompe, même balourd G6.3, même tôle de 10 mm, mêmes longerons, mêmes 4 ancrages, même amortissement, même maillage : seules les traverses sont ajoutées.
+Même moteur, même pompe, **même vitesse de service**, même balourd G6.3, même tôle de 10 mm, mêmes longerons, mêmes 4 ancrages, même amortissement : seules les traverses sont ajoutées.
 
 | Critère | Problème | Solution |
 |---|---|---|
-| 1er mode | 27,0 Hz (dans la plage) | 124 Hz (> 2 × 27,5 Hz) |
-| Vitesse au nominal 1470 tr/min | 4,5 mm/s (C/D) | 0,04 mm/s (A) |
-| Vitesse maxi sur la plage du variateur | 52 mm/s (D) | 0,06 mm/s (A) |
+| Vitesse de rotation | 1620 tr/min | 1620 tr/min |
+| 1er mode | 27,0 Hz (= vitesse de service) | 124 Hz (> 4 × la vitesse de service) |
+| Vibration à la vitesse de service | 48 mm/s (zone D) | 0,05 mm/s (zone A) |
 | Masse du châssis | ≈ 150 kg | ≈ 205 kg (+ 55 kg de traverses) |
 
 Aucune pièce n'est dégradée : moteur, pompe, tôle et longerons vibrent tous moins.
 
 ## 7. Préconisations
 
-1. **Règle de conception** : placer le premier mode du châssis équipé à au moins **20 % au-dessus** de la vitesse maxi de rotation, et hors de ± 10 % de 2× la rotation (défauts d'alignement). Ici : $f_1$ > 33 Hz ; la solution donne 124 Hz.
+1. **Règle de conception** : la vitesse de la machine est une donnée du constructeur : c'est la structure qui doit s'adapter. Placer le premier mode du châssis équipé à au moins **20 % au-dessus** de la vitesse de service, et hors de ± 10 % de 2× la rotation (défauts d'alignement). Ici : $f_1$ > 33 Hz ; la solution donne 124 Hz.
 2. **Traverses sous chaque paire de pattes** (moteur et pompe), soudées aux deux longerons, plus un raidisseur longitudinal central : les efforts vont par le plus court chemin vers les ancrages.
 3. **Contrôle sur site** : essai au marteau de choc sur le châssis équipé avant la mise en service, pour vérifier la fréquence propre ; puis mesure de vitesse vibratoire aux paliers selon l'ISO 10816-3.
-4. **Variateur** : tant que le châssis n'est pas modifié, programmer des « fréquences interdites » de 25 à 29 Hz dans le variateur.
-5. **Équilibrage** : rester en G6.3 ou mieux (G2.5) ; un balourd plus faible réduit la force mais **ne supprime pas** la résonance, seule la raideur le fait.
-6. **Scellement** : remplir le châssis de mortier sans retrait (grout) quand c'est possible : la tôle de dessus devient alors infiniment raide.
+4. **Équilibrage** : rester en G6.3 ou mieux (G2.5) ; un balourd plus faible réduit la force mais **ne supprime pas** la résonance, seule la raideur le fait.
+5. **Scellement** : remplir le châssis de mortier sans retrait (grout) quand c'est possible : la tôle de dessus devient alors infiniment raide.
 
 ## 8. Conclusion
 
-Le châssis ne vibrait pas parce que le moteur était mal équilibré, mais parce que **sa propre fréquence propre se trouvait dans la plage de rotation**. Le calcul modal le montre en 40 secondes, la réponse en fréquence le chiffre (52 mm/s en zone D) et le calcul à un degré de liberté le confirme à 4 %. Des traverses sous les pattes, pour 55 kg d'acier, repoussent le premier mode à 124 Hz et divisent la vibration par plus de 800.
+Le châssis ne vibrait pas parce que le moteur était mal équilibré, mais parce que **sa propre fréquence propre tombait sur la vitesse de service**. Le calcul modal le montre en 40 secondes, la réponse en fréquence le chiffre (48 mm/s en zone D) et le calcul à un degré de liberté le confirme à 4 %. Des traverses sous les pattes, pour 55 kg d'acier, repoussent le premier mode à 124 Hz et divisent la vibration par plus de 800, sans toucher ni à la machine ni à sa vitesse.
 
 ---
 
