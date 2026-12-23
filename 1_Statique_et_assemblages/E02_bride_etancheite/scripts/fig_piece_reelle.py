@@ -11,20 +11,20 @@ ROUGE, VERT, GRIS = "#c0392b", "#1e8449", "#555555"
 crop = (330, 120, 1300, 1200)                     # zone utile des rendus 1600 × 1300
 # (texte, point visé, position du texte, couleur) en pixels de l'image recadrée
 LAB = {
-    "probleme": [("TUBE DN100\nØ114,3 × 6", (330, 150), (-260, 120), GRIS),
-                 ("BRIDE PLATE (à souder)\nØ220 × 20 mm", (120, 470), (-300, 420), ROUGE),
-                 ("soudure d'angle\nsur le tube", (220, 400), (-300, 270), ROUGE),
-                 ("JOINT LARGE\nØ115 × Ø162 × 2 mm", (380, 745), (-300, 760), ROUGE),
-                 ("écrou M16", (530, 470), (830, 330), GRIS),
-                 ("vis M16 8.8 (× 8)\n100 N·m à sec", (720, 640), (830, 600), GRIS)],
-    "solution": [("TUBE DN100\nØ114,3 × 6", (330, 150), (-260, 120), GRIS),
-                 ("COLLERETTE\nØ131, congé R8", (390, 440), (-300, 280), VERT),
-                 ("BRIDE À COLLERETTE\nØ220 × 20 mm", (120, 520), (-300, 470), VERT),
-                 ("JOINT ÉTROIT\nØ140 × Ø162 × 2 mm,\ncontre les vis", (430, 750), (-300, 760), VERT),
-                 ("même écrou M16", (530, 470), (830, 330), GRIS),
-                 ("mêmes vis M16 8.8 (× 8)\n100 N·m à sec", (720, 640), (830, 600), GRIS)]}
+    "probleme": [("TUBE DN100\nØ114,3 × 6", (470, 140), (-260, 120), GRIS),
+                 ("soudure d'angle\nsur le tube", (330, 410), (-300, 280), ROUGE),
+                 ("BRIDE PLATE (à souder)\nØ220 × 20 mm", (170, 460), (-300, 430), ROUGE),
+                 ("JOINT LARGE\nØ115 × Ø162 × 2 mm", (470, 745), (-300, 760), ROUGE),
+                 ("écrou M16", (570, 520), (830, 330), GRIS),
+                 ("vis M16 8.8 (× 8)\n100 N·m à sec", (710, 650), (830, 600), GRIS)],
+    "solution": [("TUBE DN100\nØ114,3 × 6", (470, 140), (-260, 120), GRIS),
+                 ("COLLERETTE\nØ131, congé R8", (390, 380), (-300, 280), VERT),
+                 ("BRIDE À COLLERETTE\nØ220 × 20 mm", (170, 460), (-300, 440), VERT),
+                 ("JOINT ÉTROIT\nØ140 × Ø162 × 2 mm,\ncontre les vis", (470, 745), (-300, 760), VERT),
+                 ("même écrou M16", (570, 520), (830, 330), GRIS),
+                 ("mêmes vis M16 8.8 (× 8)\n100 N·m à sec", (710, 650), (830, 600), GRIS)]}
 fig = plt.figure(figsize=(20, 8.6), dpi=100)
-fig.text(0.01, 0.97, "Assemblage réel, vue éclatée (bride supérieure soulevée pour montrer le joint). Mêmes cotes que le modèle COMSOL.",
+fig.text(0.01, 0.97, "Assemblage réel, vue éclatée (bride supérieure soulevée pour montrer le joint). Mêmes cotes que le modèle COMSOL, vue sans perspective : les deux tubes ont le même diamètre.",
          fontsize=14, va="top")
 for k, (cas, titre, c) in enumerate((("probleme", "PROBLÈME : bride PLATE + joint LARGE", ROUGE),
                                      ("solution", "SOLUTION : bride À COLLERETTE + joint ÉTROIT", VERT))):

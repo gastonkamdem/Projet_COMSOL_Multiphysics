@@ -53,6 +53,7 @@ def assemblage(cas):
             pl.add_mesh(ecrou, color="#5f646b", ambient=0.3, specular=0.6, specular_power=30)
     pl.camera_position = [(430, -430, 380), (0, 0, 45), (0, 0, 1)]
     pl.enable_parallel_projection()          # projection orthogonale : pas d'effet de perspective, tubes haut et bas de même taille
+    pl.enable_parallel_projection()   # projection orthogonale : pas d'effet de perspective, les deux tubes ont la même taille
     pl.camera.zoom(0.8)
     pl.screenshot(f"{out}/E02_reel_{cas}.png")
 
