@@ -7,6 +7,10 @@
 
 Sur une ligne d'eau DN100 PN16, une bride fuit pendant l'épreuve hydraulique à 24 bar, alors que les vis M16 ont été serrées au couple prescrit de 100 N·m. Cette note explique la fuite, calcule la pression à laquelle elle apparaît, puis optimise le même modèle pour que le joint, la bride, le tube et les vis soient tous meilleurs.
 
+![Assemblage réel, problème et solution](results/E02_piece_reelle.png)
+
+**Lecture :** l'assemblage tel qu'il est monté sur la ligne, en vue éclatée (la bride du haut est soulevée pour montrer le joint posé sur la bride du bas). Problème : bride plate soudée en bout de tube, joint large qui couvre toute la face jusqu'au tube. Solution : bride à collerette (le tube s'élargit progressivement jusqu'à la bride), joint étroit placé contre les vis. Les vis, les écrous et le couple de serrage sont les mêmes.
+
 ![Animation de la mise en pression](results/E02_mise_en_pression.gif)
 
 **Lecture de l'animation :** mise en pression de 0 à 40 bar, joint vu de dessous, mêmes vis, mêmes écrous, même couple de 100 N·m à sec, donc même précharge de 21,4 kN par vis. À gauche le problème, à droite la solution optimisée. Couleur « feu tricolore » : **rouge = joint trop peu serré (sous 15 MPa), l'eau passe** ; jaune = limite ; **vert = joint bien serré**. La jauge compare le serrage moyen au seuil d'étanchéité. Problème : le rouge envahit le bord intérieur, la jauge passe sous le seuil vers 18 bar : fuite. Solution : anneau entièrement vert, le joint reste deux fois au-dessus du seuil jusqu'à 40 bar.
@@ -165,5 +169,6 @@ Même tube, même diamètre et même épaisseur de bride, même perçage, **mêm
 | `E02_bride_fuite.mph`, `E02_bride_optimisee.mph` | Modèles COMSOL du problème et de la solution (sur le PC) |
 | `scripts/E02_verification_analytique.py` | Précharge, serrage du joint et pression de fuite |
 | `scripts/graphes_E02.py`, `scripts/figs_E02.py`, `scripts/anim_E02.py`, `scripts/fig_probleme_solution.py` | Graphiques, images légendées, animation et figure problème / solution |
+| `scripts/rendu_piece_reelle.py`, `scripts/fig_piece_reelle.py` | Rendu 3D réaliste de l'assemblage réel (PyVista), vue éclatée annotée |
 | `results/E02_balayage.csv`, `results/E02_opt_balayage.csv` | Effort dans une vis et serrage moyen du joint en fonction de la pression, problème et solution |
 | `results/E02_profil_joint.csv`, `results/E02_opt_profil_joint.csv` | Serrage du joint sur sa largeur, problème et solution |
