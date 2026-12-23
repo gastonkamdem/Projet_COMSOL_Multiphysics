@@ -1,137 +1,105 @@
-# Note de calcul : un réservoir sous pression trop mince au fond (E03)
+# E03 : un réservoir qui reste gonflé après son épreuve
 
-**Logiciel :** COMSOL Multiphysics 2027 (Mécanique du solide, 2D axisymétrique, plasticité)
-**Domaine :** appareils à pression, fonds bombés, épreuve hydraulique
+## Le contexte
 
-## 1. Objet
+Un réservoir d'eau en tôle de 6 mm passe son **épreuve hydraulique** sans fuite. Mais après l'épreuve, le contrôleur mesure que les fonds sont restés gonflés : l'acier s'est déformé de façon permanente. Les fonds sont **torisphériques** à petit rayon de raccord, un choix courant parce qu'il est compact et bon marché.
 
-Un réservoir d'eau DN1000 en tôle de 6 mm passe son épreuve hydraulique à 14,3 bar sans fuite. Mais après l'épreuve, le contrôleur mesure que les fonds restent gonflés : le raccord entre le fond et la virole a plastifié. Les fonds sont torisphériques, avec un rayon de tore de 0,1 D. Cette note explique pourquoi, puis vérifie un fond elliptique 2:1 de **même épaisseur**, dans les mêmes conditions.
+## La problématique
 
-![Épreuve hydraulique, problème et solution](results/E03_epreuve.gif)
+> **Pourquoi le fond garde-t-il une déformation permanente alors que la virole ne bouge pas, et quel fond choisir, à même épaisseur, pour que cela n'arrive plus ?**
 
-**Lecture de l'animation :** la pression monte de 0 à 14,3 bar puis redescend à 0 (calcul COMSOL élastoplastique). Couleur : contrainte de von Mises de 0 à 300 MPa ; la limite élastique de l'acier est 265 MPa. La déformée est amplifiée 40 fois pour être visible. Problème : dès 8,6 bar le tore (raccord courbé entre la calotte et la virole) passe au rouge, il plastifie ; à 0 bar, il reste des contraintes et un gonflement permanent de 0,7 mm. Solution : le fond elliptique reste bleu-vert jusqu'à 14,3 bar (181 MPa) et revient exactement à sa forme initiale.
+## Pourquoi ce projet est intéressant
 
-## 2. Données d'entrée et hypothèses
+- Une déformation permanente à l'épreuve, c'est un **appareil refusé** ou déclassé. Comprendre d'où elle vient évite de surépaissir toute la tôle.
+- Le projet montre la différence entre la **contrainte moyenne** des formules de norme et le **pic local** de flexion que voit la simulation.
+- On y fait un vrai calcul **élastoplastique avec charge et décharge** : la méthode pour prédire un gonflement résiduel, mesurable sur site.
+- Le choix torisphérique / elliptique se pose sur tous les ballons, réservoirs d'air et cuves de process.
 
-| Donnée | Valeur |
-|---|---|
-| Virole | Ø intérieur $`D_i`$ = 1000 mm, épaisseur $`e`$ = 6 mm, 3000 mm entre lignes de tangence |
-| Problème | Fond torisphérique : rayon de calotte $`R`$ = $`D_i`$ = 1000 mm, rayon de tore $`r`$ = 0,1 $`D_i`$ = 100 mm, $`e`$ = 6 mm |
-| Solution | Fond elliptique 2:1 : demi-axes 500 et 250 mm, **même épaisseur** $`e`$ = 6 mm |
-| Matériau | P265GH (EN 10028-2) : $`E`$ = 210 GPa, $`\nu`$ = 0,3, $`R_e`$ = 265 MPa, écrouissage linéaire $`E_t`$ = 700 MPa |
-| Pressions | Service 10 bar ; épreuve hydraulique $`p_e`$ = 14,3 bar |
-| Critère | Pas de déformation permanente à l'épreuve : von Mises < $`R_e`$ |
+## Ce qui a été modifié
 
-**Définitions :**
+![Problème et solution](results/E03_probleme_solution.png)
 
-| Terme | Signification |
-|---|---|
-| Virole | Partie cylindrique du réservoir |
-| Fond torisphérique | Fond formé d'une calotte sphérique (grand rayon) et d'un tore (petit rayon) qui la raccorde à la virole |
-| Fond elliptique 2:1 | Fond en demi-ellipsoïde, deux fois plus large que profond : sa courbure varie sans à-coup |
-| Plastification | L'acier dépasse sa limite élastique : en déchargeant, il ne revient pas à sa forme initiale |
+Seule la forme du fond change : fond **elliptique 2:1** au lieu du torisphérique. Même tôle, même épaisseur, même acier, même pression.
 
-## 3. Modèle éléments finis
+## Le résultat
 
-Le réservoir et sa charge sont de révolution : on calcule une **coupe axisymétrique** (rayon, hauteur), d'une moitié de réservoir (symétrie au milieu de la virole). COMSOL reconstruit le réservoir en 3D pour l'affichage (jeu de données *Révolution 2D*).
+![Épreuve hydraulique](results/E03_epreuve.gif)
 
-![Maillages](results/E03_maillage.png)
-
-**Lecture du maillage :** seule la paroi d'acier est maillée, avec des quadrangles de 1,5 mm : 4 éléments dans l'épaisseur, pour décrire la flexion de la paroi dans le tore. L'eau n'est pas maillée ; elle agit seulement par sa pression sur la paroi intérieure.
-
-### 3.1 Physique du problème et conditions aux limites
-
-Interface *Mécanique du solide* en 2D axisymétrique, matériau *Élastique linéaire* avec un sous-nœud *Plasticité*.
-
-![Conditions aux limites](results/E03_conditions_limites.png)
-
-| Étape | Faces sélectionnées | Nœud dans l'interface COMSOL | Réglages | Sens physique |
-|---|---|---|---|---|
-| ① | Paroi intérieure (virole et fond) | *Mécanique du solide > Chargement sur frontière* | Type *Pression suiveuse*, valeur `pe*lam` | Pression de l'eau, `lam` va de 0 à 1 puis de 1 à 0 |
-| ② | Section de virole à mi-longueur | *Mécanique du solide > Appui plan* | Aucun | Plan de symétrie du réservoir |
-| ③ | Paroi d'acier | *Matériau élastique linéaire > Plasticité* | Limite élastique `Re`, *Écrouissage isotrope linéaire*, module tangent `Et` | Comportement de l'acier au-delà de 265 MPa |
-| ④ | *Étude 2* | *Stationnaire* (montée) puis *Stationnaire* (décharge) | Balayage auxiliaire `lam` = 0 à 1, puis 1 à 0, valeurs initiales = fin de la montée | L'acier garde la mémoire de sa plastification pendant la décharge |
-
-Axe de révolution : pris en compte automatiquement par COMSOL en axisymétrique. **Modèle de la solution :** même fichier, seule la géométrie du fond change (*Ellipse* 500 × 250 mm au lieu des deux arcs de cercle).
-
-## 4. Résultats
-
-![Problème et solution, mêmes conditions](results/E03_probleme_solution.png)
-
-**Lecture :** problème à gauche, solution à droite, coupe de la paroi à l'échelle réelle. ① À 14,3 bar, la virole porte 104 MPa partout. Dans le fond torisphérique, le passage brutal du grand rayon de la calotte (1000 mm) au petit rayon du tore (100 mm) fait **fléchir** la paroi : le tore atteint la limite élastique sur toute son épaisseur (le calcul élastique donne 462 MPa, 1,7 fois $`R_e`$). Le fond elliptique change de courbure progressivement : 181 MPa au plus. ② Après décharge, le tore du problème garde 0,29 % de déformation plastique ; la solution n'en a aucune.
+| | Fond torisphérique | Fond elliptique 2:1 |
+|---|---|---|
+| Pendant l'épreuve | le raccord courbé plastifie, avant même la pression de service | reste élastique |
+| Après l'épreuve | gonflement permanent mesurable | revient à sa forme |
 
 ![Gonflement du fond](results/E03_gonflement.png)
 
-**Lecture :** le sommet du fond torisphérique se déplace en ligne droite jusqu'à 8,6 bar, puis plus vite : le tore plastifie. À la décharge, le fond ne revient pas : **0,7 mm de gonflement permanent**, mesurable au contrôle après épreuve. Le fond elliptique monte et redescend sur la même droite : il reste élastique. **Prédiction :** à chaque nouvelle épreuve décennale, le tore plastifie à nouveau ; ces cycles usent l'acier (fatigue oligocyclique) et la corrosion, qui amincit la paroi, aggrave le phénomène.
+Le sommet du fond torisphérique ne redescend pas sur la même droite : c'est la signature de la plastification. Le fond elliptique monte et redescend sur la même droite.
 
-## 5. Justification analytique
+**Pourquoi ?** Le fond torisphérique passe brutalement d'un grand rayon (la calotte) à un petit rayon (le tore) : la paroi doit fléchir pour suivre, et la flexion s'ajoute à la traction. L'ellipse change de courbure progressivement : la paroi reste en traction pure.
 
-**Virole (contraintes de membrane) :**
+## 1. Le modèle en un coup d'œil
 
-```math
-\sigma_\theta = \frac{p\,D_m}{2\,e}
-\qquad
-\sigma_z = \frac{p\,D_m}{4\,e}
-\qquad
-\sigma_{VM} = \frac{\sqrt{3}}{2}\,\sigma_\theta
-```
+![Conditions aux limites](results/E03_conditions_limites.png)
 
-| Nom | Description | Valeur |
-|---|---|---|
-| $`p`$ | pression d'épreuve | 1,43 MPa |
-| $`D_m`$ | diamètre moyen de la virole | 1006 mm |
-| $`e`$ | épaisseur | 6 mm |
+![Maillage](results/E03_maillage.png)
 
-**Fond bombé (EN 13445-3, § 7.5.3) :** la contrainte équivalente dans le tore se calcule avec le facteur de forme $`\beta`$, tiré des formules de la norme en fonction de $`e/R`$ et $`r/D_i`$.
-
-```math
-\sigma_{tore} = \frac{\beta\,p\,(0{,}75\,R + 0{,}2\,D_i)}{e}
-```
-
-Pour le fond elliptique 2:1, la norme utilise le fond torisphérique équivalent : $`R`$ = 0,9 $`D_i`$ et $`r`$ = 0,17 $`D_i`$.
-
-| Grandeur | Analytique | COMSOL | Écart |
-|---|---|---|---|
-| Virole : contrainte circonférentielle | 119,9 MPa | 118,5 à 119,9 MPa | 1 % |
-| Virole : contrainte axiale | 59,9 MPa | 59,2 MPa | 1 % |
-| Virole : von Mises | 103,8 MPa | 102,6 à 105,1 MPa | 1 % |
-| Torisphérique : $`\beta`$ ; $`\sigma_{tore}`$ | 0,91 ; 206 MPa | 462 MPa au pic (élastique) | voir lecture |
-| Elliptique : $`\beta`$ ; $`\sigma_{tore}`$ | 0,63 ; 131 MPa | 181 MPa au pic | voir lecture |
-
-**Lecture :** la virole est retrouvée à 1 %. Pour les fonds, la formule de la norme donne une contrainte **moyenne** de dimensionnement, alors que COMSOL donne le **pic** en surface, flexion comprise : le rapport pic / formule vaut 2,2 pour le torisphérique et 1,4 pour l'elliptique. Les deux approches classent les fonds de la même façon : à épaisseur égale, le fond elliptique est 1,6 (norme) à 2,6 (COMSOL) fois moins chargé. La norme accepte le fond torisphérique de 6 mm (206 < 252 MPa à l'épreuve) mais sans marge pour la corrosion ; c'est la plastification locale du tore, invisible dans la formule, qui explique le gonflement constaté.
-
-## 6. Vérification : problème / solution dans les mêmes conditions
-
-Même virole, même épaisseur de 6 mm, même acier, même épreuve à 14,3 bar, mêmes conditions aux limites et même finesse de maillage.
-
-| Grandeur | Problème : torisphérique | Solution : elliptique 2:1 | Gain |
-|---|---|---|---|
-| von Mises maxi, calcul élastique | 462 MPa (174 % de $`R_e`$) | **181 MPa (68 % de $`R_e`$)** | − 61 % |
-| Début de plastification | 8,6 bar, sous la pression de service de 10 bar | **jamais** (marge 1,46 au-delà de 14,3 bar) | |
-| Déformation plastique après épreuve | 0,29 % | **0** | |
-| Gonflement permanent du fond | 0,7 mm | **0** | |
-| Virole | 104 MPa | 104 MPa | inchangée |
-| Profondeur extérieure du fond | 200 mm | 256 mm | + 56 mm de longueur hors tout par fond |
-
-## 7. Préconisations
-
-* Remplacer les fonds torisphériques à petit tore (r = 0,1 D) par des fonds elliptiques 2:1 (ou des fonds GRC à r ≥ 0,15 D), à même épaisseur de 6 mm.
-* Vérifier l'encombrement : le réservoir s'allonge de 2 × 56 mm.
-* Si les fonds actuels sont conservés : les déclasser (pression de service limitée) ou les épaissir, et contrôler leur forme après chaque épreuve.
-* Ajouter une surépaisseur de corrosion de 1 mm dans tous les cas.
-
-## 8. Conclusion
-
-- Le gonflement vient du tore du fond torisphérique : le changement brusque de courbure fait fléchir la paroi, qui plastifie dès 8,6 bar et garde 0,7 mm de déformation après l'épreuve.
-- À épaisseur, acier et pression égaux, le fond elliptique 2:1 réduit le pic de contrainte de 61 % et reste élastique jusqu'à 14,3 bar.
-- La virole est vérifiée à 1 % par les formules de membrane ; l'écart entre la formule de la norme et le pic COMSOL est la flexion locale du tore.
-
-**Limites :** soudures, tolérances de formage et amincissement au formage non modélisés ; poids propre et berceaux négligés (14,3 bar dominent ; ils agissent sur la virole, identique dans les deux cas).
-
-## 9. Fichiers
-
-| Fichier | Contenu |
+| Ce qu'on représente | Comment, dans COMSOL |
 |---|---|
-| `E03_probleme.mph`, `E03_solution.mph` | Modèles COMSOL (sur le PC) |
-| `scripts/E03_figures.py` | Figures, graphe et animation à partir des images et valeurs exportées de COMSOL |
-| `results/E03_epreuve.csv` | Gonflement du sommet du fond et contrainte maxi, montée et décharge, problème et solution |
+| Le réservoir, de révolution | une **coupe 2D axisymétrique** de la paroi (rayon, hauteur) ; COMSOL reconstruit la 3D pour l'affichage |
+| La moitié du réservoir | **Appui plan** sur la section au milieu de la virole (symétrie) |
+| L'eau d'épreuve | pas maillée : une **pression** sur la paroi intérieure, multipliée par un facteur `lam` qui monte puis redescend |
+| L'acier qui plastifie | sous-nœud **Plasticité** du matériau, écrouissage isotrope linéaire |
+| La flexion dans l'épaisseur | 4 quadrangles dans l'épaisseur de la tôle |
+
+## 2. Refaire l'étude dans COMSOL, clic par clic
+
+**Étape 1 : nouveau modèle**
+Fichier › Nouveau › Assistant de modèle › **2D axisymétrique** › Mécanique des structures › **Mécanique du solide** › Étude **Stationnaire** › Terminer.
+
+**Étape 2 : paramètres** (Définitions globales › Paramètres 1)
+Saisir `Di` = 1000 mm, `e` = 6 mm, `Lv` = 1500 mm (demi-virole), `pe` = 1.43 MPa, `Re` = 265 MPa, `Et` = 700 MPa, `lam` = 0.
+
+**Étape 3 : géométrie de la paroi** (ruban Géométrie)
+1. **Rectangle** pour la virole : largeur `e`, hauteur `Lv`, coin en (`Di/2`, 0).
+2. Problème : dessiner le fond torisphérique avec deux **Arcs de cercle** (calotte de rayon `Di`, tore de rayon `0.1*Di`) et leurs parallèles décalées de `e`, puis **Convertir en solide**.
+   Solution : deux **Ellipses** (demi-axes `Di/2` × `Di/4`, puis `Di/2+e` × `Di/4+e`), **Différence**, et ne garder que le quart utile avec un rectangle et une **Intersection**.
+3. **Union** de la virole et du fond › Construire tout.
+
+**Étape 4 : matériau**
+Matériaux › Ajouter › acier de construction ; régler E = 210 GPa, ν = 0,3. Dans la section **Plasticité élastique**, renseigner la limite `Re` et le module tangent `Et`.
+
+**Étape 5 : physique** (Mécanique du solide)
+1. Matériau élastique linéaire 1 › clic droit › **Plasticité** : modèle de von Mises, écrouissage **isotrope linéaire**.
+2. Clic droit sur Mécanique du solide › **Chargement sur frontière** : sélectionner la paroi intérieure, type **Pression**, valeur `pe*lam`. Cocher *pression suiveuse*.
+3. Clic droit › **Appui plan** : sélectionner la section horizontale de la virole à mi-longueur.
+   L'axe de révolution n'a besoin d'aucune condition.
+
+**Étape 6 : maillage**
+Maillage › **Cartographié** sur la paroi, avec une **Distribution** de 4 éléments dans l'épaisseur et une taille de 1,5 mm le long de la paroi.
+
+**Étape 7 : étude de charge puis décharge**
+1. Étude 1 › Stationnaire › Extension de l'étude › cocher **Balayage auxiliaire** : `lam` = range(0, 0.05, 1).
+2. Clic droit sur l'étude › Étapes d'étude › Stationnaire (2e étape) : balayage `lam` = range(1, -0.05, 0) ; dans *Valeurs des variables non résolues*, choisir **Solution de l'étape 1, dernière valeur**, pour que l'acier garde la mémoire de sa plastification.
+3. Calculer.
+
+**Étape 8 : résultats**
+1. Groupe de tracés 2D : **Surface** de `solid.mises`, échelle 0 à 300 MPa ; ajouter une **Déformation** de facteur 40.
+2. Jeu de données **Révolution 2D** pour voir le réservoir entier en 3D.
+3. **Graphique ponctuel** du déplacement vertical au sommet du fond en fonction de `lam` : on obtient la courbe de gonflement.
+4. Pour la solution : Fichier › Enregistrer sous, remplacer les arcs par les ellipses, Construire tout, recalculer.
+
+## 3. Vérifier son résultat
+
+- **Virole** : la contrainte circonférentielle doit valoir pression × diamètre moyen / (2 × épaisseur), environ 120 MPa ; COMSOL la retrouve à 1 %. Sinon, vérifier l'unité de la pression.
+- **Fond** : la formule de la norme EN 13445-3 donne une contrainte moyenne ; COMSOL donne un pic de flexion en surface, plus élevé. Les deux doivent classer les fonds dans le même ordre.
+- **Décharge** : sans plasticité, le gonflement final doit être exactement nul. Si votre fond elliptique garde un gonflement, la 2e étape ne repart pas de la fin de la 1re.
+
+## 4. À retenir pour le bureau d'études
+
+- Remplacer les fonds torisphériques à petit tore par des fonds **elliptiques 2:1** (ou à tore plus généreux), à même épaisseur.
+- Vérifier l'encombrement : le fond elliptique est plus profond.
+- Si les fonds actuels sont conservés : déclasser la pression de service ou épaissir, et contrôler la forme après chaque épreuve.
+- Ajouter une surépaisseur de corrosion : la corrosion amincit le tore, qui est déjà la zone critique.
+
+---
+
+Modèles `E03_probleme.mph` et `E03_solution.mph` (sur le PC). Courbes : [results/E03_epreuve.csv](results/E03_epreuve.csv). Figures : [scripts/E03_figures.py](scripts/E03_figures.py). La cuve complète, avec piquages et berceaux, est traitée dans [E03 bis](../E03b_cuve_3D).

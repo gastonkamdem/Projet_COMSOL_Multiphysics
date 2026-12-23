@@ -1,66 +1,58 @@
-# E03 bis : cuve horizontale sous pression DN1000, en 3D complète
+# E03 bis : une cuve sous pression qui ne passe pas son épreuve
 
-> **Problème industriel.** Une cuve horizontale de 2,4 m³ (virole Ø1006 × 6 mm, fonds elliptiques 2:1) porte un trou d'homme DN500, un piquage d'entrée DN150, trois petits piquages (DN80 en haut, vidange DN100 en bas, DN50 latéral), toutes avec brides boulonnées, et repose sur deux berceaux soudés. À l'épreuve hydraulique, l'inspecteur demande où la tôle est la plus sollicitée et si la cuve passe.
->
-> **Réponse de la simulation.** Telle qu'elle est construite (piquages et berceaux soudés directement sur la tôle de 6 mm), la cuve **ne passe pas** : 916 MPa autour du trou d'homme, 300 à 430 MPa autour de tous les piquages et aux cornes des berceaux, pour une limite d'élasticité de 265 MPa. Avec des **plaques de renfort**, des **cols épaissis** et des **plaques d'appui** sur les berceaux, la tôle de 6 mm est conservée partout ailleurs et **toutes les zones descendent sous 240 MPa**.
+## Le contexte
+
+Une cuve horizontale d'eau de 2,4 m³, en tôle de 6 mm, porte un trou d'homme, un piquage d'entrée, trois petits piquages et repose sur deux berceaux. Avant sa mise en service, elle doit passer l'**épreuve hydraulique** (1,5 fois la pression de service) devant un inspecteur. Les piquages et les berceaux ont été soudés directement sur la tôle, sans renfort.
+
+## La problématique
+
+> **Où la tôle est-elle la plus sollicitée, la cuve passe-t-elle l'épreuve, et comment la rendre conforme sans épaissir toute la tôle ?**
+
+## Pourquoi ce projet est intéressant
+
+- Sur un appareil à pression, la paroi « courante » se calcule à la main ; **les problèmes naissent aux ouvertures et aux appuis**, là où le calcul à la main ne suffit plus. C'est exactement là que la simulation 3D apporte de la valeur.
+- On apprend à lire une carte de contraintes zone par zone, à comparer chaque zone à la limite d'élasticité, et à dimensionner des **renforts locaux** (plaques de renfort, cols épaissis, plaques d'appui) comme le font les codes de construction (CODAP, EN 13445).
+- La méthode sert pour tous les réservoirs, ballons, échangeurs et cuves de process.
+
+## Ce qui a été modifié
+
+![Ce qui change](results/E03b_epaisseurs.png)
+
+Même géométrie, même maillage : seules des plaques locales sont ajoutées autour des ouvertures et sur les berceaux. La tôle de 6 mm est conservée partout ailleurs.
+
+## Le résultat
 
 ![Problème et solution](results/E03b_probleme_solution.png)
 
 ![Rotation complète](results/E03b_tour.gif)
 
-*Les deux animations : la même cuve tourne sur elle-même, problème à gauche, solution à droite. Calcul COMSOL, mêmes charges, mêmes appuis, même maillage.*
-
----
-
-## 1. Objet
-
-Localiser les zones de forte contrainte d'une cuve complète (et pas seulement de son fond, traité dans [E03](../E03_reservoir_fond)), expliquer pourquoi la contrainte y monte, puis dimensionner les renforts qui ramènent chaque zone sous la limite d'élasticité **sans épaissir toute la cuve**.
-
-## 2. Données et hypothèses
-
-| Grandeur | Notation | Valeur |
+| | Problème | Solution |
 |---|---|---|
-| Rayon moyen de virole | $R$ | 503 mm |
-| Longueur de virole entre fonds | $L_c$ | 3000 mm |
-| Hauteur des fonds elliptiques 2:1 | $B$ | 253 mm |
-| Épaisseur de tôle (virole et fonds) | $e$ | 6 mm |
-| Pression d'épreuve | $p_e$ | 14,3 bar (1,43 MPa) |
-| Charge hydrostatique de l'eau | $\rho g (R - z)$ | ajoutée à $p_e$ |
-| Acier P265GH : module, Poisson, limite | $E,\ \nu,\ R_e$ | 210 GPa ; 0,3 ; 265 MPa |
-| Trou d'homme : rayon, col | $R_m,\ e_m$ | 254 mm ; 8 mm |
-| Piquage d'entrée DN150 : rayon, col | $R_n$ | 82 mm ; 7 mm |
-| Petits piquages DN80 / DN100 / DN50 | $R_p,\ R_o,\ R_l$ | 45 / 55 / 30 mm ; cols 5 à 6 mm |
-| Brides (épaisseur coque équivalente) | $t_f$ | 30 mm |
-| Berceaux : axe, angle d'appui, tôle | $x_s,\ \theta_s,\ t_s$ | ± 1000 mm ; 120° ; 12 mm |
+| Zone la plus chargée | trou d'homme, plus de 3 fois la limite | toutes les zones sous la limite |
+| Verdict d'épreuve | refusée | acceptée |
+| Masse ajoutée | | environ 10 % de la cuve |
 
-Hypothèses : calcul élastique linéaire (on cherche les zones qui dépassent $R_e$ ; le comportement au-delà est traité dans E03) ; soudures parfaites ; les goujons et écrous des brides sont représentés géométriquement (couronne de 16 goujons au trou d'homme, 8 sur les DN150 / DN80 / DN100, 4 sur le DN50) mais **leur précharge n'est pas calculée ici** : le serrage d'une bride est l'objet de [E02](../E02_bride_etancheite).
+![Zooms](results/E03b_zooms.png)
 
-## 3. Modèle
+![Contrainte par zone](results/E03b_zones.png)
 
-### 3.1 Géométrie et maillage
+Aucune zone n'est dégradée par la solution. Les fonds elliptiques et la virole courante ne bougent pas : ils étaient déjà conformes.
 
-Toute la cuve est modélisée en **coque** (surface moyenne des tôles) : virole, fonds, cols, brides, goujons, âmes, raidisseurs et semelles des berceaux. L'épaisseur est une donnée de chaque face, ce qui permet de comparer problème et solution **avec la même géométrie et le même maillage** : seule l'épaisseur locale change.
-
-![Maillage](results/E03b_maillage.png)
-
-*72 277 triangles, taille maxi 25 mm, mini 3 mm aux raccords. L'eau n'est pas maillée : elle n'agit que par sa pression sur les parois.*
-
-![Épaisseurs](results/E03b_epaisseurs.png)
-
-*Ce qui change entre les deux modèles : à gauche tout est en 6 mm ; à droite, seules des plaques locales sont ajoutées.*
-
-### 3.2 Physique du problème et conditions aux limites
+## 1. Le modèle en un coup d'œil
 
 ![Conditions aux limites](results/E03b_conditions_limites.png)
 
-| Condition | Où | Pourquoi |
-|---|---|---|
-| ① Pression 14,3 bar + hauteur d'eau | toutes les faces mouillées (virole, fonds, cols) | épreuve hydraulique |
-| ② Berceau fixe | semelle du berceau droit, déplacements bloqués | ancré au sol |
-| ③ Berceau coulissant | semelle du berceau gauche, glissement libre dans l'axe | trous oblongs : la cuve s'allonge sous pression sans contrainte parasite |
-| ④ Poids de l'acier | toutes les tôles | poids propre |
+![Maillage](results/E03b_maillage.png)
 
-### 3.3 Reproduire le modèle dans COMSOL, clic par clic
+| Ce qu'on représente | Comment, dans COMSOL |
+|---|---|
+| Toutes les tôles (virole, fonds, cols, brides, berceaux) | une **coque** : on dessine la surface moyenne, l'épaisseur est une donnée par face |
+| L'eau d'épreuve | pas maillée : une **charge de pression** sur les faces mouillées (pression d'épreuve + hauteur d'eau) |
+| Un berceau ancré au sol | **Contrainte fixe** sur sa semelle |
+| L'autre berceau à trous oblongs | glissement libre dans l'axe : la cuve s'allonge sans contrainte parasite |
+| Le problème et la solution | un seul modèle, un paramètre `renf` (0 ou 1) qui change les épaisseurs locales |
+
+## 2. Refaire l'étude dans COMSOL, clic par clic
 
 Les deux fichiers à charger sont dans [comsol/](comsol) : [parametres.txt](comsol/parametres.txt) et [variables.txt](comsol/variables.txt). Les noms de menus sont ceux de COMSOL 6.x en français.
 
@@ -118,68 +110,14 @@ Clic droit sur Résultats › Groupe de graphiques 3D › Surface : expression `
 **Pourquoi un berceau fixe et un berceau coulissant :** c'est la réalisation industrielle courante (trous oblongs sur un berceau). Bloquer les deux berceaux empêcherait la virole de s'allonger sous pression et créerait une contrainte qui n'existe pas en service.
 
 
-## 4. Résultats commentés
 
-**Contrainte de von Mises** : contrainte équivalente qui combine les composantes du tenseur des contraintes ; la tôle commence à plastifier quand elle atteint $R_e$. En coque, elle est évaluée sur les deux faces (intérieure et extérieure) et on retient la plus grande.
+## 3. Vérifier son résultat
 
-![Zooms](results/E03b_zooms.png)
+- **Loin des ouvertures**, la virole doit donner la contrainte d'un cylindre mince, pression × rayon / épaisseur, soit environ 120 MPa ici. Si votre modèle s'en écarte de plus de 10 %, vérifiez l'unité de la pression et l'épaisseur affectée à la virole.
+- **Les fonds 2:1** doivent rester sous la limite dans les deux cas (voir [E03](../E03_reservoir_fond)).
+- **Maillage** : raffiner autour du trou d'homme ne doit pas changer le maximum de plus de quelques pour cent.
 
-![Contrainte par zone](results/E03b_zones.png)
-
-| Zone | Problème (MPa) | Solution (MPa) | Pourquoi |
-|---|---|---|---|
-| Virole autour du trou d'homme | **916** | 240 | grande ouverture, tôle non compensée |
-| Col du trou d'homme | 626 | 186 | col de 8 mm qui suit la flexion de la virole |
-| Virole autour du piquage DN150 | 430 | 159 | même mécanisme, ouverture moyenne |
-| Col du piquage DN150 | 313 | 142 | |
-| Virole autour du DN80, de la vidange DN100, du DN50 | 376 / 365 / 305 | 161 / 157 / 168 | petites ouvertures, concentration locale |
-| Cols des petits piquages | 288 | 103 | |
-| Virole au-dessus des berceaux (cornes) | 301 | 166 | appui sur une arête |
-| Berceaux | 73 | 49 | peu chargés |
-| Fonds elliptiques (raccord) | 199 | 196 | inchangé, sous $R_e$ |
-| Virole courante | 118 | 114 | contrainte membranaire $pR/e$ |
-| Brides et goujons | 223 | 77 | suivent la rotation du col |
-
-Lecture technologique :
-
-- **Virole courante (vert, ≈ 115 MPa)** : la tôle travaille en membrane, sans flexion ; c'est la situation idéale et elle est conforme au calcul à la main (§ 5).
-- **Ouvertures (rouge)** : découper un trou retire de la matière qui portait l'effort circonférentiel. La pression pousse sur le bord libre, la virole **fléchit** localement et la contrainte de flexion s'ajoute à la membrane. Plus l'ouverture est grande devant $\sqrt{R e}$ (ici $\sqrt{503 \times 6}$ = 55 mm), plus l'effet est fort : 916 MPa pour le DN500, 430 MPa pour le DN150, ≈ 300 à 375 MPa pour les petits piquages.
-- **Cornes des berceaux** : la virole circulaire repose sur un berceau rigide qui s'arrête brutalement à 120° ; à l'extrémité de l'appui (la « corne »), la tôle se plie (contrainte de Zick).
-- **Raccord fond / virole (jaune, 199 MPa)** : la courbure change brutalement entre le cylindre et l'ellipse ; avec un fond 2:1 cela reste sous $R_e$, c'est pour cela que ce fond a été retenu dans E03.
-
-## 5. Justification analytique
-
-Contraintes membranaires d'un cylindre mince :
-
-$$
-\sigma_\theta = \frac{p_e R}{e} = \frac{1{,}43 \times 503}{6} = 119{,}9\ \text{MPa}, \qquad
-\sigma_z = \frac{p_e R}{2e} = 59{,}9\ \text{MPa}
-$$
-
-$$
-\sigma_{VM} = \sqrt{\sigma_\theta^2 - \sigma_\theta \sigma_z + \sigma_z^2} = 103{,}8\ \text{MPa}
-$$
-
-COMSOL donne 114 à 118 MPa en virole courante : la différence vient de la hauteur d'eau (+ 0,1 bar en fond de cuve) et du maximum pris sur les deux faces. Écart de 10 % sur la bonne grandeur : **le modèle est validé**.
-
-Compensation des ouvertures (principe de la surface de remplacement, EN 13445-3 § 9) : la matière retirée par le trou doit être remise autour de lui.
-
-| Ouverture | Surface retirée $A_r \approx d\,e$ | Surface ajoutée par la plaque $A_p = 2\,W\,e_{plaque}$ | $A_p / A_r$ |
-|---|---|---|---|
-| Trou d'homme $d$ = 508 mm | 3048 mm² | 2 × 250 × 12 = 6000 mm² | 2,0 |
-| Piquage DN150 $d$ = 164 mm | 984 mm² | 2 × 120 × 8 = 1920 mm² | 2,0 |
-
-Le rapport ≥ 1 est la condition de la norme ; la marge couvre la flexion locale que la règle simplifiée ne voit pas, ce que confirme le calcul (240 et 159 MPa).
-
-## 6. Vérification problème / solution, toutes choses égales par ailleurs
-
-Même géométrie, même maillage, mêmes brides et goujons, même pression, même eau, mêmes appuis : seul le paramètre `renf` passe de 0 à 1.
-
-- **Toutes les zones s'améliorent ou restent égales** (graphe par zone) : aucune pièce n'est dégradée par la solution.
-- Le maximum global passe de **916 à 240 MPa** (− 74 %), sous $R_e$ = 265 MPa.
-- La virole courante et les fonds restent en 6 mm : la masse ajoutée se limite aux plaques locales (de l’ordre de 10 % de la masse de la cuve).
-
-## 7. Préconisations
+## 4. À retenir pour le bureau d'études
 
 1. **Trou d'homme DN500** : plaque de renfort de 12 mm, largeur 250 mm autour du trou, col porté à 20 mm ; soudure d'angle à pleine pénétration sur le col et trou témoin taraudé dans la plaque pour le test d'étanchéité de la soudure.
 2. **Piquage DN150** : plaque de renfort de 8 mm sur 120 mm, col 11 mm.
@@ -188,10 +126,6 @@ Même géométrie, même maillage, mêmes brides et goujons, même pression, mê
 5. **Brides** : serrage au couple à la clé dynamométrique en croix (voir E02) ; joint adapté à 14,3 bar d'épreuve.
 6. **Contrôle** : radiographie ou ultrasons des soudures de piquage, ressuage des soudures de plaques, épreuve hydraulique à 14,3 bar avec relevé de la déformée.
 
-## 8. Conclusion
-
-Sur une cuve sous pression, la virole « courante » est rarement le problème : elle se calcule à la main ($pR/e$) et le modèle le confirme à 10 %. Les ruptures et les fuites naissent **aux ouvertures et aux appuis**, où la tôle fléchit. La simulation 3D complète localise chacune de ces zones, les classe et permet de dimensionner des renforts **locaux** : le maximum passe de 916 à 240 MPa sans épaissir la cuve.
-
 ---
 
-**Fichiers.** Modèle COMSOL : `E03b_cuve_3D.mph` (paramètre `renf` : 0 = problème, 1 = solution). Valeurs par zone : [results/E03b_zones.csv](results/E03b_zones.csv). Figures et animation : [scripts/E03b_figures.py](scripts/E03b_figures.py), à partir des images exportées de COMSOL.
+Modèle `E03b_cuve_3D.mph` (paramètre `renf` : 0 = problème, 1 = solution). Valeurs par zone : [results/E03b_zones.csv](results/E03b_zones.csv). Figures : [scripts/E03b_figures.py](scripts/E03b_figures.py).
