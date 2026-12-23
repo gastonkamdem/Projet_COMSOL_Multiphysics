@@ -1,25 +1,44 @@
 # Projet COMSOL Multiphysics
 
-Je regroupe ici mes simulations par éléments finis réalisées sous COMSOL Multiphysics.
-Chaque étude part d'un problème concret et suit la même démarche :
+Simulations par éléments finis réalisées sous COMSOL Multiphysics, chacune partant d'un **problème industriel réel** et aboutissant à une **solution optimisée**, simulée et comparée au problème dans les mêmes conditions.
 
-1. Construire ou importer le modèle 3D, puis le simplifier.
-2. Définir les paramètres du problème (efforts, dimensions, bras de levier).
-3. Affecter le matériau et définir la physique (conditions aux limites, chargements).
-4. Mailler la géométrie (tétraèdres ou hexaèdres) et contrôler la qualité du maillage.
-5. Lancer une analyse stationnaire ou dynamique selon les conditions d'utilisation.
-6. Exploiter les champs de contraintes et de déformations (cartes de couleur, animations).
-7. Confronter les résultats à un calcul analytique (RDM, théorie des vibrations).
-8. Conclure par une décision mécanique et technologique, avec les précautions
-   à prendre sur la validité de la prédiction.
+**Méthode commune à chaque note de calcul :** objet ; données et hypothèses ; modèle (géométrie, maillage, physique et conditions aux limites telles qu'appliquées dans l'interface COMSOL) ; résultats commentés ; justification analytique ; vérification problème / solution ; préconisations ; conclusion.
 
-## Projets
+## Projets par catégorie
 
-- [01 – Clé mixte M8 en flexion](01_statique_cle_M8) : statique linéaire, vérification RDM (écart 2 %).
-- [02 – Console de tuyauterie DN200](02_console_tuyauterie) : flexion d'un support mural, plastification du dessin initial,
-  deux solutions comparées (tôle épaissie, congé plein).
-- [03 – Interaction rotor/stator d'un turbocompresseur](03_rotor_stator_turbo) : rotor de Jeffcott 3D sur paliers UCP204 suspendus (critique 9 530 tr/min, écart analytique 0,1 %), frottement aube/carter en dynamique explicite.
-- [04 – Bride DN100 PN16 qui fuit (E02)](04_bride_etancheite) : assemblage boulonné 3D, précharge des vis, rotation de bride et serrage du joint,
-  fuite à 18 bar expliquée ; solution optimisée (collerette, joint étroit, douilles d'allongement) étanche au-delà de 40 bar à précharge égale.
-- [05 – Dent d'engrenage qui casse au pied (E16)](05_dent_engrenage) : paire pignon/roue complète avec contact, partage de charge calculé,
-  contrainte au pied pendant l'engrènement, denture optimisée (sécurité en fatigue de 1,18 à 1,66).
+### 1. Statique et assemblages
+
+| Étude | Problème industriel | Ce qui est démontré |
+|---|---|---|
+| [Clé mixte M8](1_Statique_et_assemblages/cle_M8_flexion) | Une clé plastifie quand l'opérateur force | Statique linéaire, vérification RDM, choix du matériau (50CrV4) |
+| [E01 : console de tuyauterie DN200](1_Statique_et_assemblages/E01_console_tuyauterie) | Un support mural fissure dans l'angle | Concentration de contrainte, deux solutions comparées (tôle épaissie, congé plein) |
+| [E02 : bride DN100 PN16](1_Statique_et_assemblages/E02_bride_etancheite) | Une bride fuit alors que les vis sont serrées | Assemblage boulonné 3D, précharge, rotation de bride ; solution : joint × 2, tube − 41 %, vis − 26 %, étanche au-delà de 40 bar |
+
+### 2. Dynamique et vibrations
+
+| Étude | Problème industriel | Ce qui est démontré |
+|---|---|---|
+| [E15 : rotor / stator de turbocompresseur](2_Dynamique_et_vibrations/E15_rotor_stator_turbo) | La roue touche son carter | Rotor de Jeffcott sur paliers, vitesse critique (écart analytique 0,1 %), contact aube / carter en dynamique explicite |
+
+### 3. Fatigue et transmissions
+
+| Étude | Problème industriel | Ce qui est démontré |
+|---|---|---|
+| [E16 : dent d'engrenage](3_Fatigue_et_transmissions/E16_dent_engrenage) | Une dent casse au pied | Paire pignon / roue avec contact, partage de charge, ISO 6336 ; sécurité en fatigue de 1,18 à 1,66 |
+
+### 4. Mécanique des fluides (CFD)
+
+Campagne en cours.
+
+## Compétences
+
+| Compétence | Où elle est mise en œuvre |
+|---|---|
+| Modélisation 3D paramétrée, symétries de secteur et de miroir | E02, E15 |
+| Contact (pénalité), liaisons collées, assemblages boulonnés | E02, E15, E16 |
+| Précharge de vis, rotation de bride, critère d'étanchéité EN 1591 / EN 13555 | E02 |
+| Dynamique des rotors : modes, vitesses critiques, balourd, dynamique explicite | E15 |
+| Engrenages : taillage simulé, engrènement, ISO 6336-3 | E16 |
+| Fatigue, concentration de contrainte, critères normatifs | E01, E16 |
+| Vérification analytique (RDM, modèles à deux masses, normes) | toutes les études |
+| Post-traitement et animations en Python (NumPy, Matplotlib), pilotage de COMSOL (MPh) | toutes les études |
