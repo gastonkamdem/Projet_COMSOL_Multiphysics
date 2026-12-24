@@ -1,0 +1,94 @@
+# Note de calcul – Peau de fuselage autour des hublots (fatigue)
+
+## 1. Objet
+Justifier la tenue en fatigue de la peau d'un avion de ligne monocouloir autour des hublots.
+À chaque vol, la cabine est pressurisée puis dépressurisée et le fuselage plie sous le poids de l'avion.
+La note localise la zone où naît la fissure, estime la durée de vie et valide une modification du cadre de hublot.
+Objectif de conception : **60 000 vols sans fissure**.
+
+## 2. Données d'entrée et hypothèses
+- **Structure** : peau en aluminium 2024-T3 de 1,6 mm, cadres tous les 533 mm, lisses, cadre de renfort autour de chaque hublot.
+- **Vitre** : acrylique étiré de 8 mm, posée sur un joint en élastomère ; elle ne porte pas la peau.
+- **Charges de vol** (voir le profil de vol ci-dessous) : pression cabine 0,59 bar, flexion et effort tranchant du fuselage en vol stabilisé.
+- **Rafales** : chaque vol compte 10 petites rafales (0,1 g), 1 moyenne (0,3 g) et 0,1 forte (0,5 g).
+- **Comportement** : élastique linéaire, éléments coques ; on calcule une moitié du fuselage (symétrie).
+- **Fatigue** : critère de Smith-Watson-Topper avec correction de Neuber, facteur d'entaille du trou de rivet **K_f = 1,5**, facteur de dispersion **3**.
+
+![Profil de vol](results/P05_mission.png)
+
+## 3. Modèle éléments finis
+![Modèle et conditions aux limites](results/P05_modele_conditions.png)
+
+| Où | Dans COMSOL |
+|---|---|
+| Peau et vitres | **Chargement surfacique** : pression cabine |
+| Vitre | coque acrylique sur un joint souple, posé sur le rebord du cadre de hublot |
+| Bouts du tronçon | **Chargement sur arête** : flexion et effort tranchant du fuselage |
+| Plan vertical du fuselage | **Symétrie** |
+| 2 points | **Déplacement imposé** : bloque seulement les mouvements d'ensemble |
+
+Maillage : triangles, environ 105 000 éléments, plus fins autour des hublots.
+
+## 4. Résultats
+![Problème et solution](results/P05_probleme_solution.png)
+
+La **zone critique** est aux **coins du cadre de hublot**, là où l'épaisseur passe d'un coup du renfort à la peau nue :
+c'est le premier rang de rivets, d'où part la fissure. La vitre reste peu chargée (17 MPa) : elle flotte sur son joint.
+
+## 5. Justification analytique (cylindre mince sous pression)
+Loin des hublots, la peau travaille comme un cylindre mince sous pression, plus l'effort tranchant du fuselage sur le côté.
+
+| Nom | Expression | Valeur | Description |
+|---|---|---|---|
+| ΔP | donnée | 0,059 MPa | Pression différentielle cabine |
+| R | donnée | 1 975 mm | Rayon du fuselage |
+| t | donnée | 1,6 mm | Épaisseur de peau |
+| V | donnée | 180 kN | Effort tranchant du fuselage en vol |
+| σ_θ | ΔP × R / t | 72,8 MPa | Contrainte circonférentielle |
+| σ_x | ΔP × R / (2 t) | 36,4 MPa | Contrainte longitudinale |
+| τ | V / (π R t) | 18,1 MPa | Cisaillement sur le côté du fuselage |
+| σ_RDM | √(σ_θ² + σ_x² − σ_θ σ_x + 3 τ²) | **70,4 MPa** | Von Mises de la peau courante |
+| σ_Sim | relevé COMSOL, peau courante | **77,6 MPa** | Entre deux hublots, loin des coins |
+| ε | \|σ_Sim − σ_RDM\| / σ_RDM | 10 % | Écart simulation / théorie |
+| K_t | σ_coin / σ_RDM | 4,1 | Concentration de contrainte au coin (dessin d'origine) |
+
+L'ordre de grandeur est validé ; le relevé COMSOL est un peu plus fort car la peau fléchit légèrement entre deux lisses (effet de coussin sous pression), ce que la formule du cylindre ignore.
+
+Calcul de durée de vie reproductible : [fatigue.py](scripts/fatigue.py).
+
+## 6. Vérification de la tenue en fatigue
+| Nom | Dessin d'origine | Solution |
+|---|---|---|
+| Rayon des coins du hublot | 20 mm | 80 mm |
+| Bord du cadre de hublot | franc | effilé sur 40 mm |
+| σ_max au coin du cadre (vol) | 292 MPa | **206 MPa** |
+| Part due à la flexion en vol (par g) | 128 MPa | 78 MPa |
+| Vols avant fissure (K_f = 1,5, dispersion ×3) | 8 450 | **179 000** |
+| Verdict (objectif 60 000 vols) | **Non conforme** | **Conforme** |
+
+![Durée de vie](results/P05_duree_de_vie.png)
+
+## 7. Préconisations
+**Solution retenue** : coins de hublot de **80 mm** de rayon et cadre de renfort au **bord effilé** sur 40 mm,
+sans changer la peau, la vitre ni la taille du hublot.
+
+**Fabrication** : rivets du premier rang posés serrés, trous alésés, pour garder K_f ≤ 1,5.
+
+**Suivi en service** : inspections programmées des coins de hublots (tolérance aux dommages) et essai de fatigue en vraie grandeur.
+
+## 8. Conclusion
+- Le dessin d'origine fissure au premier rang de rivets du cadre de hublot après **environ 8 500 vols**, loin des 60 000 exigés.
+- Avec des coins arrondis et un bord de cadre effilé, la contrainte maximale baisse de 30 % et la durée de vie atteint **environ 179 000 vols**.
+- C'est la leçon du de Havilland Comet (1954) : un hublot se dessine avec de grands rayons et des renforts progressifs.
+
+## Annexe – Refaire l'étude dans COMSOL
+1. Assistant de modèle › 3D › **Coque** › Stationnaire ; unité mm.
+2. Paramètres et variables › Charger depuis un fichier : [parametres.txt](comsol/parametres.txt), [variables.txt](comsol/variables.txt).
+3. Géométrie comme sur l'image : demi-cylindre de peau, hublots (rectangles à coins `rc`), rebord, joint et vitre, cadres et lisses.
+4. Coque › Épaisseur : une par pièce ; pour la peau, la variable `dW` met la surépaisseur du cadre autour de chaque hublot.
+5. Matériaux : aluminium 2024-T3, acrylique (vitre), élastomère (joint).
+6. Conditions aux limites comme dans le tableau du § 3.
+7. Tracé : von Mises vu de l'intérieur, vitres en transparence (Surface + sous-nœud **Transparence**).
+8. Solution : `rc` = 80 mm, `wT` = 40 mm, Construire tout, recalculer.
+
+Modèles `P05_probleme.mph` et `P05_solution.mph` (sur le PC). Figures : [scripts](scripts).

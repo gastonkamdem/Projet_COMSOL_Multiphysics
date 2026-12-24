@@ -2,14 +2,16 @@
 
 Des études de bureau d'études réalisées sous COMSOL Multiphysics. Chacune part d'un **problème industriel réel** (une pièce qui casse, fuit, vibre ou chauffe), en trouve la cause par la simulation, puis vérifie une **solution** dans exactement les mêmes conditions.
 
-**Chaque fiche se lit en deux minutes, puis se refait :**
+**Chaque étude est rédigée comme une note de calcul de bureau d'études** (modèle : [clé M8](1_Statique_et_assemblages/cle_M8_flexion)) :
 
-1. le contexte, la problématique et l'intérêt du projet ;
-2. ce qui a été modifié, et le résultat problème / solution côte à côte ;
-3. le modèle en un coup d'œil ;
-4. **la procédure clic par clic** pour refaire l'étude dans COMSOL ;
-5. comment vérifier son résultat ;
-6. ce qu'il faut retenir pour le bureau d'études.
+1. objet ;
+2. données d'entrée et hypothèses ;
+3. modèle éléments finis et conditions aux limites ;
+4. résultats ;
+5. justification analytique ;
+6. vérification de la tenue et choix de la solution ;
+7. préconisations ;
+8. conclusion, puis en annexe la façon de refaire l'étude dans COMSOL.
 
 ## Projets par catégorie
 
@@ -22,6 +24,7 @@ Des études de bureau d'études réalisées sous COMSOL Multiphysics. Chacune pa
 | [E02 : bride boulonnée](1_Statique_et_assemblages/E02_bride_etancheite) | Une bride fuit alors que les vis sont serrées | Précharge de vis, rotation de bride, étanchéité |
 | [E03 : fond de réservoir](1_Statique_et_assemblages/E03_reservoir_fond) | Un réservoir reste gonflé après son épreuve | Axisymétrie, plasticité, charge et décharge |
 | [E03 bis : cuve complète](1_Statique_et_assemblages/E03b_cuve_3D) | Une cuve ne passe pas son épreuve hydraulique | Coques 3D, piquages, berceaux, renforts locaux |
+| [P01 : cadre de vélo](1_Statique_et_assemblages/P01_cadre_velo) | Un cadre en aluminium fissure au nœud de selle | Vraies liaisons, chemin des efforts, 4 solutions comparées |
 
 ### 2. Dynamique et vibrations
 
@@ -29,12 +32,14 @@ Des études de bureau d'études réalisées sous COMSOL Multiphysics. Chacune pa
 |---|---|---|
 | [E04 : châssis de motopompe](2_Dynamique_et_vibrations/E04_chassis_motopompe) | Une motopompe fait vibrer tout son châssis | Modes propres, résonance, réponse au balourd |
 | [E15 : rotor et carter](2_Dynamique_et_vibrations/E15_rotor_stator_turbo) | Une roue risque de toucher son carter | Vitesse critique, orbite, contact en dynamique explicite |
+| [P04 : train d'atterrissage](2_Dynamique_et_vibrations/P04_train_atterrissage) | L'amortisseur talonne à l'atterrissage | Dynamique transitoire, amortisseur oléopneumatique *(refonte en cours : train complet avec roues)* |
 
 ### 3. Fatigue et transmissions
 
 | Étude | Le problème | Ce qu'on apprend |
 |---|---|---|
 | [E16 : dent d'engrenage](3_Fatigue_et_transmissions/E16_dent_engrenage) | Un pignon perd ses dents | Engrènement avec contact, fatigue, norme ISO 6336 |
+| [P05 : hublots de fuselage](3_Fatigue_et_transmissions/P05_fuselage_hublots) | La peau d'avion fissure autour des hublots | Coques, vitres sur joint, charges de vol, durée de vie en fatigue |
 
 ### 4. Mécanique des fluides numérique (CFD)
 
@@ -44,17 +49,17 @@ Des études de bureau d'études réalisées sous COMSOL Multiphysics. Chacune pa
 
 Qu'est-ce que la CFD et à quoi elle sert : [présentation de la catégorie](4_Mecanique_des_fluides_CFD).
 
-### 5. Projets de portfolio
+### 5. Thermique et multiphysique
 
-| Projet | Le problème | Ce qu'on apprend |
+| Étude | Le problème | Ce qu'on apprend |
 |---|---|---|
-| [P01 : cadre de vélo](5_Projets_portfolio/P01_cadre_velo) | Un cadre en aluminium fissure au nœud de selle | Tubes soudés, concentration de contrainte |
-| [P02 : cellule d'hélicoptère composite](5_Projets_portfolio/P02_fuselage_helicoptere) | La cellule casse à l'attache des patins à l'atterrissage | Cellule complète avec vitres, coque multicouche pli par pli |
-| [P03 : fer à repasser](5_Projets_portfolio/P03_fer_a_repasser) | La semelle roussit le linge et la pointe reste froide | Effet Joule couplé à la thermique, thermostat |
-| [P04 : train d'atterrissage](5_Projets_portfolio/P04_train_atterrissage) | L'amortisseur talonne à l'atterrissage | Dynamique transitoire, amortisseur oléopneumatique |
-| [P05 : fuselage avec hublots](5_Projets_portfolio/P05_fuselage_hublots) | La peau fissure aux coins des hublots | Coques, charges de vol, vitres, durée de vie en fatigue |
+| [P03 : fer à repasser](5_Thermique_et_multiphysique/P03_fer_a_repasser) | La semelle roussit le linge et la pointe reste froide | Effet Joule couplé à la thermique, thermostat, chauffe transitoire |
 
-*P04 est en cours de refonte (train complet avec roues).*
+### 6. Structures composites et aéronautiques
+
+| Étude | Le problème | Ce qu'on apprend |
+|---|---|---|
+| [P02 : cellule d'hélicoptère](6_Structures_composites_et_aeronautiques/P02_fuselage_helicoptere) | La cellule casse à l’attache des patins ; en vol, les efforts varient à chaque passage de pale | Cellule complète avec vitres, composite pli par pli, vent et air sur la coque, rotor tournant (balayage d’azimut animé) |
 
 ## Compétences
 
@@ -69,5 +74,11 @@ Qu'est-ce que la CFD et à quoi elle sert : [présentation de la catégorie](4_M
 | Fatigue, concentration de contrainte, critères normatifs | E01, E16 |
 | Appareils à pression : axisymétrie, plasticité avec décharge, coques 3D, renforts d'ouvertures, berceaux, EN 13445-3 | E03, E03 bis |
 | CFD turbulente (k-ε) stationnaire et instationnaire, suivi de particules, pertes de charge, bilan thermique d'un circuit | E12 |
-| Vérification analytique (RDM, modèles à deux masses, normes, Darcy-Weisbach) | toutes les études |
+| Liaisons réalistes par connecteurs rigides, chemin des efforts dans une structure soudée | P01 |
+| Composites : matériau multicouche pli par pli, indice de rupture de Tsai-Hill | P02 |
+| Charges aéronautiques : pression aérodynamique, rotor, facteurs de charge, atterrissage dur | P02, P05 |
+| Fatigue en nombre de vols (Smith-Watson-Topper, Neuber, rafales) | P05 |
+| Multiphysique électrothermique : effet Joule, thermostat, régime transitoire | P03 |
+| Dynamique transitoire d'un amortisseur oléopneumatique | P04 |
+| Vérification analytique (RDM, modèles à deux masses, normes, Darcy-Weisbach, bilans) | toutes les études |
 | Post-traitement et animations en Python (NumPy, Matplotlib), pilotage de COMSOL (MPh) | toutes les études |
