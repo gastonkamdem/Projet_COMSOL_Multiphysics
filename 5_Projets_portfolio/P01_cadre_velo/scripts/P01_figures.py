@@ -1,59 +1,50 @@
-"""P01 : figures du cadre de vélo à partir des images exportées de COMSOL.
-Usage : python P01_figures.py dossier_images_COMSOL dossier_sortie vmP vmS"""
-import sys
-import matplotlib
-matplotlib.use("Agg")
+"""Figures P01 v2 (cadre de vélo) à partir des images exportées de COMSOL."""
+import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from PIL import Image
-
-src, out = sys.argv[1], sys.argv[2]
-vmP, vmS = float(sys.argv[3]), float(sys.argv[4])
-ROUGE, VERT, GRIS = "#c0392b", "#1e8449", "#444444"
-box = lambda c: dict(boxstyle="round,pad=0.3", fc="white", ec=c, lw=1.5)
-arr = lambda c: dict(arrowstyle="-|>", color=c, lw=1.6)
-im = lambda f: Image.open(f"{src}/{f}.png").convert("RGB")
-def ann(ax, t, p, q, c, fs=11):
-    ax.annotate(t, p, q, fontsize=fs, fontweight="bold", color=c, bbox=box(c), arrowprops=arr(c), annotation_clip=False)
-fr = lambda x: f"{x:.0f}".replace(".", ",")
-Re = 276.0
-
-# 1. Ce qui change (géométrie, avant les résultats)
-fig, axs = plt.subplots(1, 2, figsize=(20, 7.6), dpi=100)
-for ax, k, t, c in ((axs[0], "P", "PROBLÈME : haubans soudés en bord du tube de selle", ROUGE), (axs[1], "S", "SOLUTION : haubans recentrés + manchon de renfort", VERT)):
-    ax.imshow(im(f"G_noeud_{k}")); ax.axis("off"); ax.set_title(t, color=c, fontsize=14, fontweight="bold", loc="left")
-ann(axs[0], "hauban tangent au tube de selle :\nsoudure sur une arête vive", (925, 525), (60, 880), ROUGE)
-ann(axs[1], "hauban recentré de 7 mm :\nil pénètre franchement le tube", (838, 600), (60, 880), VERT)
-ann(axs[1], "manchon de renfort\n2,5 mm sur 85 mm", (1050, 725), (1150, 940), VERT)
-fig.text(0.01, 0.02, "Géométrie COMSOL du nœud de selle. Tout le reste du cadre (tubes, aluminium, efforts, appuis) est identique.", fontsize=12)
-fig.subplots_adjust(left=0.005, right=0.995, top=0.93, bottom=0.07, wspace=0.02); fig.savefig(f"{out}/P01_ce_qui_change.png"); plt.close(fig)
-
-# 2. Problème / solution : von Mises, cadre entier + zoom
-jet = matplotlib.colormaps["jet"]
-fig, axs = plt.subplots(2, 2, figsize=(20, 13), dpi=100)
-for j, (k, t, c, vm) in enumerate((("P", "PROBLÈME", ROUGE, vmP), ("S", "SOLUTION", VERT, vmS))):
-    axs[0, j].imshow(im(f"V_iso_{k}")); axs[0, j].set_title(f"{t} : maxi {fr(vm)} MPa, sécurité n = {Re/vm:.2f}".replace(".", ","), color=c, fontsize=14, fontweight="bold", loc="left")
-    axs[1, j].imshow(im(f"V_noeud_{k}")); axs[1, j].set_title(f"{t} : zoom sur le nœud de selle", color=c, fontsize=13, loc="left")
-    [a.axis("off") for a in axs[:, j]]
-ann(axs[1, 0], "pic au pied du hauban :\nau-delà de Re", (888, 488), (60, 880), ROUGE)
-ann(axs[1, 1], "effort réparti\nsur le manchon", (840, 590), (60, 880), VERT)
-cax = fig.add_axes([0.955, 0.25, 0.01, 0.5])
-fig.colorbar(matplotlib.cm.ScalarMappable(matplotlib.colors.Normalize(0, 200), jet), cax=cax).set_label("Contrainte de von Mises (MPa)")
-fig.text(0.01, 0.015, "Calcul COMSOL (mécanique du solide, 3D) : selle 1200 N, pédalier 1100 N, guidon 400 N. Échelle 0 à 200 MPa : le rouge sature au-delà. Re = 276 MPa (6061-T6).", fontsize=12)
-fig.subplots_adjust(left=0.005, right=0.95, top=0.96, bottom=0.04, wspace=0.02, hspace=0.06); fig.savefig(f"{out}/P01_probleme_solution.png"); plt.close(fig)
-
-# 3. Déplacement, maillage, conditions aux limites
-fig, axs = plt.subplots(1, 2, figsize=(20, 7.6), dpi=100)
-axs[0].imshow(im("D_iso_P")); axs[1].imshow(im("M_noeud_S")); [a.axis("off") for a in axs]
-axs[0].set_title("Déformée (× 200) : 0,39 mm maxi au nœud de selle", fontsize=13, loc="left")
-axs[1].set_title("Maillage tétraédrique : 2 à 3 éléments dans l'épaisseur des tubes", fontsize=13, loc="left")
-fig.subplots_adjust(left=0.005, right=0.995, top=0.93, bottom=0.02, wspace=0.02); fig.savefig(f"{out}/P01_deformee_maillage.png"); plt.close(fig)
-
-# 4. Conditions aux limites
-fig, ax = plt.subplots(figsize=(16, 10), dpi=100)
-ax.imshow(im("CL_P")); ax.axis("off")
-ann(ax, "① pattes arrière : axe de roue serré\n(encastrement)", (237, 700), (40, 900), ROUGE)
-ann(ax, "② fourche : appui vertical et latéral,\nlibre dans l'axe du vélo", (1375, 412), (1050, 600), "#8e44ad")
-ann(ax, "③ selle : 1200 N", (612, 125), (250, 60), "#1f4fd8")
-ann(ax, "④ guidon : 400 N", (1312, 200), (1350, 60), "#1f4fd8")
-ann(ax, "⑤ pédalier : 1100 N\n(550 N par côté)", (812, 637), (700, 900), "#1f4fd8")
-fig.subplots_adjust(left=0, right=1, top=1, bottom=0); fig.savefig(f"{out}/P01_conditions_limites.png"); plt.close(fig)
+from matplotlib.image import imread
+from matplotlib.colors import Normalize
+from matplotlib import cm
+src='/mnt/user-data/uploads/Projet_COMSOL_Multiphysic/P01_cadre_velo/results/'; out='/home/claude/p01v2/out/'
+RED='#c0392b'; GRN='#1e8449'; BLU='#1f3a93'
+# 1. conditions aux limites
+im=imread(src+'G_iso_P.png'); fig,ax=plt.subplots(figsize=(12,7.6)); ax.imshow(im); ax.axis('off')
+def lab(t,xy,xyt,c=BLU):
+    ax.annotate(t,xy=xy,xytext=xyt,fontsize=12,color=c,fontweight='bold',arrowprops=dict(arrowstyle='-|>',color=c,lw=2),bbox=dict(boxstyle='round',fc='white',ec=c))
+lab('① Selle : poids du cycliste\nporté par la tige de selle\n(Connecteur rigide + Force appliquée)',(615,118),(40,20),c=RED)
+lab('② Guidon : appui des mains\n(Connecteur rigide + Force appliquée)',(1325,195),(1050,20))
+lab('③ Pédale + tension de chaîne\n(Connecteur rigide + 2 forces)',(800,890),(950,800))
+lab('④ Axe de roue arrière : pivot\n(Connecteur rigide, rotation libre)',(240,705),(10,850),c='#555')
+lab('⑤ Fourche : roue avant qui roule\n(Connecteur rigide, déplacement vertical bloqué)',(1385,410),(1000,540),c='#555')
+plt.tight_layout(); plt.savefig(out+'P01_conditions_limites.png',dpi=100); plt.close()
+# 2. problème / solution
+fig=plt.figure(figsize=(15,10)); gs=fig.add_gridspec(2,3,width_ratios=[1,1,0.035],hspace=0.06,wspace=0.02)
+for j,(c,t,col) in enumerate([('P','PROBLÈME : haubans soudés tangents au tube de selle',RED),('S','SOLUTION : haubans recentrés + manchon',GRN)]):
+    for i,v in enumerate(['vIso','vNoe']):
+        a=fig.add_subplot(gs[i,j]); a.imshow(imread(src+f'v2_{v}_{c}.png')); a.axis('off')
+        if i==0: a.set_title(t,color=col,fontsize=15,fontweight='bold')
+fig.text(0.29,0.04,'nœud de selle au-delà de la limite de l\'aluminium\n→ fissure en service',color=RED,ha='center',fontsize=13,fontweight='bold')
+fig.text(0.70,0.04,'effort réparti sur le manchon\n→ sous la limite',color=GRN,ha='center',fontsize=13,fontweight='bold')
+cax=fig.add_subplot(gs[:,2]); cb=fig.colorbar(cm.ScalarMappable(Normalize(0,120),'jet'),cax=cax); cb.set_label('Contrainte de von Mises (MPa) — rouge : zone la plus chargée')
+plt.savefig(out+'P01_probleme_solution.png',dpi=95,bbox_inches='tight'); plt.close()
+# 3. ce qui change
+fig,axs=plt.subplots(1,2,figsize=(12,5))
+for a,c,t,col in [(axs[0],'P','Avant : haubans tangents au tube de selle',RED),(axs[1],'S','Après : haubans recentrés + manchon soudé',GRN)]:
+    a.imshow(imread(src+f'G_noeud_{c}.png')); a.axis('off'); a.set_title(t,color=col,fontsize=13,fontweight='bold')
+plt.tight_layout(); plt.savefig(out+'P01_ce_qui_change.png',dpi=95); plt.close()
+# 4. comparaison des solutions
+V=[('Cadre d\'origine',None,0,'non conforme'),('Tube de selle\népaissi',None,119,'non conforme'),('Haubans\nplus gros',None,52,'non conforme'),
+   ('Haubans\nrecentrés',None,-2,'non conforme'),('Haubans recentrés\n+ manchon',158,45,'conforme')]
+fig,axs=plt.subplots(1,2,figsize=(13,4.6))
+names=[v[0] for v in V]
+ax=axs[0]; vals=[v[1] if v[1] else 300 for v in V]; cols=[GRN if v[1] else RED for v in V]
+ax.bar(names,vals,color=cols); ax.axhline(276,color='k',ls='--'); ax.text(4.45,262,'limite élastique',fontsize=10,ha='right')
+for k,v in enumerate(V): ax.text(k,vals[k]+8,'au-delà' if v[1] is None else f'{v[1]} MPa',ha='center',fontsize=10,fontweight='bold')
+ax.set_ylim(0,340); ax.set_ylabel('Contrainte maxi au nœud de selle (MPa)'); ax.set_title('Tenue',fontweight='bold')
+ax.tick_params(axis='x',labelsize=9)
+ax=axs[1]; ax.bar(names,[v[2] for v in V],color=cols); ax.axhline(0,color='k',lw=0.8)
+for k,v in enumerate(V): ax.text(k,max(v[2],0)+4,f'{v[2]:+d} g',ha='center',fontsize=10,fontweight='bold')
+ax.set_ylabel('Masse ajoutée au cadre (g)'); ax.set_title('Coût en masse',fontweight='bold'); ax.tick_params(axis='x',labelsize=9)
+for a in axs:
+    for s in ['top','right']: a.spines[s].set_visible(False)
+plt.tight_layout(); plt.savefig(out+'P01_solutions_comparees.png',dpi=100); plt.close()
+print('ok')

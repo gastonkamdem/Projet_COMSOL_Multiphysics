@@ -54,7 +54,7 @@ Qu'est-ce que la CFD et à quoi elle sert : [présentation de la catégorie](4_M
 | [P04 : train d'atterrissage](5_Projets_portfolio/P04_train_atterrissage) | L'amortisseur talonne à l'atterrissage | Dynamique transitoire, amortisseur oléopneumatique |
 | [P05 : fuselage avec hublots](5_Projets_portfolio/P05_fuselage_hublots) | La peau fissure aux coins des hublots | Coques, charges de vol, vitres, durée de vie en fatigue |
 
-*P01, P02 et P04 sont en cours de refonte vers des modèles plus complets.*
+*P02 et P04 sont en cours de refonte vers des modèles plus complets.*
 
 ## Compétences
 
