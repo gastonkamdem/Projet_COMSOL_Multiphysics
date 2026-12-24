@@ -49,12 +49,12 @@ Qu'est-ce que la CFD et à quoi elle sert : [présentation de la catégorie](4_M
 | Projet | Le problème | Ce qu'on apprend |
 |---|---|---|
 | [P01 : cadre de vélo](5_Projets_portfolio/P01_cadre_velo) | Un cadre en aluminium fissure au nœud de selle | Tubes soudés, concentration de contrainte |
-| [P02 : cellule d'hélicoptère composite](5_Projets_portfolio/P02_fuselage_helicoptere) | Les plis carbone cassent autour des portes et des fixations | Coques multicouches, rupture pli par pli |
+| [P02 : cellule d'hélicoptère composite](5_Projets_portfolio/P02_fuselage_helicoptere) | La cellule casse à l'attache des patins à l'atterrissage | Cellule complète avec vitres, coque multicouche pli par pli |
 | [P03 : fer à repasser](5_Projets_portfolio/P03_fer_a_repasser) | La semelle roussit le linge et la pointe reste froide | Effet Joule couplé à la thermique, thermostat |
 | [P04 : train d'atterrissage](5_Projets_portfolio/P04_train_atterrissage) | L'amortisseur talonne à l'atterrissage | Dynamique transitoire, amortisseur oléopneumatique |
 | [P05 : fuselage avec hublots](5_Projets_portfolio/P05_fuselage_hublots) | La peau fissure aux coins des hublots | Coques, charges de vol, vitres, durée de vie en fatigue |
 
-*P02 et P04 sont en cours de refonte vers des modèles plus complets.*
+*P04 est en cours de refonte (train complet avec roues).*
 
 ## Compétences
 
