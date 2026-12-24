@@ -52,9 +52,9 @@ Qu'est-ce que la CFD et à quoi elle sert : [présentation de la catégorie](4_M
 | [P02 : cellule d'hélicoptère composite](5_Projets_portfolio/P02_fuselage_helicoptere) | Les plis carbone cassent autour des portes et des fixations | Coques multicouches, rupture pli par pli |
 | [P03 : fer à repasser](5_Projets_portfolio/P03_fer_a_repasser) | La semelle roussit le linge et la pointe reste froide | Effet Joule couplé à la thermique, thermostat |
 | [P04 : train d'atterrissage](5_Projets_portfolio/P04_train_atterrissage) | L'amortisseur talonne à l'atterrissage | Dynamique transitoire, amortisseur oléopneumatique |
-| [P05 : fuselage avec hublots](5_Projets_portfolio/P05_fuselage_hublots) | La peau fissure aux coins des hublots | Coques, charges de vol, durée de vie en fatigue |
+| [P05 : fuselage avec hublots](5_Projets_portfolio/P05_fuselage_hublots) | La peau fissure aux coins des hublots | Coques, charges de vol, vitres, durée de vie en fatigue |
 
-*P02, P04 et P05 sont en cours de refonte vers des modèles plus complets (cellule réaliste, train complet avec roues, tronçon de fuselage en vol).*
+*P01, P02 et P04 sont en cours de refonte vers des modèles plus complets.*
 
 ## Compétences
 
