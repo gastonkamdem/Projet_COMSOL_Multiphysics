@@ -1,47 +1,90 @@
 # E01 : une console murale qui plie sous un tuyau
 
-Dans une chaufferie, une conduite d'eau longe un mur sur des consoles en acier. Après la mise en eau, l'aile des consoles s'affaisse et ne revient plus.
+## 1. Problématique industrielle
+Dans une chaufferie, une conduite d'eau DN200 repose tous les 5 m sur des consoles murales en acier. Après la mise en eau, l'aile des consoles s'affaisse et ne revient plus : l'acier a plastifié.
 
-> **Pourquoi la console se déforme-t-elle définitivement, et comment la renforcer sans gêner le tuyau ni les chevilles ?**
+> **Question technique** : pourquoi la console se déforme-t-elle définitivement, et comment la renforcer sans gêner le tuyau ni les chevilles ?
 
-**Pourquoi c'est intéressant :** le premier calcul d'un jeune ingénieur en bureau d'études : pièce simple, charge connue, deux renforts comparés sur la tenue et la masse.
+**Objectif** : obtenir un coefficient de sécurité d'au moins 1,5 sur la limite élastique, avec le moins de matière possible.
 
-## Le modèle
+## 2. Données d'entrée et hypothèses
+| Donnée | Valeur |
+|---|---|
+| Tuyau DN200 plein d'eau | 75 kg/m, consoles tous les 5 m, soit **F = 3 677 N** par console |
+| Bras de levier (mur → axe du tuyau) | 300 mm |
+| Console | cornière soudée de 150 mm de large, aile de 12 mm, platine fixée par 4 chevilles |
+| Matériau | acier de construction (bibliothèque COMSOL), limite élastique retenue Re = 235 MPa (S235) |
+| Critère | σ_VM ≤ Re / 1,5 = **157 MPa** |
+| Hypothèses | statique, élastique linéaire, chevilles rigides, poids du tuyau réparti sur la bande d'appui |
 
 ![Application](results/schema_application.png)
-![Géométrie](results/model_3D.png)
 
-## Les conditions aux limites
+## 3. Modèle numérique
+| Géométrie 3D | Maillage et conditions aux limites |
+|---|---|
+| ![Géométrie](results/model_3D.png) | ![Maillage](results/maillage.png) |
+| Profil en L, congé, perçages, bande de charge | Tétraèdres quadratiques, raffinés dans l'angle et autour des trous |
 
-![Conditions aux limites](results/maillage.png)
-
-| Où | Dans COMSOL |
+| Où | Condition COMSOL |
 |---|---|
 | 4 trous de la platine (chevilles) | Contrainte fixe |
-| Bande sous le tuyau | Charge sur la frontière, force totale = poids du tuyau plein entre deux consoles |
+| Bande sous le tuyau | Charge sur la frontière, force totale = 3 677 N |
 | Trous de l'étrier | libres |
 
-## Le résultat
-
+## 4. Résultats du modèle initial
 ![Dessin initial](results/avant_12mm.png)
-![Solution 1 : tôle épaissie](results/solution1_18mm.png)
-![Solution 2 : congé plein](results/solution2_conge_plein.png)
 
-Le dessin initial plastifie dans l'angle (rouge foncé). Les deux renforts sont conformes ; le **congé plein** est retenu car il donne la meilleure marge avec moins de matière que la tôle épaissie.
+La contrainte maximale se situe **dans l'angle aile/platine** : 331,7 MPa (calcul COMSOL), au-dessus de Re = 235 MPa. Le coefficient de sécurité vaut 0,71 : l'angle plastifie à la mise en eau, ce qui explique l'affaissement permanent. Le trou d'étrier est aussi au-delà de Re (251,7 MPa).
 
-## Refaire l'étude
+## 5. Vérification analytique (poutre en flexion)
+| Variable | Description | Valeur (initial) |
+|---|---|---|
+| $F$ | poids du tuyau par console | 3 677 N |
+| $L$ | bras de levier entre la section critique et l'axe du tuyau | 0,288 m |
+| $b$ | largeur de l'aile | 0,150 m |
+| $e$ | épaisseur de l'aile | 0,012 m |
 
+$$M_f = F\,L \qquad I = \frac{b\,e^3}{12} \qquad \sigma_{RDM} = \frac{M_f\,e/2}{I} = \frac{6\,F\,L}{b\,e^2}$$
+
+| Cas | $M_f$ (N·m) | $\sigma_{RDM}$ (MPa) | $\sigma_{COMSOL}$ (MPa) | Écart |
+|---|---|---|---|---|
+| Initial (e = 12 mm) | 1 059 | 294,2 | 331,7 | 12,7 % |
+| Solution 1 (e = 18 mm) | 1 037 | 128,0 | 132,3 | 3,3 % |
+| Solution 2 (congé plein, e = 14 mm) | 574 | 117,1 | 121,7 | 3,9 % |
+
+La RDM sous-estime l'angle initial de 13 %, car elle ne voit pas la concentration de contrainte du raccord. L'écart tombe à 3-4 % quand l'angle est renforcé. Script : [verification_analytique.py](verification/verification_analytique.py).
+
+## 6. Solutions comparées (mêmes charges et appuis)
+| Solution | Modification | σ angle (MPa) | σ trou (MPa) | Re/σ | Effort admissible | Verdict |
+|---|---|---|---|---|---|---|
+| Initial | aile 12 mm | 331,7 | 251,7 | 0,71 | 1 737 N | **non conforme** |
+| S1 | tôle épaissie à 18 mm partout | 132,3 | 120,4 | 1,78 | 4 355 N | conforme |
+| S2 | **congé plein** sous l'aile, tôle de 14 mm | 121,7 | 192,9 | 1,93 (angle), 1,22 (trou) | 4 480 N | **retenue** |
+
+**S2** donne la meilleure marge dans l'angle avec une tôle plus mince que S1 (14 mm au lieu de 18 mm) : la matière est placée là où le moment est maximal.
+
+## 7. Modèle optimisé et validation
+| Solution 1 : tôle épaissie | Solution 2 : congé plein (retenue) |
+|---|---|
+| ![S1](results/solution1_18mm.png) | ![S2](results/solution2_conge_plein.png) |
+
+- L'angle passe de 331,7 à **121,7 MPa** (−63 %).
+- L'effort admissible passe de 1 737 N à **4 480 N**, soit 1,22 fois le poids du tuyau plein, limité par le trou d'étrier.
+
+**Limite** : le trou d'étrier devient le point le plus chargé de S2 (192,9 MPa, Re/σ = 1,22, sous l'objectif de 1,5).
+
+## 8. Conclusion et préconisations
+- **Cause** : l'aile de 12 mm travaille en flexion pure au ras de la platine. L'angle dépasse Re de 41 % sous le poids du tuyau plein.
+- **Solution** : congé plein sous l'aile, tôle de 14 mm. La contrainte d'angle est divisée par 2,7.
+- **Recommandations** :
+  - ébavurer et chanfreiner le trou d'étrier, ou l'éloigner de 20 mm du mur, pour remonter sa marge au-delà de 1,5 ;
+  - vérifier l'arrachement des chevilles dans le béton et la dilatation thermique du tuyau.
+
+## Annexe : refaire l'étude dans COMSOL
 1. Assistant de modèle › 3D › **Mécanique du solide** › Stationnaire.
-2. Géométrie comme sur l'image : profil en L dessiné dans un plan de travail, congé, extrusion, perçages, partition de la bande de charge.
-3. Matériau : acier de construction.
-4. Conditions aux limites comme dans le tableau.
-5. Maillage tétraédrique, plus fin dans le congé et autour des trous.
-6. Calculer ; tracer von Mises, échelle bornée à la limite élastique.
-7. Solutions : changer l'épaisseur ou le profil du congé, Construire tout, recalculer.
-8. Vérifier avec la formule de poutre ([script](verification/verification_analytique.py)).
-
-## À retenir
-
-- Mettre la matière là où le moment est maximal, plutôt qu'épaissir partout.
-- Le trou d'étrier devient le nouveau point faible : ébavurer et chanfreiner.
-- Avant fabrication, vérifier aussi les chevilles dans le béton et la dilatation du tuyau.
+2. Géométrie : profil en L dans un plan de travail, congé, Extrusion, perçages, puis partition de la bande de charge.
+3. Matériaux › Acier de construction.
+4. Mécanique du solide › Contrainte fixe (trous de chevilles), puis Charge sur la frontière › Force totale (bande).
+5. Maillage › Tétraédrique libre, avec une Taille plus fine dans le congé et autour des trous.
+6. Calculer, puis Résultats › Surface « solid.mises », échelle bornée à Re.
+7. Solutions : changer l'épaisseur ou le profil du congé, cliquer sur Construire tout, puis recalculer.
