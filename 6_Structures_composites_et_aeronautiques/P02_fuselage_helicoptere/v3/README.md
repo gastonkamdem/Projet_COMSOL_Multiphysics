@@ -77,6 +77,25 @@ Le bout de la poutre de queue se déplace de 315 mm par rapport au moyeu.
 
 **Facteur de Goodman** : n = 1 / (σa/σD + σm/Rm), avec σa l'amplitude et σm la contrainte moyenne mesurées sur le vol. Si n < 1, la pièce casse en fatigue.
 
+### 1.6 Vérification analytique
+| Variable | Description | Valeur |
+|---|---|---|
+| $n,\ M,\ g$ | facteur de charge, masse maximale, pesanteur | 2,5 ; 2 250 kg ; 9,81 m/s² |
+| $D,\ t$ | diamètre et épaisseur du mât | 100 × 6 mm (initial), 150 × 8 mm (optimisé) |
+| $\sigma_{VM}$ | contrainte maximale du mât (COMSOL) | 521 MPa (initial), 238 MPa (optimisé) |
+
+$$T=n\,M\,g \qquad \sigma_{ax}=\frac{T}{\frac{\pi}{4}(D^2-d^2)} \qquad W=\frac{\pi}{32}\,\frac{D^4-d^4}{D} \qquad M_f\approx\sigma_{VM}\,W \qquad f_{4/tour}=4\,\frac{N}{60}$$
+
+| Grandeur | Initial | Optimisé | Commentaire |
+|---|---|---|---|
+| Portance totale $T$ | 55,2 kN | 55,2 kN | identique : mêmes conditions de vol |
+| Contrainte axiale du mât | 31 MPa | 16 MPa | 6 % de la contrainte maximale : le mât travaille surtout en **flexion** |
+| Module de flexion $W$ | 39 300 mm³ | 120 300 mm³ | × 3,1 |
+| Moment implicite $\sigma_{VM}\,W$ | 20,5 kN·m | 28,6 kN·m | le palier remonté et le congé reprennent plus de moment : la contrainte baisse de 54 %, et non de 67 % comme le rapport des modules |
+| Fréquence d'excitation 4/tour | 27,3 Hz | 27,3 Hz | même excitation dans les deux calculs |
+
+Ces ordres de grandeur sont cohérents avec le calcul COMSOL. Le bilan détaillé des efforts en vol est dans la [note précédente](../README.md) (§ 5).
+
 ---
 
 ## Partie 2 – Optimisation : solutions étudiées et choix
@@ -141,6 +160,21 @@ La comparaison porte sur le calcul transitoire de 73 ms, avec les mêmes charges
 - **Fréquences propres.** Elles n'ont pas été recalculées sur cette version, car le serveur a manqué de mémoire. L'ancienne version donnait un premier mode passant de 1,8 à 3,3 Hz avec le mât renforcé ([montage_rotor](../montage_rotor/README.md)).
 
 ---
+
+## Conclusion et préconisations
+- **Problème** : en vol, la chaîne mât → paliers → bâti → cadres est sous-dimensionnée. Le mât travaille à 521 MPa en flexion. Deux pièces cassent en fatigue (cadres : Goodman 0,93 ; réservoir posé sur la peau : 0,82).
+- **Solution retenue (S3)** : mât Ø150 × 8 mm avec congé conique, palier supérieur remonté, barres de 8 mm, goussets et doubleurs aux pieds de barres, réservoir suspendu au plancher, cadre de jonction cabine/poutre. Elle a été choisie parmi 3 solutions calculées, car c'est la seule qui ne déplace pas la contrainte en statique.
+- **Gains vérifiés en dynamique** :
+  - mât −54 % (Re/σ 1,65 → 3,61) ;
+  - cadres −30 % (Goodman 0,93 → 1,31) ;
+  - réservoir −50 % ;
+  - déplacement de la boîte ÷ 6,6, bout de queue ÷ 4.
+- **À reprendre avant fabrication** :
+  - renforcer le capotage et la baie avionique, qui montent légèrement en dynamique ;
+  - poser un doubleur de stratifié aux jonctions de peau (Tsai-Hill > 1) ;
+  - alléger les pièces peu chargées pour réduire les +162 kg ;
+  - recalculer les fréquences propres et le cas d'atterrissage dur sur ce modèle ;
+  - réaliser un essai de fatigue du montage du mât.
 
 ## Annexe – Reproduire dans COMSOL (interface graphique)
 1. **Importer la géométrie maillée.**

@@ -1,10 +1,14 @@
 # Note de calcul – Peau de fuselage autour des hublots (fatigue)
 
-## 1. Objet
+## 1. Problématique industrielle
 Justifier la tenue en fatigue de la peau d'un avion de ligne monocouloir autour des hublots.
 À chaque vol, la cabine est pressurisée puis dépressurisée et le fuselage plie sous le poids de l'avion.
 La note localise la zone où naît la fissure, estime la durée de vie et valide une modification du cadre de hublot.
 Objectif de conception : **60 000 vols sans fissure**.
+
+> **Question technique** : Où la fissure de fatigue naît-elle autour des hublots, et quelle modification du cadre de hublot permet d'atteindre 60 000 vols ?
+
+**Objectif** : 60 000 vols sans fissure, avec les mêmes charges de pressurisation et de flexion.
 
 ## 2. Données d'entrée et hypothèses
 - **Structure** : peau en aluminium 2024-T3 de 1,6 mm, cadres tous les 533 mm, lisses, cadre de renfort autour de chaque hublot.
@@ -16,7 +20,7 @@ Objectif de conception : **60 000 vols sans fissure**.
 
 ![Profil de vol](results/P05_mission.png)
 
-## 3. Modèle éléments finis
+## 3. Modèle numérique (géométrie, maillage, conditions aux limites)
 ![Modèle et conditions aux limites](results/P05_modele_conditions.png)
 
 | Où | Dans COMSOL |
@@ -29,13 +33,13 @@ Objectif de conception : **60 000 vols sans fissure**.
 
 Maillage : triangles, environ 105 000 éléments, plus fins autour des hublots.
 
-## 4. Résultats
+## 4. Résultats du modèle initial
 ![Problème et solution](results/P05_probleme_solution.png)
 
 La **zone critique** est aux **coins du cadre de hublot**, là où l'épaisseur passe d'un coup du renfort à la peau nue :
 c'est le premier rang de rivets, d'où part la fissure. La vitre reste peu chargée (17 MPa) : elle flotte sur son joint.
 
-## 5. Justification analytique (cylindre mince sous pression)
+## 5. Vérification analytique (cylindre mince sous pression)
 Loin des hublots, la peau travaille comme un cylindre mince sous pression, plus l'effort tranchant du fuselage sur le côté.
 
 | Nom | Expression | Valeur | Description |
@@ -56,7 +60,7 @@ L'ordre de grandeur est validé ; le relevé COMSOL est un peu plus fort car la 
 
 Calcul de durée de vie reproductible : [fatigue.py](scripts/fatigue.py).
 
-## 6. Vérification de la tenue en fatigue
+## 6. Solutions comparées et validation en fatigue (mêmes conditions)
 | Nom | Dessin d'origine | Solution |
 |---|---|---|
 | Rayon des coins du hublot | 20 mm | 80 mm |

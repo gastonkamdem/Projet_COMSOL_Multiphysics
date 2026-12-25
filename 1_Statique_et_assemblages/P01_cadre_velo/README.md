@@ -1,10 +1,14 @@
 # Note de calcul – Cadre de vélo en aluminium (statique linéaire)
 
-## 1. Objet
+## 1. Problématique industrielle
 Des cadres de vélo de ville en aluminium reviennent en garantie, fissurés au **nœud de selle**,
 là où les haubans arrière rejoignent le tube de selle.
 La note suit le chemin des efforts du cycliste dans tout le cadre, localise la zone critique,
 puis compare quatre corrections pour retenir la plus efficace, sans changer les tubes achetés en série.
+
+> **Question technique** : Pourquoi le cadre se fissure-t-il au nœud de selle, et quelle correction le rend conforme sans changer les tubes achetés en série ?
+
+**Objectif** : von Mises sous Re = 276 MPa au nœud de selle, avec le moins de masse ajoutée possible.
 
 ## 2. Données d'entrée et hypothèses
 - **Cycliste assis qui pédale** : 1 200 N sur la selle, 400 N sur le guidon, 600 N sur la pédale (norme vélo EN ISO 4210).
@@ -15,7 +19,7 @@ puis compare quatre corrections pour retenir la plus efficace, sans changer les 
 - **Comportement** : élastique linéaire, petites déformations, chargement statique.
 - **Critère** : contrainte de von Mises sous Re au nœud de selle.
 
-## 3. Modèle éléments finis
+## 3. Modèle numérique (géométrie, maillage, conditions aux limites)
 ![Conditions aux limites](results/P01_conditions_limites.png)
 
 | Où | Dans COMSOL |
@@ -28,7 +32,7 @@ puis compare quatre corrections pour retenir la plus efficace, sans changer les 
 
 Tubes en volumes 3D (cylindre extérieur moins cylindre intérieur), tétraèdres, plus fins aux soudures.
 
-## 4. Résultats
+## 4. Résultats du modèle initial
 ![Problème et solution](results/P01_probleme_solution.png)
 
 Le poids du cycliste arrive par la tige de selle, qui plie le haut du tube de selle.
@@ -37,7 +41,7 @@ Le poids du cycliste arrive par la tige de selle, qui plie le haut du tube de se
 Dans le cadre d'origine, les haubans sont soudés **en tangence** sur le tube de selle :
 l'effort passe par une ligne de soudure et la contrainte y dépasse la limite de l'aluminium.
 
-## 5. Justification analytique (équilibre du cadre)
+## 5. Vérification analytique (équilibre du cadre)
 Le cadre est posé sur ses deux axes de roue : les réactions se calculent par l'équilibre des moments.
 
 | Nom | Expression | Valeur | Description |
@@ -56,7 +60,7 @@ Le cadre est posé sur ses deux axes de roue : les réactions se calculent par l
 Les efforts entrent et sortent du cadre aux bons endroits ; la contrainte nominale du tube de selle est faible :
 c'est la **forme du nœud** qui crée le pic, pas la section des tubes.
 
-## 6. Vérification et choix de la solution
+## 6. Solutions comparées et validation (mêmes conditions)
 Quatre corrections ont été simulées dans les mêmes conditions.
 
 | Solution | Contrainte au nœud de selle | Masse ajoutée | Verdict |

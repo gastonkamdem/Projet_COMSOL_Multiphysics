@@ -2,16 +2,20 @@
 
 Des études de bureau d'études réalisées sous COMSOL Multiphysics. Chacune part d'un **problème industriel réel** (une pièce qui casse, fuit, vibre ou chauffe), en trouve la cause par la simulation, puis vérifie une **solution** dans exactement les mêmes conditions.
 
-**Chaque étude est rédigée comme une note de calcul de bureau d'études** (modèle : [clé M8](1_Statique_et_assemblages/cle_M8_flexion)) :
+**Chaque étude suit la même démarche de bureau d'études** (référence : [clé M8](1_Statique_et_assemblages/cle_M8_flexion)) :
 
-1. objet ;
-2. données d'entrée et hypothèses ;
-3. modèle éléments finis et conditions aux limites ;
-4. résultats ;
-5. justification analytique ;
-6. vérification de la tenue et choix de la solution ;
-7. préconisations ;
-8. conclusion, puis en annexe la façon de refaire l'étude dans COMSOL.
+**Comprendre le problème → Modéliser → Calculer → Diagnostiquer → Vérifier à la main → Comparer des solutions → Valider dans les mêmes conditions → Préconiser.**
+
+1. problématique industrielle et question technique ;
+2. données d'entrée, hypothèses et critère de dimensionnement ;
+3. modèle numérique : géométrie, maillage, conditions aux limites ;
+4. résultats du modèle initial et mécanisme de défaillance ;
+5. vérification analytique (RDM, normes, modèles simplifiés), avec l'écart chiffré ;
+6. solutions comparées, en vérifiant qu'aucune ne déplace le problème ;
+7. modèle optimisé recalculé dans les mêmes conditions ;
+8. conclusion et préconisations, puis en annexe la reproduction clic par clic dans COMSOL.
+
+Les résultats affichés sont ceux des calculs COMSOL. Les hypothèses et les solutions non calculées sont signalées comme telles.
 
 ## Projets par catégorie
 

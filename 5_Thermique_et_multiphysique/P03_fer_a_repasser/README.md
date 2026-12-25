@@ -1,9 +1,13 @@
 # Note de calcul – Semelle de fer à repasser chauffée par effet Joule
 
-## 1. Objet
+## 1. Problématique industrielle
 Un fer à repasser neuf **roussit le linge** par endroits et sa **pointe reste trop froide** pour repasser les cols.
 La note identifie la cause par une simulation électrothermique de la semelle, puis valide une nouvelle conception
 **sans changer la puissance de 2 000 W ni la consigne du thermostat**, imposées par la certification.
+
+> **Question technique** : Pourquoi la semelle a-t-elle des points trop chauds et une pointe trop froide, et comment uniformiser sa température à puissance et consigne identiques ?
+
+**Objectif** : une température de semelle homogène autour de la consigne, avec 2 000 W et le même thermostat.
 
 ## 2. Données d'entrée et hypothèses
 - **Élément chauffant** : 2 000 W sous 230 V, logé dans un bossage de la semelle.
@@ -13,7 +17,7 @@ La note identifie la cause par une simulation électrothermique de la semelle, p
 - **Comportement** : conduction + effet Joule couplés, régime établi (repassage) et transitoire (chauffe).
 - **Critères** : toute la face de repassage entre **180 et 220 °C** (au-delà de 230 °C le coton roussit) ; pointe chaude.
 
-## 3. Modèle éléments finis
+## 3. Modèle numérique (géométrie, maillage, conditions aux limites)
 | Ce qui change entre le problème et la solution | Maillage et conditions aux limites |
 |---|---|
 | ![Ce qui change](results/P03_ce_qui_change.png) | ![Maillage](results/P03_maillage_conditions.png) |
@@ -26,7 +30,7 @@ La note identifie la cause par une simulation électrothermique de la semelle, p
 | Autres faces (air) | **Flux de chaleur** convectif + **Rayonnement de surface vers l'ambiant** |
 | Thermostat | la tension moyenne est réglée pour que la pastille soit à 200 °C |
 
-## 4. Résultats
+## 4. Résultats du modèle initial
 ![Problème et solution](results/P03_probleme_solution.png)
 
 ![Chauffe](results/P03_chauffe.gif)
@@ -34,7 +38,7 @@ La note identifie la cause par une simulation électrothermique de la semelle, p
 Dans le dessin d'origine, la résistance s'arrête loin de la pointe et le thermostat lit le talon :
 **la moitié de la face dépasse 230 °C** (le linge roussit) pendant que **la pointe reste à 108 °C**.
 
-## 5. Justification analytique (bilan thermique)
+## 5. Vérification analytique (bilan thermique)
 En régime établi, toute la puissance électrique doit ressortir par la face de repassage, l'air et le rayonnement.
 
 | Nom | Expression | Valeur | Description |
@@ -53,7 +57,7 @@ En régime établi, toute la puissance électrique doit ressortir par la face de
 
 Le modèle conserve l'énergie et donne la bonne inertie thermique.
 
-## 6. Vérification et choix de la solution
+## 6. Solutions comparées et validation (mêmes conditions)
 | Critère | Dessin d'origine | Solution |
 |---|---|---|
 | Face au-delà de 230 °C (roussit) | 51 % | **0 %** |
