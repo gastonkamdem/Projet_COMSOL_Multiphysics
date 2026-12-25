@@ -76,6 +76,7 @@ Qu'est-ce que la CFD et à quoi elle sert : [présentation de la catégorie](4_M
 | CFD turbulente (k-ε) stationnaire et instationnaire, suivi de particules, pertes de charge, bilan thermique d'un circuit | E12 |
 | Liaisons réalistes par connecteurs rigides, chemin des efforts dans une structure soudée | P01 |
 | Composites : matériau multicouche pli par pli, indice de rupture de Tsai-Hill | P02 |
+| Dynamique transitoire d'un assemblage complet (rotor, mât, paliers, bâti), fréquences propres, fatigue du mât | P02 (montage rotor) |
 | Charges aéronautiques : pression aérodynamique, rotor, facteurs de charge, atterrissage dur | P02, P05 |
 | Fatigue en nombre de vols (Smith-Watson-Topper, Neuber, rafales) | P05 |
 | Multiphysique électrothermique : effet Joule, thermostat, régime transitoire | P03 |

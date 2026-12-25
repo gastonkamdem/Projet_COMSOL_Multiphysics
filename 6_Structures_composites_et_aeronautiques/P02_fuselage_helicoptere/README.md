@@ -1,5 +1,8 @@
 # Note de calcul – Cellule composite d'hélicoptère léger (atterrissage dur et vol avec rotor tournant)
 
+> **Nouveau (25/12/2026)** : hélicoptère complet réaménagé (cabine 6 places, moteur et boîte sous capotage, bâti de transmission, paliers du mât) et **optimisation du mât rotor en dynamique transitoire** : voir [montage_rotor](montage_rotor/README.md).
+
+
 ## 1. Objet
 Justifier la cellule d'un hélicoptère léger de 5 à 7 places dans ses deux cas dimensionnants :
 - **l'atterrissage dur**, où toute la masse descend dans les patins ;
