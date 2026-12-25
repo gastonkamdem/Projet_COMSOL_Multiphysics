@@ -1,5 +1,10 @@
 # Note de calcul – Cellule composite d'hélicoptère léger (atterrissage dur et vol avec rotor tournant)
 
+> **Version complète (25/12/2026)** : hélicoptère complet en vol, simulation dynamique transitoire et optimisation structurale en 3 parties (modèle initial, solutions comparées, modèle optimisé), rotor principal calculé et rotor anticouple sur la dérive : **[voir v3](v3/README.md)**.
+
+![Vol simulé initial / optimisé](v3/results/P02_vol_simulation.gif)
+
+
 > **Nouveau (25/12/2026)** : hélicoptère complet réaménagé (cabine 6 places, moteur et boîte sous capotage, bâti de transmission, paliers du mât) et **optimisation du mât rotor en dynamique transitoire** : voir [montage_rotor](montage_rotor/README.md).
 
 

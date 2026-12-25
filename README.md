@@ -59,7 +59,7 @@ Qu'est-ce que la CFD et à quoi elle sert : [présentation de la catégorie](4_M
 
 | Étude | Le problème | Ce qu'on apprend |
 |---|---|---|
-| [P02 : cellule d'hélicoptère](6_Structures_composites_et_aeronautiques/P02_fuselage_helicoptere) | La cellule casse à l’attache des patins ; en vol, les efforts varient à chaque passage de pale | Cellule complète avec vitres, composite pli par pli, vent et air sur la coque, rotor tournant (balayage d’azimut animé) |
+| [P02 : cellule d'hélicoptère](6_Structures_composites_et_aeronautiques/P02_fuselage_helicoptere) · [v3 vol dynamique et optimisation](6_Structures_composites_et_aeronautiques/P02_fuselage_helicoptere/v3/README.md) | La cellule casse à l’attache des patins ; en vol, les efforts varient à chaque passage de pale | Cellule complète avec vitres, composite pli par pli, vent et air sur la coque, rotor tournant (balayage d’azimut animé) |
 
 ## Compétences
 
