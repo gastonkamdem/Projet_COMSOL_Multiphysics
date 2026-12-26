@@ -64,7 +64,7 @@ Qu'est-ce que la CFD et à quoi elle sert : [présentation de la catégorie](4_M
 
 | Étude | Le problème | Ce qu'on apprend |
 |---|---|---|
-| [P02 : cellule d'hélicoptère](6_Structures_composites_et_aeronautiques/P02_fuselage_helicoptere) · [v3 vol dynamique et optimisation](6_Structures_composites_et_aeronautiques/P02_fuselage_helicoptere/v3/README.md) | La cellule casse à l’attache des patins ; en vol, les efforts varient à chaque passage de pale | Cellule complète avec vitres, composite pli par pli, vent et air sur la coque, rotor tournant (balayage d’azimut animé) |
+| [P02 : hélicoptère léger en vol](6_Structures_composites_et_aeronautiques/P02_fuselage_helicoptere) | Mât, cadres et réservoir fatiguent sous le rotor | Hélicoptère complet en coques, composite pli par pli, dynamique transitoire, rotors en rotation |
 
 ## Compétences
 
@@ -81,7 +81,7 @@ Qu'est-ce que la CFD et à quoi elle sert : [présentation de la catégorie](4_M
 | CFD turbulente (k-ε) stationnaire et instationnaire, suivi de particules, pertes de charge, bilan thermique d'un circuit | E12 |
 | Liaisons réalistes par connecteurs rigides, chemin des efforts dans une structure soudée | P01 |
 | Composites : matériau multicouche pli par pli, indice de rupture de Tsai-Hill | P02 |
-| Dynamique transitoire d'un assemblage complet (rotor, mât, paliers, bâti), fréquences propres, fatigue du mât | P02 (montage rotor) |
+| Dynamique transitoire d'un assemblage complet (rotor, mât, paliers, bâti), fatigue du mât | P02 |
 | Charges aéronautiques : pression aérodynamique, rotor, facteurs de charge, atterrissage dur | P02, P05 |
 | Fatigue en nombre de vols (Smith-Watson-Topper, Neuber, rafales) | P05 |
 | Multiphysique électrothermique : effet Joule, thermostat, régime transitoire | P03 |

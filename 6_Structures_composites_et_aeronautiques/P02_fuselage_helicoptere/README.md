@@ -1,152 +1,97 @@
-# Note de calcul – Cellule composite d'hélicoptère léger (atterrissage dur et vol avec rotor tournant)
+# P02 : hélicoptère léger en vol, structure qui fatigue sous son rotor
 
-> **Version complète (25/12/2026)** : hélicoptère complet en vol, simulation dynamique transitoire et optimisation structurale en 3 parties (modèle initial, solutions comparées, modèle optimisé), rotor principal calculé et rotor anticouple sur la dérive : **[voir v3](v3/README.md)**.
+## 1. Problématique industrielle
+En vol, tout l'hélicoptère est **suspendu au moyeu de son rotor**. Le poids, la ressource à 2,5 g et la vibration du rotor (4 fois par tour) passent par la même chaîne : mât, paliers, boîte de transmission, bâti, barres de suspension, cadres et plancher. Le rotor anticouple pousse en bout de poutre.
 
-![Vol simulé initial / optimisé](v3/results/P02_vol_simulation.gif)
+**Enjeu** : une pièce de cette chaîne qui casse en fatigue, c'est la perte de l'appareil. Le bureau d'études doit trouver les pièces critiques et les renforcer sans reporter la contrainte ailleurs ni alourdir inutilement.
 
+> **Question technique** : quelles pièces plastifient ou cassent en fatigue en vol, et quelle structure modifiée les rend sûres **dans les mêmes conditions de vol** ?
 
-> **Nouveau (25/12/2026)** : hélicoptère complet réaménagé (cabine 6 places, moteur et boîte sous capotage, bâti de transmission, paliers du mât) et **optimisation du mât rotor en dynamique transitoire** : voir [montage_rotor](montage_rotor/README.md).
-
-
-## 1. Objet
-Justifier la cellule d'un hélicoptère léger de 5 à 7 places dans ses deux cas dimensionnants :
-- **l'atterrissage dur**, où toute la masse descend dans les patins ;
-- **le vol avancé**, avec le vent, l'air sur la coque et le rotor qui tourne : l'appareil est suspendu à son moyeu et les efforts varient à chaque passage de pale.
-
-La note localise les zones où le composite casse, valide une modification de la structure et montre comment la contrainte varie pendant un tour de rotor.
-
-> **Mise à jour du 25/12/2026.** Un défaut de paramétrage (les charges surfaciques n'étaient pas prises en compte par COMSOL 2027, seul le poids propre l'était) a été corrigé. Le cas de vol ci-dessous est recalculé avec toutes les charges et un rotor aux dimensions réelles (Ø 10 m). **Le cas d'atterrissage dur (§ 4.1 et § 6) est en cours de recalcul** : avec les charges complètes, la solution actuelle ne suffit plus (indice de Tsai-Hill 13 à l'attache avant des patins).
-
-![Vol avancé : problème à gauche, solution à droite](results/P02_vol_probleme_solution.gif)
+![Vue esthétique en vol](results/P02_vol_esthetique.gif)
 
 ## 2. Données d'entrée et hypothèses
-- **Masses** : appareil 1 950 kg, dont équipage, passagers et carburant 800 kg, moteur 200 kg, boîte de transmission, mât et rotor 450 kg.
-- **Atterrissage dur** : facteur de charge 3,5 g, patins au sol.
-- **Vol** : 250 km/h, rafale latérale de 15 m/s, souffle du rotor sur le toit et la poutre, ressource à 2,5 g.
-- **Rotor** : 4 pales ; à chaque passage de pale, vibration de ±0,3 g vertical, ±0,15 g latéral et ±0,1 g longitudinal ; portance des pales variable selon l'azimut ; poussée du rotor anticouple 2,2 kN.
-- **Matériaux** : peau, portes et encadrements en stratifié carbone/époxy pli par pli (pli de 0,19 mm) ; vitres en acrylique ; cadres, plancher et poutre en épaisseurs équivalentes.
-- **Comportement** : élastique linéaire, coques. La rotation du rotor est calculée **position par position** (12 azimuts sur un passage de pale), en quasi-statique : l'inertie est prise par les facteurs de charge.
-- **Critère d'admissibilité** : coefficient de sécurité **1,5** sur les charges (charge extrême = 1,5 × charge limite). Le **taux de travail** doit rester **≤ 1** :
-  - métal et stratifiés équivalents : 1,5 × σ_VM / σ_adm ;
-  - plis du composite : 1,5 × √(indice de Tsai-Hill).
+| Donnée | Valeur |
+|---|---|
+| Appareil | 6 places, 2 250 kg ; rotor principal 4 pales Ø 10,7 m à 410 tr/min ; rotor anticouple bipale à 2 200 tr/min |
+| Vol | 250 km/h, vent latéral 15 m/s, ressource 2,5 g |
+| Matériaux | acier 4340 (mât, paliers, barres), aluminium 2024 (boîte, bâti, sièges), carbone (cadres, poutre), peau carbone/époxy [0/45/−45/90]s, vitres acrylique |
+| Hypothèses | coques, élastique linéaire ; pression de l'air par coefficients de corps profilé (pas de calcul d'écoulement) ; amortissement de Rayleigh 2 % |
 
-| Matériau | Pièces | σ_adm |
-|---|---|---|
-| Aluminium 2024 | patins, carter de boîte | 290 MPa (limite élastique) |
-| Acier 4340 | mât, moyeu | 860 MPa |
-| Carbone, stratifié équivalent | cadres, poutre, plateforme, dérive, pales | 450 MPa |
-| Plancher sandwich | plancher | 40 MPa |
-| Acrylique étiré | vitres | 25 MPa (craquelure) |
-| Pli carbone/époxy | peau, portes, encadrements | Tsai-Hill : X_t 1 500, Y_t 50, Y_c 250, S 70 MPa |
+## 3. Physique du problème : conditions aux limites
+![Conditions aux limites](results/P02_conditions_limites.png)
 
-## 3. Modèle éléments finis
-![Cellule complète et conditions aux limites](results/P02_modele_conditions.png)
-![Cabine vue de côté, vitres transparentes](results/P02_cabine.png)
-
-| Où | Atterrissage | Vol |
-|---|---|---|
-| ① Tubes des patins | **Encastrement** | libres |
-| ② Moyeu du rotor | libre | **Encastrement** : l'appareil est suspendu à son rotor |
-| ③ Boîte de transmission, plateforme, plancher | **Chargement surfacique** : masses × facteur de charge | idem, + vibration du rotor |
-| ④ Peau extérieure | – | **Chargement surfacique** : pression de l'air (vitesse, vent latéral, souffle du rotor) |
-| ⑤ Pales | – | **Chargement surfacique** : portance selon l'azimut |
-| ⑥ Bout de la poutre | – | **Chargement sur arête** : poussée du rotor anticouple |
-| Toute la structure | **Gravité** × 3,5 g | **Gravité** × 2,5 g ± vibration |
-| Peau, portes, encadrements | **Matériau élastique linéaire, multicouche** ([stratifiés](comsol/stratifies.txt)) | idem |
-
-Maillage : triangles importés (NASTRAN), plus fins autour des portes et des attaches.
-
-## 4. Résultats
-### 4.1 Atterrissage dur
-![Problème et solution](results/P02_probleme_solution.png)
-
-La traverse arrière des patins est fixée sur la peau, à 5 cm du cadre : elle poinçonne la peau mince de 8 plis et **les plis rompent autour de l'attache** (taux de travail 41).
-Une première correction (traverse sur le cadre, encadrement à 32 plis) évite la rupture mais **n'est pas admissible** avec le coefficient 1,5 : un pli travaille en traction transverse à 45 MPa pour 50 MPa de résistance (taux 1,35).
-
-### 4.2 Vol avancé, rotor tournant (problème / solution, mêmes conditions)
-Rotor de **Ø 10 m à 410 tr/min**, 4 pales en composite avec précône d'équilibre de 3,0° (portance, force centrifuge et raidissement centrifuge pris en compte). Même vol, mêmes charges, même rotor et même échelle de couleurs à gauche et à droite.
-
-| Pièce (max. sur un passage de pale) | Problème | Solution | Réduction |
+| N° | Où (sélection) | Nœud COMSOL (Coque) | Réglage |
 |---|---|---|---|
-| Poutre de queue | 274 MPa | 122 MPa | 55 % |
-| Attache de la poutre (carénage) | 177 MPa | 74 MPa | 58 % |
-| Carter de boîte de transmission | 210 MPa | 111 MPa | 47 % |
-| Mât rotor (acier) | 795 MPa | 96 MPa | 88 % |
-| Cadres | 126 MPa | 61 MPa | 51 % |
-| Jambes de patins | 60 MPa | 25 MPa | 58 % |
-| Pales | 54 MPa | 54 MPa | inchangé (même rotor) |
-| Déplacement du bout de queue | 77 mm | 31 mm | 60 % |
-| Masse ajoutée | – | ≈ 90 kg | |
+| 1 | Moyeu du rotor | **Contrainte fixe** | l'appareil est suspendu au rotor |
+| 2 | Toute la structure | **Charge de gravité** | inertie 2,5 g + vibration à 4/tour |
+| 3 | Sièges, réservoir, moteur, boîte, baies | **Charge surfacique**, type *Force totale* | masses : 6 × 85 kg, 400, 150, 330, 40, 30, 15 kg |
+| 4 | Peau, vitres, capotage | **Charge surfacique**, type pression | air à 250 km/h + vent latéral + souffle du rotor |
+| 5 | Moyeu anticouple | **Charge surfacique**, *Force totale* | 2,6 kN ± 10 % à 4/tour |
+| 6 | Pales du rotor principal | Composant séparé | centrifuge + portance + inertie, non linéaire, 12 azimuts |
 
-**Solution (structure seulement)** : doublures sur la poutre de queue (emplanture et ferrure du stabilisateur), carénage d'attache renforcé, mât plus épais à son pied, plateau supérieur du carter et appuis du carter sur le cadre renforcés, bord arrière de la plateforme renforcé, jambes de patins et cadres renforcés aux attaches. Le gain de contrainte coûte environ 90 kg, dont plus de la moitié pour le mât et le carter : c'est la prochaine piste d'allègement.
+![Modèle maillé](results/P02_modele_maille.png)
 
-## 5. Justification analytique
-### 5.1 Bilan des efforts en vol (ψ = 0°)
-Chaque effort appliqué dans COMSOL est intégré et comparé au calcul à la main.
+Maillage : environ 100 000 triangles de coque quadratiques (1,2 million de degrés de liberté), raffinés à 18 mm sur le mât et les paliers.
 
-| Nom | Expression | Main | COMSOL | Écart |
-|---|---|---|---|---|
-| F_P | n_F · g · m_P | 19,61 kN | 19,61 kN | 0 % |
-| F_E | n_F · g · m_E | 4,90 kN | 4,90 kN | 0 % |
-| F_BTP | n_F · g · m_BTP | 11,03 kN | 11,03 kN | 0 % |
-| F_pales | f_R · n_F · g · M | 1,913 kN | 1,912 kN | 0,05 % |
+## 4. Résultats du modèle initial (calcul COMSOL transitoire)
+![Vol simulé : initial à gauche, optimisé à droite](results/P02_vol_simulation.gif)
 
-avec n_F = 2,5 le facteur de charge, g = 9,81 m/s², M = 1 950 kg la masse de l'appareil et f_R = 0,04 la part de portance portée par la racine des pales modélisée.
+*Rotor principal et rotor anticouple en rotation ; même échelle de couleurs pour les deux modèles.*
 
-### 5.2 Effort par attache de patin à l'atterrissage
+![Structure interne en vol](results/P02_vol_structure.gif)
 
-| Nom | Expression | Valeur | Description |
+| Pièce critique | σ max en vol | Fatigue (Goodman) | Verdict |
 |---|---|---|---|
-| n_L | donnée | 3,5 | Facteur de charge à l'atterrissage dur |
-| M | donnée | 1 950 kg | Masse de l'appareil |
-| F_att | n_L · g · M / 4 | **16,7 kN** | Effort vertical par attache de traverse |
+| Mât rotor (raccord vif au moyeu) | **521 MPa** | 1,57 | zone rouge |
+| Cadres (pieds des barres) | 387 MPa | **0,93** | rupture en fatigue |
+| Réservoir posé sur la peau | 262 MPa | **0,82** | rupture en fatigue |
+| Plateforme de boîte | 299 MPa | 1,27 | marge insuffisante |
 
-16,7 kN concentrés sur la peau de 1,5 mm : c'est ce qui explique la rupture des plis quand la traverse n'est pas sur un cadre.
+**Fatigue** : une pièce casse après un grand nombre de cycles même sous sa limite d'élasticité. Facteur de Goodman $n = 1/(\sigma_a/\sigma_D+\sigma_m/R_m)$ : si $n < 1$, la pièce casse.
 
-### 5.3 Fréquence des cycles en vol
-Avec 4 pales et un rotor à 410 tr/min, la cellule reçoit **4 × 410 / 60 ≈ 27 cycles par seconde**, soit près de 100 000 cycles par heure de vol. Sur la poutre de queue, le maximum varie de 228 à 274 MPa (problème) et de 101 à 122 MPa (solution) à chaque passage de pale : la solution divise aussi par deux l’amplitude du cycle de fatigue.
+## 5. Vérification analytique (mât)
+| Variable | Description | Valeur |
+|---|---|---|
+| $T$ | portance, $T = n\,M\,g$ | 2,5 × 2 250 × 9,81 = 55,2 kN |
+| $D \times t$ | mât initial | 100 × 6 mm |
+| $\sigma_{ax}$ | contrainte axiale, $T / A$ | 31 MPa |
 
-## 6. Vérification et choix de la solution (atterrissage dur)
-Trois encadrements de porte ont été simulés, la traverse étant déjà replacée sur le cadre, toutes choses égales par ailleurs (mêmes masses, même 3,5 g, mêmes patins).
+La contrainte axiale ne fait que 6 % des 521 MPa calculés : le mât travaille surtout en **flexion**, ce que montre le calcul (raccord au moyeu en rouge).
 
-| Nom | Problème | Variante 1 | Variante 2 | **Solution** |
-|---|---|---|---|---|
-| Traverse arrière | sur la peau | sur le cadre | sur le cadre | **sur le cadre** |
-| Encadrement de porte | 8 plis | 32 plis | 40 plis | **48 plis** (9 mm) |
-| Indice de Tsai-Hill max | 755 | 0,80 | 0,51 | **0,33** |
-| **Taux de travail des plis** | **41** | **1,35** | **1,07** | **0,86** |
-| Patins (aluminium) : σ_VM / taux | 167 MPa / 0,86 | 173 MPa / 0,89 | – | **130 MPa / 0,67** |
-| Cadres (carbone) : σ_VM / taux | 185 MPa / 0,62 | 141 MPa / 0,47 | – | **116 MPa / 0,39** |
-| Masse ajoutée | – | ≈ 16 kg | ≈ 21 kg | **≈ 27 kg** |
-| Verdict | **Rupture** | **Non admissible** | **Non admissible** | **Admissible** |
+## 6. Solutions comparées (calculs COMSOL, vol à 2,5 g)
+| Essai | Modification | Résultat | Décision |
+|---|---|---|---|
+| S1 | mât Ø 150 × 8, congé conique, palier remonté, renforts | mât 520 → 228 MPa, mais barres 299 → 313 MPa | rejetée : contrainte déplacée |
+| S2 | S1 + barres 8 mm, doubleur de poutre | pare-feu 37 → 44 MPa | rejetée |
+| **S3** | S2 + réservoir suspendu au plancher, cadre de jonction cabine/poutre, plancher local | aucune pièce moins bonne qu'au départ | **retenue** |
 
-La solution à 48 plis est la **plus légère des variantes admissibles** ; elle baisse aussi la contrainte des patins et des cadres : aucune pièce n'est moins bonne que dans le problème.
+![Taux d'utilisation pièce par pièce](results/P02_statique_taux_utilisation.png)
 
-![Problème et solution](results/P02_probleme_solution.png)
+## 7. Modèle optimisé : comparaison dans les mêmes conditions
+| Pièce | σ max initial → optimisé | Goodman initial → optimisé |
+|---|---|---|
+| Mât rotor | 521 → **238 MPa** | 1,57 → **2,73** |
+| Cadres | 387 → **270 MPa** | 0,93 → **1,31** |
+| Réservoir | 262 → **130 MPa** | 0,82 → **1,92** |
+| Plateforme de boîte | 299 → **201 MPa** | 1,27 → **1,80** |
+| Déplacement du bout de queue | 315 → **77 mm** | – |
+| Masse (hors peau) | 633 → 795 kg (+162 kg) | – |
 
-## 7. Préconisations
-**Solution retenue** : traverse arrière des patins fixée sur le cadre et encadrements de porte en **48 plis** [0/45/−45/90] (9 mm), sans changer les masses, la vitesse, le rotor ni les patins.
+![Contraintes au cours du temps](results/P02_dynamique_courbes.png)
 
-**En vol** : surveiller l'attache de la poutre de queue et le pied du mât (zones qui travaillent à chaque passage de pale) par inspection périodique ; les renforts de la plateforme de boîte (poutres de toit) et du carénage arrière sont indispensables pour garder la queue rigide.
-
-**Pour alléger** : les plis supplémentaires ne servent qu'autour de l'attache ; un renfort local (doubleur de 16 plis sur 30 cm autour de la traverse) ferait gagner une partie des 11 kg ajoutés entre 32 et 48 plis. C'est l'étape suivante.
+Restent à reprendre : capotage et baie avionique (légère hausse en dynamique, sécurité ≥ 3), jonctions de peau (Tsai-Hill > 1), fréquences propres et atterrissage dur.
 
 ## 8. Conclusion
-- À l'atterrissage dur, une traverse attachée sur la peau seule casse le composite (taux de travail 41).
-- Sur le cadre avec un encadrement de 48 plis, toute la cellule est **admissible avec le coefficient 1,5** : taux de travail maximal 0,86 dans les plis, 0,67 dans les patins.
-- En vol avec le vent et le rotor tournant, la cellule est admissible partout (taux ≤ 0,55) ; la contrainte varie d'environ 25 % à chaque passage de pale, soit un chargement de fatigue à environ 27 Hz.
-- Règle de conception : un effort concentré (traverse, mât, poutre de queue) s'accroche sur un cadre ou une poutre, jamais sur la peau seule.
+- **Cause** : chaîne mât → paliers → bâti → cadres sous-dimensionnée ; mât à 521 MPa en flexion, cadres et réservoir cassent en fatigue.
+- **Solution (S3)** : mât Ø 150 × 8 à congé conique, palier remonté, barres de 8 mm, goussets, réservoir suspendu au plancher. Mât −54 %, cadres et réservoir sûrs en fatigue.
 
-## Annexe – Refaire l'étude dans COMSOL
-1. Géométrie : coques de la cellule construites par sections ([P02_geometrie_gmsh.py](scripts/P02_geometrie_gmsh.py)), puis Maillage › **Importer** (fichier NASTRAN) ; une sélection par pièce ([groupes de faces](comsol/groupes_de_faces.txt)).
-2. Paramètres › Charger depuis un fichier : [parametres.txt](comsol/parametres.txt).
-3. Matériaux globaux : pli carbone **orthotrope**, puis un **Matériau multicouche** par stratifié ; dans le composant, **Lien vers un matériau multicouche** sur la peau, les portes et les encadrements.
-4. Coque : **Matériau élastique linéaire, multicouche** sur la peau ; **Épaisseur et décalage** par pièce pour le reste.
-5. Atterrissage : **Encastrement** sur les patins, **Gravité** et **Chargements surfaciques** avec `nC = nL`. Calculer.
-6. Vol : désactiver l'encastrement des patins, **Encastrement** sur le moyeu, `nC = nF` ; ajouter le **Chargement surfacique** de l'air sur la peau extérieure, celui des pales et le **Chargement sur arête** du rotor anticouple.
-7. Étude › **Balayage paramétrique** sur `psi` de 0 à 82,5° par pas de 7,5° (un passage de pale). Calculer.
-8. Taux de travail : Composant › Définitions › **Variables** `sAdm` (une par matériau, sélection = pièces du matériau), puis tracer `1.5*shell.mises/sAdm` et, sur le jeu de données **Matériau multicouche**, `1.5*sqrt(indice de Tsai-Hill)` ; échelle 0 à 1.
-9. Solution : traverse sur le cadre, **Matériau multicouche** de l'encadrement porté à 48 plis, recalculer.
-10. Tracés : von Mises de la cellule, vitres en transparence (Surface + sous-nœud **Transparence**) ; pour les pales, sous-nœud **Déformation** qui les tourne de `psi` autour du mât ; exporter une image par azimut ([P02_animation_comparaison.py](scripts/P02_animation_comparaison.py) assemble l’animation côte à côte).
+## Annexe : refaire l'étude dans COMSOL, clic par clic
+1. **Maillage › Importer** › `helico2_init.bdf` (Nastran) › cocher *Créer des sélections* › Construire tout. Regrouper les sélections par pièce (Définitions › *Sélection explicite*, voir `donnees/groups_init.json`).
+2. **Matériaux** › *Matériau vide* pour acier, aluminium, carbone, acrylique ; peau : *Matériau multicouche* 8 plis [0/45/−45/90]s de 0,19 mm.
+3. **Physique › Coque** : un nœud *Épaisseur et décalage* par pièce ; peau : *Matériau élastique linéaire multicouche* ; *Amortissement* Rayleigh (α = 2,09 s⁻¹, β = 1,06·10⁻⁴ s).
+4. **Conditions aux limites** (clic droit sur Coque), comme le tableau du § 3 : *Contrainte fixe* sur le moyeu ; *Charge de gravité* ; *Charge surfacique* (Force totale) pour chaque masse ; *Charge surfacique* (pression) sur la peau.
+5. **Études** : *Stationnaire* (équilibre en vol), puis *Dépendant du temps* de 0 à 0,0732 s (valeurs initiales = étude 1), solveur PARDISO hors cœur.
+6. **Résultats** : *Surface* `shell.mises` avec *Déformation* × 3 ; *Maximum surfacique* par sélection sur tous les pas de temps pour les courbes.
+7. **Solution** : importer `helico2_opt.bdf` et refaire les étapes 2 à 6 avec les mêmes charges.
 
-Modèles `P02_probleme.mph`, `P02_solution_48plis.mph` et `P02_vol.mph` (sur le PC). Figures : [scripts](scripts).
+Scripts : `scripts/` (géométrie, collisions du rotor anticouple, rendus et animations) ; données : `donnees/`.

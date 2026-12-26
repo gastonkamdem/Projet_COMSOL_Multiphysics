@@ -1,4 +1,0 @@
-Pli unidirectionnel carbone/époxy : E1 135 GPa, E2 10 GPa, G12 5 GPa, nu12 0,3 ; épaisseur 0,1875 mm
-Résistances (critère de Tsai-Hill) : Xt 1500 MPa, Yt 50 MPa, Yc 250 MPa, S 70 MPa
-Peau, portes, encadrements (problème) : 8 plis [0/45/-45/90]s = 1,5 mm
-Encadrements de portes (solution) : 48 plis 6x[0/45/-45/90]s = 9 mm (variantes testées : 32 et 40 plis)

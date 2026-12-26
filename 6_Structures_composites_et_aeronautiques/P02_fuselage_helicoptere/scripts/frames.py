@@ -40,7 +40,7 @@ def rotor_loader(path='/home/claude/helico2/rotor.npz'):
     R = np.load(path)
     def get(t):
         az = math.degrees(OM * t); base = (az // 90) * 90; j = int(round((az - base) / 7.5)) % 12
-        rot = math.radians(az - base - 7.5 * j) + math.radians(base)   # rotation complémentaire (pales identiques tous les 90°)
+        rot = math.radians(az)   # résultats du rotor stockés dans la position de référence : rotation complète de l azimut
         P = R[f'P{j}'].copy(); c, s_ = math.cos(rot), math.sin(rot); dx, dy = P[:, 0] - XM, P[:, 1]
         P[:, 0] = XM + c * dx - s_ * dy; P[:, 1] = s_ * dx + c * dy
         V = R[f'V{j}']; return P, R[f'E{j}'], V[R[f'E{j}']].max(1)

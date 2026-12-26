@@ -25,7 +25,8 @@ def legend(d, x, y, h):
 
 def make(kind, cam, title, fname, cut=False):
     frames = []
-    for k in range(len(O['t'])):
+    K0=int(os.environ.get('K0','0'))
+    for k in range(K0,len(O['t'])):
         t = O['t'][k]; k25 = 2 * k
         W = 2 * PW + 150; Hh = PH + 150
         cv = Image.new('RGB', (W, Hh), 'white'); d = ImageDraw.Draw(cv)
