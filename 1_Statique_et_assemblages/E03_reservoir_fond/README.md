@@ -18,7 +18,9 @@ Un réservoir d'eau passe son épreuve hydraulique sans fuite, mais ses fonds re
 | Hypothèses | axisymétrique, élastoplastique, pas de soudure ni de corrosion modélisées |
 
 ## 3. Modèle numérique
-![Conditions aux limites](results/E03_conditions_limites.png)
+| Conditions aux limites | Maillage (zoom sur le raccord, problème) |
+|---|---|
+| ![Conditions aux limites](results/E03_conditions_limites.png) | ![Maillage](results/E03_maillage_probleme.png) |
 
 | Où | Condition COMSOL |
 |---|---|
@@ -58,12 +60,15 @@ $$\sigma_\theta=\frac{p\,R}{e} \qquad \sigma_z=\frac{p\,R}{2e} \qquad \sigma_{VM
 
 Script : [E03_verification_analytique.py](verification/E03_verification_analytique.py).
 
-## 6. Solutions comparées (même épaisseur de 6 mm)
-| Solution | Effet | Verdict |
-|---|---|---|
-| Épaissir le fond torisphérique | baisse la contrainte, mais coûte de la masse et du soudage hétérogène | non retenue, non calculée |
-| Augmenter le rayon de tore | raccord moins brutal | intermédiaire, non calculée |
-| **Fond elliptique 2:1** | courbure continue, pas de tore vif | **retenue, calculée** |
+## 6. Solutions comparées (calculs COMSOL, épreuve 14,3 bar puis décharge)
+| Solution | Début de plastification | Déformation plastique max | Gonflement permanent | Masse (demi-cuve, 1 fond) | Verdict |
+|---|---|---|---|---|---|
+| Origine : torisphérique, tore 0,1 D, 6 mm | 8,6 bar (< service) | 0,29 % | **0,69 mm** | 271 kg | non conforme |
+| S1 : torisphérique, tore 0,154 D (Korbbogen), 6 mm | 12,9 bar | 0,03 % | 0,012 mm | 275 kg | plastifie encore à l'épreuve |
+| S2 : torisphérique 0,1 D, tôle de 8 mm partout | 12,9 bar | 0,04 % | 0,016 mm | 362 kg (+91 kg) | plastifie encore, lourd |
+| **S3 : fond elliptique 2:1, 6 mm** | **aucune** | **0** | **0** | **273 kg** | **retenue** |
+
+Seul le fond elliptique reste élastique à l'épreuve, pour la même masse que l'origine (+2 kg).
 
 ## 7. Modèle optimisé et validation
 ![Problème à gauche, solution à droite](results/E03_probleme_solution.png)

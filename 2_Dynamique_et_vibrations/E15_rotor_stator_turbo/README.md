@@ -68,13 +68,15 @@ Les fréquences propres viennent de $\det(\mathbf{K}-\omega^2\mathbf{M})=0$, et 
 
 L'effort de balourd vaut 45 N en service. Les deux approches concordent à 3 % près sur les fréquences. Script : [E15_modele_deux_masses.py](scripts/E15_modele_deux_masses.py).
 
-## 6. Solutions comparées
-| Solution | Effet | Verdict |
-|---|---|---|
-| Équilibrage plus fin | réduit l'orbite, mais ne déplace pas la critique : la marge reste de 11 % | complémentaire, non calculée |
-| Paliers plus amortis | réduit le pic à la critique | complémentaire, non calculée |
-| Revêtement abradable sur le carter | limite les dégâts du contact, mais ne le supprime pas | complémentaire |
-| **Arbre Ø 23 mm** | raideur de flexion × 1,75, critique éloignée | **retenue, calculée** |
+## 6. Solutions comparées (calculs COMSOL, arbre Ø 20 sauf mention)
+| Solution | Orbite à la critique | Orbite en service | Vitesse critique (marge) | Verdict |
+|---|---|---|---|---|
+| Origine : balourd 20 µm (G18), c = 1 000 N·s/m | 542 µm : **contact** | 70 µm | 9 540 tr/min (11 %) | non conforme |
+| S1 : équilibrage fin, 7 µm (G6.3) | 190 µm | 25 µm | 9 540 tr/min (11 %) | plus de contact, mais marge < 15 % et dépend de la tenue de l'équilibrage dans le temps |
+| S2 : paliers amortis, c = 4 000 N·s/m | 160 µm | 57 µm | 9 780 tr/min (14 %) | plus de contact, marge encore < 15 % |
+| **S3 : arbre Ø 23 mm** | **256 µm** | **25 µm** | **10 860 tr/min (26 %)** | **retenue : seule solution qui respecte la marge** |
+
+Les trois solutions suppriment le contact, mais seule l'augmentation de raideur (S3) éloigne la vitesse critique du service. S1 et S2 restent utiles en complément : avec S3 + S1, l'orbite à la critique descendrait à environ 90 µm. Cette valeur est une estimation : le modèle est linéaire, donc l'orbite est proportionnelle au balourd ; elle n'a pas été calculée.
 
 ## 7. Modèle optimisé et validation
 ![Ø20 et Ø23](results/A_comparaison_D20_D23.png)
@@ -91,7 +93,7 @@ L'effort de balourd vaut 45 N en service. Les deux approches concordent à 3 % p
 - **Cause** : avec l'arbre Ø 20, la vitesse critique n'est qu'à 11 % du service. Au passage de la critique, l'orbite dépasse le jeu, l'aube frotte et plastifie (jusqu'à 1 190 MPa).
 - **Solution** : arbre Ø 23 mm. La critique passe à 10 860 tr/min et l'orbite reste sous la moitié du jeu.
 - **Recommandations** :
-  - équilibrer au grade G2.5 ;
+  - équilibrer au grade G6.3 (calcul : orbite à la critique ÷ 2,9) ;
   - traverser rapidement la plage 8 600-11 000 tr/min au démarrage ;
   - vérifier les roulements à la nouvelle vitesse critique ;
   - prévoir un revêtement abradable en sécurité ;

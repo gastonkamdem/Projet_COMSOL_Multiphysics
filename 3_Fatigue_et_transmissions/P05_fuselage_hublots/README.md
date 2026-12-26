@@ -33,6 +33,10 @@ Objectif de conception : **60 000 vols sans fissure**.
 
 Maillage : triangles, environ 105 000 éléments, plus fins autour des hublots.
 
+| Maillage du problème | Maillage de la solution |
+|---|---|
+| ![Maillage problème](results/P05_maillage_probleme.png) | ![Maillage solution](results/P05_maillage_solution.png) |
+
 ## 4. Résultats du modèle initial
 ![Problème et solution](results/P05_probleme_solution.png)
 
@@ -61,14 +65,17 @@ L'ordre de grandeur est validé ; le relevé COMSOL est un peu plus fort car la 
 Calcul de durée de vie reproductible : [fatigue.py](scripts/fatigue.py).
 
 ## 6. Solutions comparées et validation en fatigue (mêmes conditions)
-| Nom | Dessin d'origine | Solution |
-|---|---|---|
-| Rayon des coins du hublot | 20 mm | 80 mm |
-| Bord du cadre de hublot | franc | effilé sur 40 mm |
-| σ_max au coin du cadre (vol) | 292 MPa | **206 MPa** |
-| Part due à la flexion en vol (par g) | 128 MPa | 78 MPa |
-| Vols avant fissure (K_f = 1,5, dispersion ×3) | 8 450 | **179 000** |
-| Verdict (objectif 60 000 vols) | **Non conforme** | **Conforme** |
+Chaque modification a d'abord été calculée **seule** dans COMSOL, avec les mêmes charges, puis les deux ensemble.
+La contrainte est le maximum de von Mises dans les deux baies centrales (loin des bouts chargés), en vol et sous flexion seule.
+
+| Variante | Rayon des coins | Bord du cadre | σ_max en vol | σ_max sous flexion (par g) | Vols avant fissure | Verdict |
+|---|---|---|---|---|---|---|
+| Dessin d'origine | 20 mm | franc | 292 MPa | 163 MPa | 8 500 | **non conforme** |
+| S1 : coins arrondis seuls | 80 mm | franc | 280 MPa | 104 MPa | 11 700 | non conforme |
+| S2 : cadre effilé seul | 20 mm | effilé sur 40 mm | 271 MPa | 163 MPa | 15 100 | non conforme |
+| **S3 : les deux** | **80 mm** | **effilé sur 40 mm** | **206 MPa** | **81 MPa** | **180 000** | **conforme** |
+
+Chaque modification seule laisse un pic de contrainte : le grand rayon garde la marche d'épaisseur au bord du cadre, et le bord effilé garde le coin serré. Il faut les deux pour descendre sous 210 MPa. La solution ne coûte pas de masse : 83,0 kg contre 83,3 kg pour le tronçon calculé (demi-fuselage de 4 baies, vitres comprises, calcul COMSOL). Durées de vie : K_f = 1,5 et dispersion ×3, avec [fatigue.py](scripts/fatigue.py).
 
 ![Durée de vie](results/P05_duree_de_vie.png)
 

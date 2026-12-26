@@ -55,17 +55,22 @@ $$\sigma_{F0}=\frac{F_t}{b\,m}\,Y_F\,Y_S \qquad S_F=\frac{\sigma_{FE}}{\sigma_{F
 | Denture | ISO 6336 $\sigma_{F0}$ | COMSOL (pic) | Écart |
 |---|---|---|---|
 | A : origine (ρ = 0,1 m, x = 0) | 529 MPa | 516 MPa | −2,6 % |
-| B : arrondi plein (ρ = 0,38 m), sans déport | 429 MPa | non calculée | – |
+| B : arrondi plein (ρ = 0,38 m), sans déport | 429 MPa | ≈ 464 MPa (dent seule, voir § 6) | +8 % |
 | C : arrondi plein + déport x = +0,3 | 400 MPa | 366 MPa | −8,5 % |
 
 La norme et COMSOL concordent à moins de 9 %. Script : [iso6336.py](scripts/iso6336.py).
 
 ## 6. Solutions comparées (même entraxe, même couple)
-| Solution | Levier | σ au pied | S_F | Verdict |
-|---|---|---|---|---|
-| Grenaillage seul | relève σ_FE d'environ 10-20 % | 516 MPa | < 1,5 | insuffisant |
-| B : arrondi de tête d'outil plein (ρ = 0,38 m) | réduit Y_S | 429 MPa (ISO) | 1,41 | insuffisant |
-| **C : arrondi plein + déport +0,3 (pignon) / −0,3 (roue)** | pied épaissi et congé élargi | **366 MPa (COMSOL)** | **1,66** | **retenue** |
+Les trois dentures ont d'abord été calculées par COMSOL avec un **modèle de dent seule** (même maillage, effort au point de contact unique HPSTC, 300 N·m). Le modèle de la paire complète a ensuite servi pour A et C.
+
+| Denture | Dent seule, 300 N·m (COMSOL) | Rapport à A | Paire complète, 400 N·m | S_F | Verdict |
+|---|---|---|---|---|---|
+| A : origine | 430 MPa | 1,00 | 516 MPa (COMSOL) | 1,17 | non conforme |
+| B : arrondi plein (ρ = 0,38 m) | 387 MPa | 0,90 | ≈ 464 MPa (516 × 0,90) | 1,31 | **insuffisant** |
+| **C : arrondi plein + déport ±0,3** | 359 MPa | 0,83 | **366 MPa (COMSOL)** | **1,66** | **retenue** |
+| Grenaillage seul sur A | – | – | 516 MPa | ≈ 1,3 à 1,4 (σ_FE + 10 à 20 %, ordre de grandeur) | insuffisant |
+
+L'arrondi plein seul (B) gagne 10 %, ce qui ne suffit pas. Il faut aussi le déport (C) pour épaissir le pied.
 
 ## 7. Modèle optimisé et validation
 ![Avant / après](results/E16_comparaison_avant_apres.gif)

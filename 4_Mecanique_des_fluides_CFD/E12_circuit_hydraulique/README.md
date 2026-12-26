@@ -67,8 +67,10 @@ Script : [E12_analyse.py](scripts/E12_analyse.py).
 | Solution | Effet | Verdict |
 |---|---|---|
 | Refroidisseur plus gros | évacue la chaleur, mais ne rend pas la pression au vérin | non retenue seule |
-| Coudes cintrés en gardant Ø 16 | supprime le décollement, mais la vitesse reste de 8,3 m/s | partielle, non calculée |
-| **Tube Ø 25 + coudes cintrés** | vitesse divisée par 2,4, pas de décollement | **retenue, calculée** |
+| Coudes cintrés (R = 2D) en gardant Ø 16 | calcul COMSOL : perte par coude 0,090 bar (K = 0,30) au lieu de 0,355 ; mais ligne encore 3,6 bar et 597 W, car la vitesse reste de 8,3 m/s | partielle : −31 % seulement |
+| **Tube Ø 25 + coudes cintrés** | calcul COMSOL : ligne 0,45 bar, 76 W | **retenue : ÷ 11** |
+
+Le cintrage seul traite les coudes, mais les 5 m de tube droit Ø 16 perdent encore 3 bar : c'est la vitesse qu'il faut réduire.
 
 ## 7. Modèle optimisé et validation
 ![Démarrage](results/E12_demarrage.gif)

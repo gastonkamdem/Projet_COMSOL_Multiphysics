@@ -33,6 +33,8 @@ Paramètres COMSOL : [parametres.txt](comsol/parametres.txt).
 
 **Maillage** : triangles de coque sur les surfaces moyennes des tôles. La géométrie, le maillage et les conditions sont identiques pour les deux cas, seules les traverses sont ajoutées.
 
+![Maillage du châssis (12 106 éléments de coque)](results/E04_maillage.png)
+
 ## 4. Résultats du modèle initial
 | Mode (COMSOL) | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|

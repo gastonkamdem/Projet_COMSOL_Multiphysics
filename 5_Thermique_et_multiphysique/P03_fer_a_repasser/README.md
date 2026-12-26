@@ -58,21 +58,23 @@ En régime établi, toute la puissance électrique doit ressortir par la face de
 Le modèle conserve l'énergie et donne la bonne inertie thermique.
 
 ## 6. Solutions comparées et validation (mêmes conditions)
-| Critère | Dessin d'origine | Solution |
-|---|---|---|
-| Face au-delà de 230 °C (roussit) | 51 % | **0 %** |
-| Face dans la plage 180 – 220 °C | 25 % | **79 %** |
-| Température de la pointe | 108 °C | **174 °C** |
-| Masse de la semelle | 338 g | 495 g |
-| Première coupure du thermostat | 36 s | 42 s |
-| Verdict | **Non conforme** | **Conforme** |
+Chaque modification a été calculée dans COMSOL, à 2 000 W et avec le thermostat réglé à 200 °C (taux de marche recalculé pour chaque variante).
+
+| Variante | Face > 230 °C (roussit) | Face entre 180 et 220 °C | Pointe (10 derniers mm) | T max | Masse | Verdict |
+|---|---|---|---|---|---|---|
+| Dessin d'origine : semelle 4 mm, résistance courte, thermostat au talon | 51 % | 25 % | 108 °C | 285 °C | 338 g | **non conforme** |
+| S1 : semelle 6 mm seule | 39 % | 32 % | 126 °C | 258 °C | 467 g | non conforme : lourd et roussit encore |
+| S2 : nouvelle résistance + thermostat au centre, semelle 4 mm | 0 % | 60 % | 168 °C | 229 °C | 367 g | ne roussit plus, mais 40 % de la face hors plage |
+| **S3 : les deux** | **0 %** | **79 %** | **176 °C** | **219 °C** | **495 g** | **retenue** |
+
+Le tracé de la résistance et la place du thermostat suppriment le roussissement (S2) ; la semelle plus épaisse étale ensuite la chaleur entre les branches et fait passer la face utile de 60 à 79 %. S2 reste une option si la masse prime (128 g de moins que S3). Chauffe (calcul temporel) : première coupure du thermostat à 36 s pour l'origine, 42 s pour S3.
 
 ## 7. Préconisations
 **Solution retenue** : la résistance **suit le contour** jusqu'à la pointe, la semelle passe de **4 à 6 mm**
 pour étaler la chaleur entre les branches, et le thermostat est **déplacé au centre** de la semelle.
 Puissance et consigne inchangées.
 
-**Prix à payer** : 157 g de plus et une chauffe plus longue de 6 s, acceptables pour un fer domestique.
+**Prix à payer** : 157 g de plus que l'origine et une chauffe plus longue de 6 s, acceptables pour un fer domestique.
 
 **Validation au banc** : caméra thermique, fer posé sur un linge humide.
 

@@ -25,8 +25,8 @@ for j,(c,t,col) in enumerate([('P','PROBLÈME : coins serrés, cadre de hublot �
 cax=fig.add_subplot(gs[0,2]); cb=fig.colorbar(cm.ScalarMappable(Normalize(0,250),'jet'),cax=cax); cb.set_label('Contrainte de von Mises (MPa)')
 plt.savefig(out+'P05_probleme_solution.png',dpi=95,bbox_inches='tight'); plt.close()
 # 3. durée de vie
-fig,ax=plt.subplots(figsize=(9,4)); vals=[8450,179000]; names=['Problème','Solution']
-ax.barh(names,vals,color=[RED,GRN],height=0.5); ax.set_xscale('log'); ax.axvline(6e4,color='k',ls='--',lw=2); ax.text(6.6e4,0.5,'objectif :\n60 000 vols',va='center',fontsize=11)
+fig,ax=plt.subplots(figsize=(9,4)); vals=[8509,11742,15103,180240]; names=['Problème','S1 coins R80','S2 cadre effilé','S3 solution']
+ax.barh(names,vals,color=[RED,'#d68910','#d68910',GRN],height=0.5); ax.set_xscale('log'); ax.axvline(6e4,color='k',ls='--',lw=2); ax.text(6.6e4,0.5,'objectif :\n60 000 vols',va='center',fontsize=11)
 for k,v in enumerate(vals): ax.text(v*1.15,k,f'{v:,} vols'.replace(',',' '),va='center',fontsize=12,fontweight='bold')
 ax.set_xlim(1e3,3e6); ax.set_xlabel('Vols avant fissure au premier rang de rivets (dispersion ×3 incluse)')
 for s in ['top','right']: ax.spines[s].set_visible(False)

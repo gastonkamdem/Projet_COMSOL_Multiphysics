@@ -30,7 +30,9 @@ Une bride de tuyauterie DN100 PN16 fuit pendant l'épreuve hydraulique à 24 bar
 | Bout du tube | Charge sur la frontière : effet de fond |
 | Écrou / bride, joint / bride | Continuité (Constituer un assemblage) |
 
-Le maillage est en tétraèdres, raffiné sous le joint et dans le filet. Il n'est pas illustré séparément ici.
+| Maillage du problème (25 888 éléments, secteur d'une vis) | Maillage de la solution (22 249 éléments) |
+|---|---|
+| ![Maillage problème](results/E02_maillage_probleme.png) | ![Maillage solution](results/E02_maillage_solution.png) |
 
 ## 4. Résultats du modèle initial
 ![Mise en pression](results/E02_mise_en_pression.gif)
@@ -74,7 +76,7 @@ Le bilan moyen confirme la fuite. COMSOL montre en plus qu'elle démarre au bord
 | Solution | Effet attendu | Verdict |
 |---|---|---|
 | S1 : serrer deux fois plus (41,5 kN par vis, 42 % de Re) | calcul COMSOL : contact au bord intérieur 9,6 MPa à 24 bar, toujours sous 15 MPa | rejetée : la rotation de la bride demeure, et les vis et le joint sont plus chargés |
-| S2 : joint plus large | plus de surface, donc moins de pression de contact (bilan du § 5) | rejetée, non calculée |
+| S2 : joint épais (3 mm au lieu de 1 mm), même précharge | calcul COMSOL à 24 bar : contact moyen 14,8 MPa, contact minimal 9,1 MPa (contre 14,4 et 2,2 MPa à l'origine, même critère) | rejetée : moyenne toujours sous 15 MPa, et un joint épais flue dans le temps |
 | **S3 : bride à collerette + joint étroit (140 × 162) près des vis** | bride plus rigide en rotation et surface de joint réduite de moitié | **retenue** |
 
 ## 7. Modèle optimisé et validation
@@ -86,6 +88,7 @@ Le bilan moyen confirme la fuite. COMSOL montre en plus qu'elle démarre au bord
 | Contact minimal (bord intérieur) | 2,3 MPa | **≈ 24 MPa** |
 | Effort de vis | 21,6 kN | 23,9 kN (+11 %, 23 % de Re) |
 | Pression de fuite estimée | 18 bar | 129 bar |
+| Masse (secteur d'une vis calculé, bride + joint + vis) | 0,493 kg | 0,506 kg (**+2,6 %**) |
 
 Le joint reste au-dessus de 15 MPa partout, jusqu'à 40 bar et au-delà. La vis reprend un peu plus d'effort, mais reste loin de sa limite.
 
