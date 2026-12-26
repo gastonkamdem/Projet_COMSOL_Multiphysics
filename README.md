@@ -37,7 +37,7 @@ Les résultats affichés sont ceux des calculs COMSOL. Les hypothèses et les so
 | [E04 : châssis de motopompe](2_Dynamique_et_vibrations/E04_chassis_motopompe) | Une motopompe fait vibrer tout son châssis | Modes propres, résonance, réponse au balourd |
 | [E15 : vitesse critique d'un rotor](2_Dynamique_et_vibrations/E15_rotor_vitesse_critique) | La roue touche son carter au démarrage | Modes propres, réponse au balourd, orbite |
 | [E15b : frottement aube / carter](2_Dynamique_et_vibrations/E15b_contact_aube_carter) | Les aubes plastifient au contact | Contact en dynamique explicite |
-| [P04 : train d'atterrissage](2_Dynamique_et_vibrations/P04_train_atterrissage) | L'amortisseur talonne à l'atterrissage | Dynamique transitoire, amortisseur oléopneumatique *(refonte en cours : train complet avec roues)* |
+| [P04 : train d'atterrissage](2_Dynamique_et_vibrations/P04_train_atterrissage) | L'amortisseur talonne, la jambe plastifie à l'atterrissage | Train complet avec roues, essai de chute en dynamique transitoire, amortissement de Rayleigh |
 
 ### 3. Fatigue et transmissions
 

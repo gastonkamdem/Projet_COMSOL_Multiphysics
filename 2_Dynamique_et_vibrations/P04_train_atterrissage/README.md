@@ -1,160 +1,135 @@
-# P04 : train d'atterrissage oléopneumatique, essai de chute
+# P04 : train principal complet, essai de chute
 
-> **Problème.** Un avion d'affaires (4 t par jambe de train principal) touche la piste à 3,05 m/s. L'amortisseur oléopneumatique a un diaphragme percé d'un trou de 28 mm : l'huile passe trop facilement, l'amortisseur **talonne** (il arrive en butée à 350 mm de course). L'effort au sol monte à **2,68 fois le poids** et la jambe en acier dépasse sa limite d'élasticité (**1 085 MPa** pour 860 MPa admissibles).
->
-> **Solution.** Même avion, même vitesse, même jambe, même azote, même diaphragme. On ajoute une **aiguille de dosage** conique qui referme progressivement le passage de l'huile (Ø équivalent 20 → 14 mm). L'effort au sol reste sur un palier de **1,54 g** et la course s'arrête à 318 mm. Le rendement passe de 38 % à **87 %** et la contrainte maximale tombe à **623 MPa** (marge 1,38).
+## 1. Problématique industrielle
+Un avion d'affaires (4 t par jambe de train principal) touche la piste à 3,05 m/s, cas limite des règlements CS-25. L'amortisseur oléopneumatique d'origine a un diaphragme percé d'un trou de 28 mm : l'huile passe trop facilement, l'amortisseur **talonne** (arrive en butée) et l'effort au sol monte à **2,68 fois le poids**.
 
-## La solution adoptée, avant les résultats
+**Enjeu** : ce pic d'effort traverse toute la jambe (tige, fût, contrefiches, tourillon) jusqu'à la voilure. Une jambe qui plastifie à l'atterrissage doit être déposée et l'avion immobilisé.
 
-![Ce qui change](results/P04_ce_qui_change.png)
+> **Question technique** : quelles pièces du train dépassent leur limite d'élasticité pendant l'essai de chute, et comment les ramener dans le domaine élastique **sans changer la jambe, l'avion ni la vitesse d'impact** ?
 
-## Le résultat
-
-![Animation de l'atterrissage](results/P04_atterrissage.gif)
-
-![Problème et solution](results/P04_probleme_solution.png)
-
----
-
-## 1. Objet
-
-Simuler en dynamique l'essai de chute d'une jambe de train oléopneumatique, comparer trois lois d'amortissement, puis vérifier la tenue de la jambe à l'effort maximal obtenu.
-
-## 2. Données et hypothèses
-
-| Grandeur | Notation | Valeur | Statut |
-|---|---|---|---|
-| Masse reprise par la jambe | $M$ | 4 000 kg | avion d'affaires de 9 t (hypothèse) |
-| Masse non suspendue (roue, frein, tige) | $m_w$ | 80 kg | hypothèse |
-| Vitesse verticale à l'impact | $v_0$ | 3,05 m/s (10 ft/s) | cas limite des règlements CS-25 |
-| Portance | | égale au poids pendant l'impact | hypothèse réglementaire |
-| Piston | $D_p$ | 100 mm | hypothèse |
-| Azote : pression de gonflage, volume, exposant | $p_0,\ V_0,\ n$ | 1,5 MPa ; 3,5 L ; 1,3 | jambe détendue ; compression rapide |
-| Huile : masse volumique, coefficient de débit | $\rho,\ C_d$ | 870 kg/m³ ; 0,7 | valeurs usuelles |
-| Course disponible | $s_{max}$ | 350 mm | hypothèse |
-| Pneu (raideur) | $k_t$ | 1,2 MN/m | ordre de grandeur |
-| Jambe : acier 40NiCrMo7 trempé-revenu | $E,\ R_e$ | 205 GPa ; 860 MPa | hypothèse |
-
-Tous les fichiers sont fournis : [parametres.txt](comsol/parametres.txt), [variables.txt](comsol/variables.txt) et les séries temporelles calculées ([serie_0.csv](comsol/serie_0.csv), [serie_1.csv](comsol/serie_1.csv), [serie_2.csv](comsol/serie_2.csv)).
-
-## 3. Modèle
-
-### 3.1 Physique de l'amortisseur oléopneumatique
-
-L'amortisseur oléopneumatique combine deux effets dans le même cylindre :
-
-- **Ressort à gaz** : l'azote enfermé est comprimé par la course $s$. Son effort croît fortement en fin de course ; il porte l'avion au sol.
-- **Amortissement hydraulique** : l'huile est forcée à travers un orifice. Son effort croît comme le carré de la vitesse ; c'est lui qui absorbe l'énergie de l'impact.
-
-On définit $A_p$ l'aire du piston, $A_o$ l'aire de passage de l'huile et $\dot s$ la vitesse de compression :
-
-$$
-F_{gaz} = p_0 A_p \left(\frac{V_0}{V_0 - A_p\,s}\right)^{n}, \qquad
-F_{huile} = \frac{\rho\,A_p^3}{2\,(C_d\,A_o)^2}\,\dot s\,|\dot s|, \qquad
-F_{butée} = k_b\,\max(s - s_{max},\,0)
-$$
-
-Le modèle a deux degrés de liberté : $x_1$ (avion) et $x_2$ (roue), avec $s = x_1 - x_2$ et l'effort du pneu $F_t = k_t\,x_2$. Comme la portance équilibre le poids, ces efforts sont seuls en jeu :
-
-$$
-M\,\ddot x_1 = -(F_{gaz} + F_{huile} + F_{butée}), \qquad m_w\,\ddot x_2 = F_{gaz} + F_{huile} + F_{butée} - F_t
-$$
-
-**Talonnage** : quand la course atteint la butée, l'énergie restante est arrêtée par un contact métal-métal, très raide, d'où un pic d'effort.
-
-**Aiguille de dosage** : tige conique fixée au fût, qui traverse le trou du diaphragme. Plus la jambe s'enfonce, plus l'aiguille est épaisse dans le trou et plus le passage restant est petit. On règle ainsi l'effort hydraulique pour qu'il compense la montée du ressort à gaz.
-
-### 3.2 Les trois lois d'amortissement comparées
-
-| Cas | Passage de l'huile | Rôle |
+## 2. Données d'entrée et hypothèses
+| Donnée | Valeur | Statut |
 |---|---|---|
-| Problème | trou libre Ø 28 mm | conception d'origine (sous-amortie) |
-| Variante | trou libre Ø 14 mm | sur-amortie : on a seulement réduit le trou |
-| Solution | trou Ø 28 mm + aiguille Ø 19,6 → 24,2 mm, soit un passage équivalent Ø 20 → 14 mm sur 300 mm | passage variable |
+| Masse reprise par la jambe | 4 000 kg | hypothèse (avion de 9 t) |
+| Vitesse verticale à l'impact | 3,05 m/s (10 ft/s) | cas limite CS-25 |
+| Portance pendant l'impact | égale au poids | hypothèse réglementaire |
+| Amortisseur | piston Ø 100 mm, azote 3,5 L, course 350 mm | hypothèses |
+| Jambe | acier 40NiCrMo7 trempé-revenu, E = 205 GPa, Re = 860 MPa | hypothèse |
+| Jantes / pneus | aluminium (E = 71 GPa) / caoutchouc armé (E = 40 MPa) | ordres de grandeur |
+| Traînée de mise en rotation des roues | 25 % de l'effort vertical | hypothèse |
+| Comportement | élastique linéaire, petites déformations, amortissement de Rayleigh 2 % | hypothèses |
 
-### 3.3 Tenue de la jambe
+Fichiers : [parametres.txt](comsol/parametres.txt), [variables.txt](comsol/variables.txt), efforts au sol calculés ([serie_0.csv](comsol/serie_0.csv), [serie_2.csv](comsol/serie_2.csv)).
 
-![Maillage et conditions aux limites](results/P04_maillage_conditions.png)
+## 3. Modèle : géométrie 3D, conditions aux limites, maillage
+![Figure 1 – Modèle 3D](results/P04_modele_3D.png)
 
-| Condition | Où | Pourquoi |
+*Figure 1 – Train principal complet modélisé dans COMSOL : tourillon, fût, tige, deux contrefiches, compas, essieu, deux roues jumelées.*
+
+![Figure 2 – Conditions aux limites](results/P04_conditions_limites.png)
+
+*Figure 2 – Conditions aux limites appliquées sur le modèle.*
+
+| Où (sélection) | Nœud COMSOL (Mécanique du solide) | Réglage |
 |---|---|---|
-| ① Encastrement | face supérieure du fût | fixation à la structure de l'avion (tourillon) |
-| ② Effort de la roue | extrémité de la fusée | effort vertical maxi de l'étude dynamique + 25 % vers l'arrière (traînée de mise en rotation de la roue) |
-| Paliers | entre fût et tige | liaison collée (les jeux des paliers sont négligés) |
+| Extrémités du tourillon, attaches des contrefiches | **Encastrement** | liaison à la voilure |
+| Empreinte des deux pneus (bande z < 25 mm) | **Chargement sur frontière**, force par unité de surface | effort au sol F(t) réparti sur l'empreinte, + 25 % vers l'arrière |
+| Toute la jambe | **Amortissement** (sous-nœud du matériau) | Rayleigh, 2 % entre 10 et 200 Hz |
+| Fût / tige | bagues de guidage collées | l'amortisseur est représenté par l'effort F(t) |
 
-### 3.4 Reproduire le modèle dans COMSOL, clic par clic
+**D'où vient F(t)** : un modèle à deux masses (avion, roue) de l'amortisseur oléopneumatique, résolu dans COMSOL (interface *EDO et EAD globales*) : ressort à gaz (azote comprimé) + effort hydraulique de l'huile à travers l'orifice ∝ $\dot s\,|\dot s|$ + butée en fin de course. Ce calcul donne l'effort au sol en fonction du temps (figure 6a), appliqué ensuite sur la jambe 3D.
 
-**Dynamique de la chute**
+![Figure 3 – Maillage](results/P04_maillage.png)
 
-1. **Nouveau modèle** : Assistant de modèle › 3D › Mathématiques › EDO et EAD › **EDO et EAD globales** › Temporel › Terminer.
-2. **Paramètres** › Charger depuis un fichier › `parametres.txt` ; Définitions › **Variables** › Charger depuis un fichier › `variables.txt`.
-3. **Équations globales** : deux lignes. Nom `x1`, équation `M*x1tt+Fs`, valeur initiale 0, dérivée initiale `v0` ; nom `x2`, équation `mw*x2tt-Fs+Ft`, 0, `v0`. Unités : variable dépendante « Déplacement », terme source « Force ».
-4. **Étude 1** : Temporel, `range(0,0.0002,0.6)` s ; clic droit › **Balayage paramétrique** : `dA` = 28 14 20 mm et `dB` = 28 14 14 mm (mêmes positions dans les deux listes) › Calculer.
-5. **Résultats** : Groupe de graphiques 1D › **Graphe global** `Ft/(M*g_const)` et `s` en fonction du temps, un tracé par cas.
+*Figure 3 – Maillage : 56 240 tétraèdres quadratiques, plus fins aux raccords (taille 8 à 65 mm).*
 
-**Tenue de la jambe** (même fichier)
+## 4. Résultats du modèle initial (orifice Ø 28 mm)
+![Figure 4 – Essai de chute, modèle initial](results/P04_chute_initial.gif)
 
-6. **Géométrie** (unité mm) : **Cylindres** fût (`Do`, `Di`, `Lo`, haut en z = 0) et tige (`dpo`, `dpi`, `Lpi`, recouvrement `Lov`) creusés par **Différence** ; deux bagues de palier (Ø `Di`/`dpo`, 40 mm) au bas du fût et en haut de la tige ; **Cylindre** fusée Ø `da`, longueur `La`, axe y, près du bas de la tige ; **Union** sans frontières intérieures.
-7. **Matériau** : acier, E = 205 GPa, ν = 0,29, ρ = 7 850 kg/m³.
-8. **Ajouter une physique** › Mécanique du solide : **Encastrement** sur la face z = 0 ; **Chargement sur frontière** sur la face d'extrémité de la fusée, type **Force totale** (`kD*Fv` ; 0 ; `Fv`).
-9. **Maillage** : Physique, taille Fin (18 450 tétraèdres).
-10. **Étude 2** : Stationnaire (décocher les équations globales) › Calculer ; Surface `solid.mises` (MPa, 0 à 860, table Traffic).
-11. **Solution** : `dA` = 20 mm, `dB` = 14 mm, `Fv` = 60 534 N › Calculer les deux études.
+*Figure 4 – Contrainte de von Mises dans la jambe pendant l'essai de chute (calcul COMSOL temporel, 0 à 0,5 s). Encart : effort au sol.*
 
-## 4. Résultats commentés
+| Pièce | σ max (MPa) | Instant | Re/σ | Verdict |
+|---|---|---|---|---|
+| Fût, au palier haut (z = 1 230 mm) | **1 080** | 0,23 s (talonnage) | 0,80 | **plastifie** |
+| Tige, au pied (au-dessus de la fourche) | **999** | 0,23 s | 0,86 | **plastifie** |
+| Compas | 449 | 0,23 s | 1,9 | tient |
+| Essieu (racine) | 260 | 0,23 s | 3,3 | tient |
+| Contrefiche de traînée | 219 | 0,23 s | 3,9 | tient |
+| Tourillon | 158 | 0,23 s | 5,4 | tient |
 
-![Dynamique](results/P04_dynamique.png)
+**Talonnage** : la tige arrive en butée métal contre métal ; l'énergie restante est arrêtée sur quelques millimètres, d'où le pic de 105 kN. La jambe fléchit sous l'effort vertical et la traînée des roues : le moment est maximal dans la tige et le fût, au niveau des paliers qui transmettent l'effort de l'une à l'autre. Les pics sont localisés à l'intérieur des paliers (peu visibles de l'extérieur), c'est là que s'amorcerait la plastification.
 
-| Grandeur | Ø 28 mm (problème) | Ø 14 mm (variante) | Aiguille (solution) |
+## 5. Vérification analytique (flexion de l'essieu)
+| Variable | Description | Valeur |
+|---|---|---|
+| $F$ | effort au sol maximal (2 roues) | 105,3 kN |
+| $b$ | bras de levier, racine de l'essieu → centre de roue | 0,19 m |
+| $k_D$ | rapport traînée / effort vertical | 0,25 |
+| $d$ | diamètre de l'essieu | 80 mm |
+
+$$\sigma = \frac{(F/2)\,b\,\sqrt{1+k_D^2}}{\pi d^3/32}$$
+
+| Cas | Analytique | COMSOL (racine de l'essieu) | Écart |
 |---|---|---|---|
-| Effort au sol maxi / poids | **2,68** (talonnage à 0,23 s) | 2,35 (pic à 0,07 s) | **1,54** (palier) |
-| Course maxi | **350 mm (butée)** | 258 mm | 318 mm |
-| Rendement de l'amortisseur $\eta$ | 38 % | 74 % | **87 %** |
-| Contrainte maxi dans la jambe | **1 085 MPa** | — | **623 MPa** |
-| Raccord fusée / tige | 859 MPa | — | 494 MPa |
+| Problème (105,3 kN) | 205 MPa | 260 MPa | +27 % |
+| Solution (60,5 kN) | 118 MPa | 153 MPa | +30 % |
 
-**Rendement** : $\eta = \dfrac{\int F_t\,dx_1}{F_{max}\,x_{1,max}}$, rapport entre l'énergie absorbée et l'aire du rectangle effort maxi × course. Un amortisseur idéal (effort constant) a $\eta$ = 100 %.
+L'écart constant (≈ 1,3) est la concentration de contrainte au raccord essieu / fourche, que la formule de poutre ne voit pas. Le rapport problème / solution est presque le même dans les deux approches (1,74 analytique, 1,70 COMSOL), ce qui confirme que la contrainte suit l'effort au sol.
 
-![Bilan](results/P04_bilan.png)
+## 6. Solutions comparées (modèle de l'amortisseur, mêmes conditions)
+| Solution | Passage de l'huile | Effort au sol max | Course | Verdict |
+|---|---|---|---|---|
+| Origine | trou Ø 28 mm | 2,68 g (talonnage) | 350 mm (butée) | non conforme |
+| Variante | trou Ø 14 mm | 2,35 g (pic à 0,07 s) | 258 mm | rejetée : le pic se déplace au début |
+| **Solution** | trou Ø 28 + **aiguille de dosage** | **1,54 g (palier)** | 318 mm | **retenue** |
 
-- **Trou de 28 mm** : au début, l'huile passe sans freiner ; seul l'azote retient l'avion. L'énergie n'est pas absorbée et la jambe talonne : 20 kN passent par la butée, avec un choc dans la structure.
-- **Trou de 14 mm** : l'huile freine trop fort au moment où la vitesse est maximale, d'où un pic de 2,35 g dès 0,07 s. Réduire le trou ne fait que déplacer le problème.
-- **Aiguille** : le passage est grand quand la vitesse est grande (impact), puis se referme quand la vitesse baisse et que l'azote se comprime. L'effort reste sur un palier de 1,5 g ; c'est le rendement le plus élevé pour la course disponible.
-- **Jambe** : la contrainte suit l'effort ; le maxi est au palier bas du fût et au raccord fusée / tige, deux angles vifs. La solution ne modifie pas la jambe : elle la décharge.
+La variante Ø 14 n'a pas été recalculée sur la jambe 3D : son effort maximal (92 kN) reste supérieur de 52 % à celui de la solution.
 
-## 5. Justification analytique
+## 7. Solution retenue : ce qui change, puis comparaison dans les mêmes conditions
+![Figure 5 – Ce qui change](results/P04_ce_qui_change.png)
 
-**Course nécessaire.** L'énergie cinétique de l'avion, $E = \tfrac12 M v_0^2$ = ½ × 4 000 × 3,05² = **18 605 J**, est absorbée sur la course $x_{1,max}$ avec le rendement $\eta$ :
+*Figure 5 – Seule change la loi de passage de l'huile : une aiguille conique fixée au fût referme progressivement le trou au fil de la course. Même jambe, même avion, même vitesse, même azote.*
 
-$$
-x_{1,max} = \frac{E}{\eta\,F_{max}} = \frac{18\,605}{0{,}87 \times 60\,534} = 0{,}353\ \text{m}
-$$
+![Comparaison problème / solution](results/P04_chute_comparaison.gif)
 
-COMSOL donne **365 mm** (écart 3 %, l'énergie de la roue et du pneu n'étant pas comptée dans la formule).
+*Problème à gauche, solution à droite, même échelle de couleurs (0 à 860 MPa), même instant.*
 
-**Flexion de la fusée.** Le moment au raccord, avec le bras de levier $b$ = 191 mm entre la tige et le centre de roue, et le module de flexion d'un cylindre plein $Z = \pi d_a^3/32$ :
+![Figure 6 – Effort et contraintes](results/P04_dynamique.png)
 
-$$
-\sigma_{nom} = \frac{F_v\,b\,\sqrt{1+k_D^2}}{\pi d_a^3/32} = \frac{105\,306 \times 0{,}191 \times 1{,}031}{\pi \times 0{,}070^3/32} = 616\ \text{MPa}
-$$
+| Grandeur (COMSOL) | Problème | Solution |
+|---|---|---|
+| Effort au sol max | 105 kN (2,68 g) | **60,5 kN (1,54 g)** |
+| Fût (palier haut) | 1 080 MPa | **640 MPa** (Re/σ = 1,34) |
+| Tige (pied) | 999 MPa | **591 MPa** (Re/σ = 1,46) |
+| Compas | 449 MPa | 265 MPa |
+| Essieu | 260 MPa | 153 MPa |
+| Contrefiche de traînée | 219 MPa | 134 MPa |
+| Tourillon | 158 MPa | 99 MPa |
 
-COMSOL donne 859 MPa dans l'angle vif du raccord : **coefficient de concentration de contrainte** $K_t$ ≈ 1,4. Pour la solution : 354 MPa nominaux, 494 MPa calculés (même $K_t$).
+Toutes les pièces baissent d'environ 41 % : la solution décharge la jambe entière sans reporter l'effort ailleurs.
 
-## 6. Vérification problème / solution, toutes choses égales par ailleurs
-
-Même masse, même vitesse d'impact, même portance, même azote (pression et volume), même pneu, même diaphragme Ø 28 mm, même jambe, même acier, même maillage. Change seulement l'aiguille de dosage dans le passage de l'huile. Toutes les grandeurs s'améliorent : effort, course, rendement, contrainte.
-
-## 7. Préconisations
-
-1. **Aiguille de dosage** profilée sur le diagramme effort-course visé, et non trou fixe : objectif $\eta$ ≥ 85 %.
-2. **Garder une marge de course** (ici 32 mm) pour les cas plus sévères : atterrissage dur, pneu dégonflé, azote froid.
-3. **Arrondir les angles vifs** de la jambe (raccord fusée / tige, épaulement du palier) pour ramener $K_t$ vers 1,1.
-4. Valider par **essai de chute** au banc (CS 25.723) et vérifier la jambe en **fatigue** sur le spectre d'atterrissages.
+**Limite du modèle** : au bord des bagues collées, la contrainte maximale ponctuelle atteint 1 614 MPa (problème) et 953 MPa (solution). C'est une singularité de la liaison collée, qui dépend du maillage. Elle doit être reprise par un modèle de contact des paliers avant de conclure sur ce point précis.
 
 ## 8. Conclusion
+- **Cause** : orifice fixe trop grand ; l'amortisseur talonne et l'effort au sol atteint 2,68 g. Fût et tige plastifient au niveau des paliers (1 080 et 999 MPa > 860 MPa).
+- **Solution** : aiguille de dosage dans l'amortisseur ; palier d'effort de 1,54 g et toute la jambe repasse sous Re (fût 640 MPa, tige 591 MPa), sans modifier la structure.
+- **À faire** : contact des paliers à la place des bagues collées ; arrondir le raccord essieu / fourche ($K_t$ ≈ 1,3) ; fatigue sur le spectre d'atterrissages ; essai de chute au banc.
 
-Avec un trou fixe de 28 mm, l'amortisseur talonne : 2,68 g au sol et une jambe au-delà de sa limite d'élasticité. Réduire le trou à 14 mm crée un autre pic (2,35 g). Une aiguille de dosage, qui referme le passage au fil de la course, donne un palier de 1,54 g et un rendement de 87 %, avec la même jambe ramenée à 623 MPa. Le modèle est vérifié par le bilan d'énergie (3 %) et par la flexion de la fusée.
+## Annexe : refaire l'étude dans COMSOL, clic par clic
+**A. Effort au sol (modèle de l'amortisseur)**
+1. Assistant de modèle › 0D › Mathématiques › **EDO et EAD globales** › Temporel.
+2. Paramètres et Variables › *Charger depuis un fichier* : `parametres.txt`, `variables.txt`.
+3. **Équations globales** : `x1` (avion) `M*x1tt+Fs`, `x2` (roue) `mw*x2tt-Fs+Ft`, vitesses initiales `v0`.
+4. Étude temporelle 0 à 0,6 s ; exporter `Ft` en fonction du temps (fichiers `serie_0.csv` problème, `serie_2.csv` solution).
 
----
+**B. Jambe 3D**
+1. Nouveau modèle › 3D › **Mécanique du solide** › Temporel ; unité mm.
+2. Géométrie : **Cylindres** et **Différences** pour le fût, la tige, les contrefiches (axe défini par un vecteur), le tourillon, l'essieu ; **Sphère** à l'articulation du compas ; jantes et pneus en cylindres ; **Union**.
+3. Matériaux : acier partout, aluminium sur les jantes, caoutchouc sur les pneus.
+4. Définitions › **Interpolation** : `Fpb(t)` et `Fsol(t)` à partir des fichiers de l'étape A ; **Intégration** `intop1` sur l'empreinte des pneus ; variable `Ap = intop1(z<25[mm])`.
+5. Physique : **Encastrement** sur les extrémités du tourillon et des contrefiches ; **Chargement sur frontière** sur l'empreinte, force par unité de surface (`kD*F/Ap*(z<25[mm])`, 0, `F/Ap*(z<25[mm])`) ; matériau › **Amortissement** › Rayleigh.
+6. Maillage : Tétraédrique libre, taille max 65 mm, min 8 mm.
+7. Étude **Dépendant du temps** 0 à 0,5 s (sortie tous les 5 ms, pas max 2,5 ms), solveur direct PARDISO.
+8. Résultats : Surface `solid.mises` (0 à 860 MPa) ; *Maximum volumique* par pièce sur tous les pas de temps.
 
-Fichiers : modèles `P04_probleme.mph` et `P04_solution.mph` (non versionnés) ; figures produites par [scripts/P04_figures.py](scripts/P04_figures.py).
+Fichiers : `P04v2_train_complet.mph` (sur le PC) ; figures : [scripts](scripts).
