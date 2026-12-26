@@ -11,7 +11,7 @@ En vol, tout l'hélicoptère est **suspendu au moyeu de son rotor**. Le poids, l
 ## 2. Données d'entrée et hypothèses
 | Donnée | Valeur |
 |---|---|
-| Appareil | 6 places, 2 250 kg ; rotor principal 4 pales Ø 10,7 m à 410 tr/min ; rotor anticouple bipale à 2 200 tr/min |
+| Appareil | hélicoptère léger, masse maximale 2 250 kg (2 pilotes + 4 passagers) ; rotor principal à 4 pales, Ø 10,7 m, 410 tr/min ; rotor anticouple à 2 pales, 2 200 tr/min |
 | Vol | 250 km/h, vent latéral 15 m/s, ressource 2,5 g |
 | Matériaux | acier 4340 (mât, paliers, barres), aluminium 2024 (boîte, bâti, sièges), carbone (cadres, poutre), peau carbone/époxy [0/45/−45/90]s, vitres acrylique |
 | Hypothèses | coques, élastique linéaire ; pression de l'air par coefficients de corps profilé (pas de calcul d'écoulement) ; amortissement de Rayleigh 2 % |
