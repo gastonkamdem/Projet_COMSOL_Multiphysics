@@ -22,12 +22,12 @@ Au passage de la vitesse critique, le disque d'une turbomachine décrit une orbi
 ## 3. Physique du problème : conditions aux limites
 ![Conditions aux limites](results/B_conditions_limites.png)
 
-| N° | Où (sélection) | Nœud COMSOL (Mécanique du solide, dynamique explicite) | Réglage |
-|---|---|---|---|
-| 1 | Alésage du moyeu | **Déplacement prescrit** | rotation à Ω + décentrement de l'arbre qui monte en 0,4 ms |
-| 2 | Face extérieure du carter | **Contrainte fixe** | carter fixé au bâti |
-| 3 | Têtes d'aubes / alésage du carter | **Contact** sur la paire | méthode de pénalité |
-| 4 | Roue | **Valeurs initiales** | champ de vitesse de rotation Ω |
+| Où (sélection) | Nœud COMSOL (Mécanique du solide, dynamique explicite) | Réglage |
+|---|---|---|
+| Alésage du moyeu | **Déplacement prescrit** | rotation à Ω + décentrement de l'arbre qui monte en 0,4 ms |
+| Face extérieure du carter | **Contrainte fixe** | carter fixé au bâti |
+| Têtes d'aubes / alésage du carter | **Contact** sur la paire | méthode de pénalité |
+| Roue | **Valeurs initiales** | champ de vitesse de rotation Ω |
 
 | Maillage (le plus petit élément fixe le pas de temps stable) |
 |---|

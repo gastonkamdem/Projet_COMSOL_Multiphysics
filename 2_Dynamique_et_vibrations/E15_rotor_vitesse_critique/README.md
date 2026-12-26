@@ -22,12 +22,12 @@ Une petite turbomachine (compresseur, ventilateur, turbine) monte à 8 600 tr/mi
 ## 3. Physique du problème : conditions aux limites
 ![Conditions aux limites](results/A_conditions_limites.png)
 
-| N° | Où (sélection) | Nœud COMSOL (Mécanique du solide) | Réglage |
-|---|---|---|---|
-| 1 | Disque | **Force volumique** | balourd tournant, case *Charge harmonique* cochée |
-| 2, 3 | Palier + platine (chaque côté) | **Matériau rigide** | rotations bloquées : le support ne fait que translater |
-| 4, 5 | Face inférieure de chaque platine | **Attache par ressort** | raideur k et amortissement c en y et z |
-| 6 | Couche de billes des roulements | Matériau **orthotrope** | raide en radial, souple en cisaillement : guide sans encastrer |
+| Où (sélection) | Nœud COMSOL (Mécanique du solide) | Réglage |
+|---|---|---|
+| Disque | **Force volumique** | balourd tournant, case *Charge harmonique* cochée |
+| Palier + platine (chaque côté) | **Matériau rigide** | rotations bloquées : le support ne fait que translater |
+| Face inférieure de chaque platine | **Attache par ressort** | raideur k et amortissement c en y et z |
+| Couche de billes des roulements | Matériau **orthotrope** | raide en radial, souple en cisaillement : guide sans encastrer |
 
 | Maillage (tétraèdres, plus fins dans les roulements) |
 |---|

@@ -21,14 +21,14 @@ En vol, tout l'hélicoptère est **suspendu au moyeu de son rotor**. Le poids, l
 
 ![Conditions aux limites](results/P02_conditions_limites.png)
 
-| N° | Où (sélection) | Nœud COMSOL (Coque) | Réglage |
-|---|---|---|---|
-| 1 | Moyeu du rotor | **Contrainte fixe** | l'appareil est suspendu au rotor |
-| 2 | Toute la structure | **Charge de gravité** | inertie 2,5 g + vibration à 4/tour |
-| 3 | Sièges, réservoir, moteur, boîte, baies | **Charge surfacique**, type *Force totale* | masses : 6 × 85 kg, 400, 150, 330, 40, 30, 15 kg |
-| 4 | Peau, vitres, capotage | **Charge surfacique**, type pression | air à 250 km/h + vent latéral + souffle du rotor |
-| 5 | Moyeu anticouple | **Charge surfacique**, *Force totale* | 2,6 kN ± 10 % à 4/tour |
-| 6 | Pales du rotor principal | Composant séparé | centrifuge + portance + inertie, non linéaire, 12 azimuts |
+| Où (sélection) | Nœud COMSOL (Coque) | Réglage |
+|---|---|---|
+| Moyeu du rotor | **Contrainte fixe** | l'appareil est suspendu au rotor |
+| Toute la structure | **Charge de gravité** | inertie 2,5 g + vibration à 4/tour |
+| Sièges, réservoir, moteur, boîte, baies | **Charge surfacique**, type *Force totale* | masses : 6 × 85 kg, 400, 150, 330, 40, 30, 15 kg |
+| Peau, vitres, capotage | **Charge surfacique**, type pression | air à 250 km/h + vent latéral + souffle du rotor |
+| Moyeu anticouple | **Charge surfacique**, *Force totale* | 2,6 kN ± 10 % à 4/tour |
+| Pales du rotor principal | Composant séparé | centrifuge + portance + inertie, non linéaire, 12 azimuts |
 
 ![Modèle maillé](results/P02_modele_maille.png)
 

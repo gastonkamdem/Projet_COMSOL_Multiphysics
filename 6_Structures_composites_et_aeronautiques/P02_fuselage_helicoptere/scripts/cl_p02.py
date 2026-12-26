@@ -29,6 +29,6 @@ it=[(c2(['moyeu_rotor']),'Moyeu du rotor : Contrainte fixe\n(l\'appareil est sus
 f,ax=plt.subplots(figsize=(15,9.5),dpi=100); ax.imshow(img); ax.axis('off')
 for n,(xy,t,c,xt) in enumerate(it,1):
     ax.plot(*xy,'o',ms=12,mfc=c,mec='k',mew=1.3,zorder=5)
-    ax.annotate(f'{n}  {t}',xy=xy,xytext=xt,fontsize=12.5,weight='bold',bbox=dict(boxstyle='round,pad=0.35',fc='white',ec=c,lw=2.4),arrowprops=dict(arrowstyle='-',color=c,lw=2),zorder=6)
+    ax.annotate(t,xy=xy,xytext=xt,fontsize=12.5,weight='bold',bbox=dict(boxstyle='round,pad=0.35',fc='white',ec=c,lw=2.4),arrowprops=dict(arrowstyle='-',color=c,lw=2),zorder=6)
 plt.tight_layout(); plt.savefig('/tmp/P02_conditions_limites.png',bbox_inches='tight')
 print('ok')
