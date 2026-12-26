@@ -35,7 +35,8 @@ Les résultats affichés sont ceux des calculs COMSOL. Les hypothèses et les so
 | Étude | Le problème | Ce qu'on apprend |
 |---|---|---|
 | [E04 : châssis de motopompe](2_Dynamique_et_vibrations/E04_chassis_motopompe) | Une motopompe fait vibrer tout son châssis | Modes propres, résonance, réponse au balourd |
-| [E15 : rotor et carter](2_Dynamique_et_vibrations/E15_rotor_stator_turbo) | Une roue risque de toucher son carter | Vitesse critique, orbite, contact en dynamique explicite |
+| [E15 : vitesse critique d'un rotor](2_Dynamique_et_vibrations/E15_rotor_vitesse_critique) | La roue touche son carter au démarrage | Modes propres, réponse au balourd, orbite |
+| [E15b : frottement aube / carter](2_Dynamique_et_vibrations/E15b_contact_aube_carter) | Les aubes plastifient au contact | Contact en dynamique explicite |
 | [P04 : train d'atterrissage](2_Dynamique_et_vibrations/P04_train_atterrissage) | L'amortisseur talonne à l'atterrissage | Dynamique transitoire, amortisseur oléopneumatique *(refonte en cours : train complet avec roues)* |
 
 ### 3. Fatigue et transmissions
@@ -70,9 +71,9 @@ Qu'est-ce que la CFD et à quoi elle sert : [présentation de la catégorie](4_M
 | Compétence | Où elle est mise en œuvre |
 |---|---|
 | Modélisation 3D paramétrée, symétries de secteur et de miroir | E02, E15 |
-| Contact (pénalité), liaisons collées, assemblages boulonnés | E02, E15, E16 |
+| Contact (pénalité), liaisons collées, assemblages boulonnés | E02, E15b, E16 |
 | Précharge de vis, rotation de bride, critère d'étanchéité EN 1591 / EN 13555 | E02 |
-| Dynamique des rotors : modes, vitesses critiques, balourd, dynamique explicite | E15 |
+| Dynamique des rotors : modes, vitesses critiques, balourd, dynamique explicite | E15, E15b |
 | Vibrations de structures : analyse modale, réponse en fréquence amortie, critères ISO 10816-3 | E04 |
 | Engrenages : taillage simulé, engrènement, ISO 6336-3 | E16 |
 | Fatigue, concentration de contrainte, critères normatifs | E01, E16 |
