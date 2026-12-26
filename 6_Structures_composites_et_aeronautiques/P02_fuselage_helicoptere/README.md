@@ -7,7 +7,6 @@ En vol, tout l'hélicoptère est **suspendu au moyeu de son rotor**. Le poids, l
 
 > **Question technique** : quelles pièces plastifient ou cassent en fatigue en vol, et quelle structure modifiée les rend sûres **dans les mêmes conditions de vol** ?
 
-![Vue esthétique en vol](results/P02_vol_esthetique.gif)
 
 ## 2. Données d'entrée et hypothèses
 | Donnée | Valeur |
@@ -17,7 +16,9 @@ En vol, tout l'hélicoptère est **suspendu au moyeu de son rotor**. Le poids, l
 | Matériaux | acier 4340 (mât, paliers, barres), aluminium 2024 (boîte, bâti, sièges), carbone (cadres, poutre), peau carbone/époxy [0/45/−45/90]s, vitres acrylique |
 | Hypothèses | coques, élastique linéaire ; pression de l'air par coefficients de corps profilé (pas de calcul d'écoulement) ; amortissement de Rayleigh 2 % |
 
-## 3. Physique du problème : conditions aux limites
+## 3. Modèle : géométrie 3D, conditions aux limites, maillage
+![Modèle 3D en vol](results/P02_vol_esthetique.gif)
+
 ![Conditions aux limites](results/P02_conditions_limites.png)
 
 | N° | Où (sélection) | Nœud COMSOL (Coque) | Réglage |
@@ -34,11 +35,9 @@ En vol, tout l'hélicoptère est **suspendu au moyeu de son rotor**. Le poids, l
 Maillage : environ 100 000 triangles de coque quadratiques (1,2 million de degrés de liberté), raffinés à 18 mm sur le mât et les paliers.
 
 ## 4. Résultats du modèle initial (calcul COMSOL transitoire)
-![Vol simulé : initial à gauche, optimisé à droite](results/P02_vol_simulation.gif)
+![Modèle initial en vol](results/P02_vol_initial.gif)
 
-*Rotor principal et rotor anticouple en rotation ; même échelle de couleurs pour les deux modèles.*
-
-![Structure interne en vol](results/P02_vol_structure.gif)
+*Rotors en rotation ; mât en rouge au raccord du moyeu.*
 
 | Pièce critique | σ max en vol | Fatigue (Goodman) | Verdict |
 |---|---|---|---|
@@ -67,7 +66,13 @@ La contrainte axiale ne fait que 6 % des 521 MPa calculés : le mât travaille s
 
 ![Taux d'utilisation pièce par pièce](results/P02_statique_taux_utilisation.png)
 
-## 7. Modèle optimisé : comparaison dans les mêmes conditions
+## 7. Solution retenue : ce qui change, puis comparaison dans les mêmes conditions
+![Ce qui change](results/P02_ce_qui_change.png)
+
+Mêmes charges, mêmes appuis, même vitesse de rotor, même vol. Problème à gauche, solution à droite, même échelle de couleurs :
+
+![Vol simulé : initial à gauche, optimisé à droite](results/P02_vol_simulation.gif)
+
 | Pièce | σ max initial → optimisé | Goodman initial → optimisé |
 |---|---|---|
 | Mât rotor | 521 → **238 MPa** | 1,57 → **2,73** |
