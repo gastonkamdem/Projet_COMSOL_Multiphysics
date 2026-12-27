@@ -1,0 +1,7 @@
+metric,value,unit,source_status
+maximum_von_mises,429.3255615371081,MPa,COMSOL measured in previous confirmed stationary run
+maximum_displacement,0.3141135422634663,mm,COMSOL measured in previous confirmed stationary run
+maximum_equivalent_strain,,,
+maximum_principal_stress,,MPa,
+mass,,kg,
+safety_factor,,,
