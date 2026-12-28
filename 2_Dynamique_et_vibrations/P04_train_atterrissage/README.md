@@ -104,7 +104,7 @@ La variante Ø 14 n'a pas été recalculée sur la jambe 3D : son effort maximal
 
 ![Comparaison problème / solution, vue isométrique](results/P04_atterrissage_comparaison_iso.gif)
 
-*Conception initiale à gauche, optimisée à droite : même atterrissage, même instant, même échelle de couleurs (0 à 600 MPa, rouge au-delà). À gauche la tige talonne (course 350 mm, 2,68 g) et le fût atteint 1 080 MPa > Re ; à droite la course s'arrête à 318 mm, l'effort reste sur un palier de 1,5 g et le fût plafonne à 640 MPa.*
+*Conception initiale à gauche, optimisée à droite : même atterrissage, même instant, même échelle de couleurs (0 à 300 MPa, rouge au-delà de 300 MPa). À gauche la tige talonne (course 350 mm, 2,68 g) et le fût atteint 1 080 MPa > Re ; à droite la course s'arrête à 318 mm, l'effort reste sur un palier de 1,5 g et le fût plafonne à 640 MPa.*
 
 ![Comparaison, vue latérale](results/P04_atterrissage_comparaison_laterale.gif)
 

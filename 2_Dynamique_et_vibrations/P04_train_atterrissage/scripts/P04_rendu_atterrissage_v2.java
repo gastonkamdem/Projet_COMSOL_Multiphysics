@@ -4,7 +4,7 @@
 //   FUT {9-13}, UR {1,6,7,8,14,22-26,36-38,43,45,46}  -> suivent l'avion (x1)
 //   TIG {16-21}, LR {15,27-35,39-42}, RIM {4,5}        -> suivent la roue (x2)
 //   TYR {2,3} pneus : -(h + min(x2, Z))  -> écrasement sur la piste ;  A44, A47, AP : compas (interpolation x1/x2)
-// Couleurs : solid.mises, RainbowLight, 0 à 600 MPa (pièces acier) ; jantes et pneus : texture d'affichage (GrayScale) :
+// Couleurs : solid.mises, RainbowLight, 0 à 300 MPa (pièces acier) ; jantes et pneus : texture d'affichage (GrayScale) :
 //   pneu noir à 4 rainures circonférentielles, jante gris aluminium à 5 ajours, moyeu ; rotation d'affichage theta = V t / R, V = 70 m/s (décor).
 // Vues : "wI" isométrique (caméra (3900,-1800,1550) mm -> (0,0,1000), angle 30°) ; "wL" latérale ((150,-5800,950) -> (0,0,1000), 24°, roues transparentes 0,65).
 // Export PNG 900 x 900 à fond transparent ; la piste et le ciel sont ajoutés ensuite par P04_scene_piste.py (même caméra).

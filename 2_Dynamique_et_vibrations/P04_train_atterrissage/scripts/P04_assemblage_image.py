@@ -28,8 +28,8 @@ def frame(view, fP, fS, t, graph, cm, x2P=0, x2S=0, cases='PS'):
     BAR = 58; bw = 900; bx, by = (W-bw)//2, HEAD+900+10
     idx = np.linspace(0, len(cm)-1, bw).astype(int); im.paste(Image.fromarray(np.repeat(cm[idx][None], 18, 0).astype(np.uint8)), (bx, by))
     d.text((bx-18, by+9), 'von Mises (MPa) :', font=F(17, True), fill='black', anchor='rm')
-    for v in range(0, 601, 100):
-        xv = bx+v/600*(bw-1); d.line([xv, by+18, xv, by+25], fill='black', width=2); d.text((xv, by+27), ('≥ 600' if v == 600 else str(v)), font=F(15), fill='black', anchor='ma')
+    for v in range(0, 301, 50):
+        xv = bx+v/300*(bw-1); d.line([xv, by+18, xv, by+25], fill='black', width=2); d.text((xv, by+27), ('≥ 300' if v == 300 else str(v)), font=F(15), fill='black', anchor='ma')
     ph = 'approche' if t < 0 else 'contact' if t < 0.01 else 'compression' if t < 0.25 else 'détente'
     d.rounded_rectangle([W//2-200, HEAD+900-62, W//2+200, HEAD+900-14], 10, fill=(20, 20, 20))
     d.text((W//2, HEAD+900-38), f't = {t*1000:+4.0f} ms  ·  {ph}', font=F(22, True), fill='white', anchor='mm')
