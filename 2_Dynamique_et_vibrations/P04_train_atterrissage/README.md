@@ -44,11 +44,21 @@ Fichiers : [parametres.txt](comsol/parametres.txt), [variables.txt](comsol/varia
 *Figure 3 – Maillage : 56 240 tétraèdres quadratiques, plus fins aux raccords (taille 8 à 65 mm).*
 
 ## 4. Résultats du modèle initial (orifice Ø 28 mm)
-![Figure 4 – Atterrissage, modèle initial](results/P04_chute_initial.gif)
+![Figure 4 – Atterrissage, modèle initial](results/P04_atterrissage_initial.gif)
 
-*Figure 4 – Atterrissage à 3,05 m/s, au ralenti : approche, toucher des roues, écrasement des pneus, enfoncement de la tige dans le fût jusqu'à la butée (350 mm), puis détente. Couleurs : contrainte de von Mises du calcul COMSOL temporel, au même instant. Bas : effort au sol F(t) et position dans le temps.*
+*Figure 4 – Vue isométrique (gauche) et vue latérale aux roues semi-transparentes (droite). Atterrissage à 3,05 m/s au ralenti (×12) : approche, toucher, écrasement des pneus, enfoncement de la tige dans le fût jusqu'à la butée (350 mm), puis détente. Couleurs : contrainte de von Mises (calcul COMSOL temporel). En bas : effort au sol, contraintes du fût et de la tige, course de l'amortisseur, avec le curseur de l'instant affiché.*
 
-**Ce qui est calculé et ce qui est imposé dans l'animation** : la contrainte (couleurs) et l'effort au sol sortent des calculs COMSOL. Le mouvement d'ensemble (descente de l'avion $x_1$, de la roue $x_2$, course $s = x_1 - x_2$, écrasement du pneu sur la piste) est la sortie du modèle à 2 masses, appliquée en déformation de rendu aux pièces concernées. Le pliage du compas est approché par une interpolation linéaire entre ses deux articulations. La piste et le ciel sont un décor. Scripts : [P04_rendu_atterrissage.java](scripts/P04_rendu_atterrissage.java), [P04_animation_atterrissage.py](scripts/P04_animation_atterrissage.py).
+**Ce qui est calculé, ce qui est imposé, ce qui est décor** :
+
+| Élément de l'animation | Origine |
+|---|---|
+| Couleurs (von Mises), courbes F(t), σ(t), s(t) | calculs COMSOL (inchangés) |
+| Descente de l'avion $x_1$, de la roue $x_2$, course $s = x_1 - x_2$, écrasement du pneu | modèle à 2 masses de l'amortisseur, appliqué en déformation d'affichage |
+| Pliage du compas | interpolation linéaire entre ses deux articulations (affichage) |
+| Rotation des roues, défilement de la piste | décor, vitesse horizontale supposée de 70 m/s (non calculée) |
+| Piste, marquages, ombre de contact, ciel | décor, hors du domaine de calcul |
+
+Scripts : [P04_rendu_atterrissage_v2.java](scripts/P04_rendu_atterrissage_v2.java) (images COMSOL), [P04_scene_piste.py](scripts/P04_scene_piste.py), [P04_graphiques.py](scripts/P04_graphiques.py), [P04_assemblage.py](scripts/P04_assemblage.py).
 
 | Pièce | σ max (MPa) | Instant | Re/σ | Verdict |
 |---|---|---|---|---|
@@ -92,9 +102,17 @@ La variante Ø 14 n'a pas été recalculée sur la jambe 3D : son effort maximal
 
 *Figure 5 – Seule change la loi de passage de l'huile : une aiguille conique fixée au fût referme progressivement le trou au fil de la course. Même jambe, même avion, même vitesse, même azote.*
 
-![Comparaison problème / solution](results/P04_chute_comparaison.gif)
+![Comparaison problème / solution, vue isométrique](results/P04_atterrissage_comparaison_iso.gif)
 
-*Problème à gauche, solution à droite : même atterrissage, même instant, même échelle de couleurs (0 à 400 MPa, rouge au-delà). À gauche la tige talonne (course 350 mm, 2,68 g) et le fût passe 1 080 MPa ; à droite la course s'arrête à 318 mm et l'effort reste sur un palier de 1,5 g.*
+*Conception initiale à gauche, optimisée à droite : même atterrissage, même instant, même échelle de couleurs (0 à 600 MPa, rouge au-delà). À gauche la tige talonne (course 350 mm, 2,68 g) et le fût atteint 1 080 MPa > Re ; à droite la course s'arrête à 318 mm, l'effort reste sur un palier de 1,5 g et le fût plafonne à 640 MPa.*
+
+![Comparaison, vue latérale](results/P04_atterrissage_comparaison_laterale.gif)
+
+*Vue latérale, roues rendues semi-transparentes pour voir la tige coulisser dans le fût.*
+
+| Vue isométrique (t = 230 ms) | Vue latérale (t = 230 ms) |
+|---|---|
+| ![](results/P04_vue_isometrique.png) | ![](results/P04_vue_laterale.png) |
 
 ![Figure 6 – Effort et contraintes](results/P04_dynamique.png)
 
