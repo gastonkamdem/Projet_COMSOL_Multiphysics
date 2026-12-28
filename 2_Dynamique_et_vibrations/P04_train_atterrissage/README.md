@@ -44,9 +44,11 @@ Fichiers : [parametres.txt](comsol/parametres.txt), [variables.txt](comsol/varia
 *Figure 3 – Maillage : 56 240 tétraèdres quadratiques, plus fins aux raccords (taille 8 à 65 mm).*
 
 ## 4. Résultats du modèle initial (orifice Ø 28 mm)
-![Figure 4 – Essai de chute, modèle initial](results/P04_chute_initial.gif)
+![Figure 4 – Atterrissage, modèle initial](results/P04_chute_initial.gif)
 
-*Figure 4 – Contrainte de von Mises dans la jambe pendant l'essai de chute (calcul COMSOL temporel, 0 à 0,5 s). Encart : effort au sol.*
+*Figure 4 – Atterrissage à 3,05 m/s, au ralenti : approche, toucher des roues, écrasement des pneus, enfoncement de la tige dans le fût jusqu'à la butée (350 mm), puis détente. Couleurs : contrainte de von Mises du calcul COMSOL temporel, au même instant. Bas : effort au sol F(t) et position dans le temps.*
+
+**Ce qui est calculé et ce qui est imposé dans l'animation** : la contrainte (couleurs) et l'effort au sol sortent des calculs COMSOL. Le mouvement d'ensemble (descente de l'avion $x_1$, de la roue $x_2$, course $s = x_1 - x_2$, écrasement du pneu sur la piste) est la sortie du modèle à 2 masses, appliquée en déformation de rendu aux pièces concernées. Le pliage du compas est approché par une interpolation linéaire entre ses deux articulations. La piste et le ciel sont un décor. Scripts : [P04_rendu_atterrissage.java](scripts/P04_rendu_atterrissage.java), [P04_animation_atterrissage.py](scripts/P04_animation_atterrissage.py).
 
 | Pièce | σ max (MPa) | Instant | Re/σ | Verdict |
 |---|---|---|---|---|
@@ -92,7 +94,7 @@ La variante Ø 14 n'a pas été recalculée sur la jambe 3D : son effort maximal
 
 ![Comparaison problème / solution](results/P04_chute_comparaison.gif)
 
-*Problème à gauche, solution à droite, même échelle de couleurs (0 à 860 MPa), même instant.*
+*Problème à gauche, solution à droite : même atterrissage, même instant, même échelle de couleurs (0 à 400 MPa, rouge au-delà). À gauche la tige talonne (course 350 mm, 2,68 g) et le fût passe 1 080 MPa ; à droite la course s'arrête à 318 mm et l'effort reste sur un palier de 1,5 g.*
 
 ![Figure 6 – Effort et contraintes](results/P04_dynamique.png)
 
