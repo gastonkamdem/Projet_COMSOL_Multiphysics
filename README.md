@@ -51,6 +51,7 @@ Les résultats affichés sont ceux des calculs COMSOL. Les hypothèses et les so
 | Étude | Le problème | Ce qu'on apprend |
 |---|---|---|
 | [E12 : circuit hydraulique](4_Mecanique_des_fluides_CFD/E12_circuit_hydraulique) | L'huile d'une presse chauffe et perd de la pression | Écoulement turbulent, pertes de charge, démarrage de pompe |
+| [P06 : yacht de 25 m en navigation](4_Mecanique_des_fluides_CFD/P06_yacht_25m) | Le pied des montants du hard-top fissure en navigation | CFD de carène, similitude de Froude, dynamique du bateau, structure en coques dans la houle, animation réaliste dans COMSOL |
 
 Qu'est-ce que la CFD et à quoi elle sert : [présentation de la catégorie](4_Mecanique_des_fluides_CFD).
 
@@ -86,5 +87,6 @@ Qu'est-ce que la CFD et à quoi elle sert : [présentation de la catégorie](4_M
 | Fatigue en nombre de vols (Smith-Watson-Topper, Neuber, rafales) | P05 |
 | Multiphysique électrothermique : effet Joule, thermostat, régime transitoire | P03 |
 | Dynamique transitoire d'un amortisseur oléopneumatique | P04 |
+| Hydrodynamique navale : similitude de Froude, CFD double corps, mouvements en houle (EDO globales), transposition des contraintes à l'échelle réelle | P06 |
 | Vérification analytique (RDM, modèles à deux masses, normes, Darcy-Weisbach, bilans) | toutes les études |
 | Post-traitement et animations en Python (NumPy, Matplotlib), pilotage de COMSOL (MPh) | toutes les études |

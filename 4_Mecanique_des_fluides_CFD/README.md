@@ -46,6 +46,7 @@ La première équation (Navier-Stokes) est le principe fondamental de la dynamiq
 | Étude | Problème industriel | Phénomène | État |
 |---|---|---|---|
 | [E12 : circuit hydraulique](E12_circuit_hydraulique) | Un circuit hydraulique chauffe et perd de la pression | Écoulement turbulent, décollement dans un coude vif, pertes de charge | fait |
+| [P06 : yacht de 25 m](P06_yacht_25m) | Le pied des montants du hard-top fissure en navigation | CFD de carène, similitude de Froude, mouvements du bateau, contraintes dans la structure en houle | fait |
 | E38 : té de mélange | Une tuyauterie fissure là où l'eau chaude rencontre l'eau froide | Mélange turbulent et fluctuations de température (fatigue thermique) | à venir |
 | E23 : pompe | Une pompe fait un bruit de graviers | Cavitation : la pression locale descend sous la pression de vapeur | à venir |
 | E37 : pompage de pâte | Une pompe trop faible pour une pâte | Fluide à seuil (non newtonien) | à venir |
