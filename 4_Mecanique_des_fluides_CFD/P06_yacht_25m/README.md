@@ -2,7 +2,13 @@
 
 ![Animation de navigation](animation/P06_yacht_navigation_COMSOL.gif)
 
-*Yacht de 25 m modélisé dans COMSOL à l'échelle 1:50, en navigation : démarrage, 25 nœuds, virage au safran, houle de 1 m, vent de face de 20 nœuds. Les couleurs donnent la contrainte de von Mises calculée par éléments finis, ramenée au bateau réel. Vidéo en meilleure qualité : [P06_yacht_navigation_COMSOL.mp4](animation/P06_yacht_navigation_COMSOL.mp4).*
+*Yacht de 25 m modélisé dans COMSOL à l'échelle 1:50, en navigation de 0 à 57 s (temps réel) : démarrage, 25 nœuds, virage au safran, houle de 1 m, vent de face de 20 nœuds. Les couleurs donnent la contrainte de von Mises calculée par éléments finis, ramenée au bateau réel. Vidéo en meilleure qualité : [P06_yacht_navigation_COMSOL.mp4](animation/P06_yacht_navigation_COMSOL.mp4).*
+
+**Lire l'animation** :
+- **Titre de chaque image** (généré par COMSOL) : temps réel, vitesse en nœuds, phase de navigation, contrainte maximale calculée à cet instant aux pieds des montants.
+- **Échelle de couleurs logarithmique, de 0,5 à 65 MPa** : elle montre à la fois les faibles contraintes de la carène (1 à 5 MPa, bleu-cyan), la superstructure et le bord du flybridge (5 à 20 MPa, vert-jaune) et les pieds des montants (rouge).
+- **Répartition non uniforme** : les efforts du hard-top descendent par les 4 montants et se concentrent à leurs pieds, puis s'étalent dans le flybridge. Dans la houle (42 à 56 s), les pics montent à chaque vague.
+- La valeur exacte du pic se lit dans le titre : il est trop localisé pour apparaître en rouge franc à cette résolution.
 
 ## 1. Problème industriel
 Un yacht à moteur de 25 m porte un flybridge (pont supérieur) en porte-à-faux, coiffé d'un hard-top posé sur 4 montants en inox. En service, les fissures du gelcoat et les infiltrations apparaissent aux pieds de ces montants. Cela coûte un passage au chantier puis, à terme, une réparation de structure.
