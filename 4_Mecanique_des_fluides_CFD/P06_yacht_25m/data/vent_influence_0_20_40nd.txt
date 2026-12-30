@@ -1,0 +1,4 @@
+% Vw[nd]  sVM_max_montants_reel[MPa]  sVM_max_superstructure_reel[MPa]  Fx_vent_reel[kN]  Fz_vent_reel[kN]  (t = 45,4 s, 25 nd, houle 1 m)
+0 61.8 33.3 -0.91 1.12
+20 62.0 33.3 -2.94 3.62
+40 62.4 33.4 -6.13 7.54
