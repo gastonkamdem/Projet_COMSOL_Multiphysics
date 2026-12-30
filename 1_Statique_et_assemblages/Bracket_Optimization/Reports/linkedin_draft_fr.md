@@ -1,5 +1,8 @@
 # Brouillon LinkedIn — chape métallique
 
+> **Ne pas publier en l’état.** La géométrie vient d’un modèle d’exemple COMSOL, et les résultats de la variante ne sont pas encore complets (voir README).
+
+
 ## Statut
 
 Brouillon à publier seulement après la reconnexion COMSOL, la confirmation du solveur optimisé, la validation des frontières et la convergence du maillage. Les deux gains cités ci-dessous sont ceux observés lors d’une exécution COMSOL antérieure confirmée; ils restent provisoires pour la conclusion de conception.
