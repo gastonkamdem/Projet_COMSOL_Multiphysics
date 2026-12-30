@@ -66,6 +66,7 @@ Qu'est-ce que la CFD et à quoi elle sert : [présentation de la catégorie](4_M
 | Étude | Le problème | Ce qu'on apprend |
 |---|---|---|
 | [P02 : hélicoptère léger en vol](6_Structures_composites_et_aeronautiques/P02_fuselage_helicoptere) | Mât, cadres et réservoir fatiguent sous le rotor | Hélicoptère complet en coques, composite pli par pli, dynamique transitoire, rotors en rotation |
+| [Starship / Super Heavy au lancement](Starship_Multiphysics_COMSOL) | Où et quand les parois du lanceur sont-elles le plus chargées, du pas de tir à la séparation ? | Maquette 1:100, similitude de réplique, coques sous pression, statique en vol, réponse temporelle à l'allumage, animation |
 
 ## Compétences
 
@@ -88,5 +89,6 @@ Qu'est-ce que la CFD et à quoi elle sert : [présentation de la catégorie](4_M
 | Multiphysique électrothermique : effet Joule, thermostat, régime transitoire | P03 |
 | Dynamique transitoire d'un amortisseur oléopneumatique | P04 |
 | Hydrodynamique navale : similitude de Froude, CFD double corps, mouvements en houle (EDO globales), transposition des contraintes à l'échelle réelle | P06 |
+| Lanceurs : similitude de réplique, réservoirs pressurisés à charge hydrostatique sous accélération, réponse transitoire à l'allumage | Starship |
 | Vérification analytique (RDM, modèles à deux masses, normes, Darcy-Weisbach, bilans) | toutes les études |
 | Post-traitement et animations en Python (NumPy, Matplotlib), pilotage de COMSOL (MPh) | toutes les études |
