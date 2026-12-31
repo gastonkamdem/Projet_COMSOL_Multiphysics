@@ -67,6 +67,7 @@ Qu'est-ce que la CFD et à quoi elle sert : [présentation de la catégorie](4_M
 |---|---|---|
 | [P02 : hélicoptère léger en vol](6_Structures_composites_et_aeronautiques/P02_fuselage_helicoptere) | Mât, cadres et réservoir fatiguent sous le rotor | Hélicoptère complet en coques, composite pli par pli, dynamique transitoire, rotors en rotation |
 | [Starship / Super Heavy au lancement](Starship_Multiphysics_COMSOL) | Où et quand les parois du lanceur sont-elles le plus chargées, du pas de tir à la séparation ? | Maquette 1:100, similitude de réplique, coques sous pression, statique en vol, réponse temporelle à l'allumage, animation |
+| [Collision frontale de deux voitures](Crash_Test_Deux_Vehicules) | Quelles pièces de l'avant absorbent le choc, et comment chaque voiture ralentit ? | Dynamique explicite, plasticité, contact général, demi-modèle symétrique, animation |
 
 ## Compétences
 
