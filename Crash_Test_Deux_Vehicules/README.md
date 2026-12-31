@@ -1,8 +1,10 @@
 # Collision frontale de deux voitures : où l'énergie est-elle absorbée ?
 
-![Collision calculée dans COMSOL, de 0 à 10 ms](Animations/Crash_collision_0-10ms_COMSOL.gif)
+![Collision de deux berlines électriques calculée dans COMSOL, de 0 à 10 ms](Animations/Crash_deux_vehicules_deformables_0-10ms_COMSOL.gif)
 
-*Animation : vue 3D et courbes calculées par COMSOL, 21 instants de 0 à 10 ms, assemblés en vidéo. Couleurs : contrainte de von Mises du modèle équivalent (0–150 MPa). Gris : habitacles rigides.*
+*Version 2, essai de 0 à 10 ms : deux berlines électriques entières (demi-modèle + miroir). Couleurs : taux de chargement σVM/σy, où 1 = la pièce plastifie. Courbes de vitesse et d'écrasement calculées par COMSOL. Vidéo : [MP4](Animations/Crash_deux_vehicules_deformables_0-10ms_COMSOL.mp4).*
+
+> **À lire avec cette animation.** Dans cet essai, les habitacles n'avaient pas encore de loi de matériau (élastique et plastique) : seules les 16 pièces avant en avaient une. Les couleurs des avants et les courbes sont calculées ; celles des habitacles ne sont pas fiables. Ce défaut est corrigé dans le calcul complet de 0 à 100 ms en cours.
 
 > **Statut.** Version 1, publiée : avants déformables, habitacles rigides, 10 premières ms du choc. Une version 2 est en cours de calcul : habitacles déformables, silhouette de berline électrique, choc complet de 0 à 100 ms. Ses images de modèle et de maillage sont plus bas ; ses résultats seront ajoutés à la fin du calcul.
 
@@ -53,6 +55,10 @@ Question de bureau d'études : quelles pièces de l'avant travaillent en premier
 
 ## 5. Résultats de la version 1 (0 à 10 ms)
 
+![Collision version 1, habitacles rigides](Animations/Crash_collision_0-10ms_COMSOL.gif)
+
+*Version 1 : avants déformables, habitacles rigides (gris). Couleurs : contrainte de von Mises du modèle à tôles épaissies, de 0 à 150 MPa.*
+
 | t = 0 ms | t = 5 ms | t = 10 ms |
 |---|---|---|
 | ![](Images/crash_t0ms.png) | ![](Images/crash_t5ms.png) | ![](Images/crash_t10ms.png) |
@@ -98,6 +104,6 @@ Presque toute l'énergie, 99,6 %, doit être absorbée par la déformation des d
 
 | Fichier | Contenu |
 |---|---|
-| `Animations/` | Animation GIF et MP4 (images COMSOL assemblées) |
+| `Animations/` | Animations GIF et MP4 des versions 1 et 2 (images COMSOL assemblées) |
 | `Images/` | Demi-modèle et conditions aux limites, maillage, instants 0 / 5 / 10 ms |
 | `COMSOL_Models/` | Modèle de la version 1 (maillage grossier) |
