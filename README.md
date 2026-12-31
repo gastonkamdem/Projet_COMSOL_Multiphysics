@@ -25,7 +25,7 @@ Les valeurs affichées sont toutes issues des calculs COMSOL. Lorsqu'une hypoth�
 | Étude | Problème traité | Compétences mobilisées |
 |---|---|---|
 | [Clé M8](1_Statique_et_assemblages/cle_M8_flexion) | Une clé mixte M8 se déforme quand l'opérateur force sur l'écrou. | Validation d'une pièce, choix du matériau |
-| [Chape en U](1_Statique_et_assemblages/Bracket_Optimization) | Les contraintes se concentrent autour des alésages d'une chape en U. *Étude en cours de reprise.* | Concentration de contrainte, renfort local |
+| [Chape en U de vérin](1_Statique_et_assemblages/Chape_en_U) | Une chape d'ancrage de vérin plastifie à l'alésage et au pied des oreilles sous 40 kN : oreilles élargies, congé R10 et semelle de 20 mm ramènent le coefficient de sécurité de 0,83 à 1,69. | Concentration de contrainte, oreille chargée par un axe, comparaison de variantes |
 | [E01 : console de tuyauterie](1_Statique_et_assemblages/E01_console_tuyauterie) | Une console murale plie sous le poids d'un tuyau. | Concentration de contrainte, comparaison de deux renforts |
 | [E02 : bride boulonnée](1_Statique_et_assemblages/E02_bride_etancheite) | Une bride fuit alors que ses vis sont serrées. | Précharge de vis, rotation de bride, étanchéité |
 | [E03 : fond de réservoir](1_Statique_et_assemblages/E03_reservoir_fond) | Un réservoir reste déformé après son épreuve hydraulique. | Axisymétrie, plasticité, charge et décharge |

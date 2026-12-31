@@ -1,0 +1,3 @@
+ry y/rh "Cosinus directeur sur l'alesage (y)"
+rz (z-zc)/rh "Cosinus directeur sur l'alesage (z)"
+pc p0*max(ry*sin(alpha)+rz*cos(alpha),0) "Pression de l'axe, repartie en cosinus sur le demi-alesage charge"
