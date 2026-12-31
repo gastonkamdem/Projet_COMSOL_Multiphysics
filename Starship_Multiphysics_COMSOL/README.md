@@ -157,4 +157,5 @@ Dans la formule de la fréquence axiale, $E$ est le module d'Young, $\mu$ la mas
 | `COMSOL_Models/` | Modèle `.mph` sans solution. Les modèles calculés (1,1 Go) restent sur le poste. |
 | `Python/` | Trajectoire, graphes |
 | `Data/` | Trajectoire, contraintes aux 15 instants, réponse à l'allumage (exportées de COMSOL) |
-| `Figures/`, `Animations/` | Images et animation rendues dans COMSOL |
+| `Animations/`, `Figures/vm_*.png`, `Figures/Starship_pas_de_tir.png`, `Figures/separation_cinematique.png` | Images rendues dans COMSOL (animation : images COMSOL assemblées en vidéo) |
+| `Figures/graphe_*.png` | Courbes tracées en Python (`Python/graphes_resultats.py`) à partir des données exportées de COMSOL |
