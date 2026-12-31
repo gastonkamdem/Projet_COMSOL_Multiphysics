@@ -35,7 +35,7 @@ Une bride de tuyauterie DN100 PN16 fuit pendant l'épreuve hydraulique à 24 bar
 | ![Maillage problème](results/E02_maillage_probleme.png) | ![Maillage solution](results/E02_maillage_solution.png) |
 
 ## 4. Résultats du modèle initial
-![Mise en pression](results/E02_mise_en_pression.gif)
+![Mise en pression, bride plate](results/E02_initial_mise_en_pression.gif)
 
 Résultats calculés par COMSOL (balayage de pression) :
 
@@ -81,6 +81,8 @@ Le bilan moyen confirme la fuite. COMSOL montre en plus qu'elle démarre au bord
 
 ## 7. Modèle optimisé et validation
 ![Problème à gauche, solution à droite](results/E02_probleme_solution.png)
+
+![Mise en pression, problème à gauche, solution à droite](results/E02_mise_en_pression.gif)
 
 | Grandeur (24 bar) | Problème | Solution |
 |---|---|---|

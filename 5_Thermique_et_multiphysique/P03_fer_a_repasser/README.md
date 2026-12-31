@@ -31,9 +31,7 @@ La note identifie la cause par une simulation électrothermique de la semelle, p
 | Thermostat | la tension moyenne est réglée pour que la pastille soit à 200 °C |
 
 ## 4. Résultats du modèle initial
-![Problème et solution](results/P03_probleme_solution.png)
-
-![Chauffe](results/P03_chauffe.gif)
+![Chauffe, dessin d'origine](results/P03_initial_chauffe.gif)
 
 Dans le dessin d'origine, la résistance s'arrête loin de la pointe et le thermostat lit le talon :
 **la moitié de la face dépasse 230 °C** (le linge roussit) pendant que **la pointe reste à 108 °C**.
@@ -58,6 +56,10 @@ En régime établi, toute la puissance électrique doit ressortir par la face de
 Le modèle conserve l'énergie et donne la bonne inertie thermique.
 
 ## 6. Solutions comparées et validation (mêmes conditions)
+![Problème et solution](results/P03_probleme_solution.png)
+
+![Chauffe, problème à gauche, solution à droite](results/P03_chauffe.gif)
+
 Chaque modification a été calculée dans COMSOL, à 2 000 W et avec le thermostat réglé à 200 °C (taux de marche recalculé pour chaque variante).
 
 | Variante | Face > 230 °C (roussit) | Face entre 180 et 220 °C | Pointe (10 derniers mm) | T max | Masse | Verdict |

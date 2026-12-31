@@ -31,7 +31,7 @@ Un réservoir d'eau passe son épreuve hydraulique sans fuite, mais ses fonds re
 **Maillage** : coupe 2D axisymétrique de la seule paroi d'acier, en quadrangles cartographiés de 1,5 mm, avec 4 éléments dans l'épaisseur. Cela fait 5 779 éléments pour le problème et 6 101 pour la solution.
 
 ## 4. Résultats du modèle initial
-![Épreuve hydraulique](results/E03_epreuve.gif)
+![Épreuve hydraulique, fond torisphérique](results/E03_initial_epreuve.gif)
 
 | Grandeur (COMSOL) | Fond torisphérique |
 |---|---|
@@ -72,6 +72,8 @@ Seul le fond elliptique reste élastique à l'épreuve, pour la même masse que 
 
 ## 7. Modèle optimisé et validation
 ![Problème à gauche, solution à droite](results/E03_probleme_solution.png)
+
+![Épreuve puis décharge, problème à gauche, solution à droite](results/E03_epreuve.gif)
 ![Gonflement du fond](results/E03_gonflement.png)
 
 | Grandeur (COMSOL, 14,3 bar) | Torisphérique | Elliptique 2:1 |
