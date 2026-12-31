@@ -73,6 +73,23 @@ Question de bureau d'études : quelles pièces de l'avant travaillent en premier
 - **Pièces les plus chargées** : la traverse de pare-chocs et les absorbeurs (en rouge), qui travaillent en premier, comme prévu par leur rôle.
 - **Ralentissement** : la voiture A, plus légère, ralentit plus vite que B.
 
+## 5 bis. Essai de la version 2 : deux berlines électriques (0 à 10 ms)
+
+| t = 0 ms | t = 5 ms | t = 10 ms |
+|---|---|---|
+| ![](Images/crash_v2_berlines_t0ms.png) | ![](Images/crash_v2_berlines_t5ms.png) | ![](Images/crash_v2_berlines_t10ms.png) |
+
+| Grandeur calculée par COMSOL | À 10 ms |
+|---|---:|
+| Vitesse de la voiture A | 47,4 km/h (50 au départ) |
+| Vitesse de la voiture B | 48,1 km/h (50 au départ) |
+| Rapprochement des deux caisses | 271 mm, dont 20 mm de jeu initial |
+
+**Lecture.**
+- **En rouge** : les pièces avant plastifient (taux de chargement ≥ 1). C'est là que l'énergie du choc est absorbée.
+- **En bleu foncé** : les zones peu chargées.
+- **Limite** : les habitacles n'avaient pas encore de loi de matériau dans cet essai, donc leurs couleurs ne sont pas fiables. Ce défaut est corrigé dans le calcul de 0 à 100 ms en cours.
+
 ## 6. Vérification à la main
 
 Données : m_A = 1 500 kg, m_B = 1 700 kg, v_A = +13,89 m/s, v_B = −13,89 m/s.
@@ -105,5 +122,5 @@ Presque toute l'énergie, 99,6 %, doit être absorbée par la déformation des d
 | Fichier | Contenu |
 |---|---|
 | `Animations/` | Animations GIF et MP4 des versions 1 et 2 (images COMSOL assemblées) |
-| `Images/` | Demi-modèle et conditions aux limites, maillage, instants 0 / 5 / 10 ms |
+| `Images/` | Demi-modèle et conditions aux limites, maillage, instants 0 / 5 / 10 ms des versions 1 et 2 |
 | `COMSOL_Models/` | Modèle de la version 1 (maillage grossier) |
