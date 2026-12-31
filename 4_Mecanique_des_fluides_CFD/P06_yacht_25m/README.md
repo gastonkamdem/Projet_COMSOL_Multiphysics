@@ -65,11 +65,7 @@ L'étude enchaîne quatre modèles, tous fournis dans [comsol](comsol) :
 
 Le poids et les forces d'inertie (accélérations calculées par le modèle dynamique) s'appliquent sur toute la structure.
 
-### Pressions réellement appliquées
-| Eau, croisière 25 nœuds | Eau, dans la houle |
-|---|---|
-| ![](images/press_1_eau_croisiere.png) | ![](images/press_2_eau_houle.png) |
-
+### Pressions issues des calculs CFD
 | CFD eau : écoulement autour de la carène | CFD air : vent sur la superstructure |
 |---|---|
 | ![](images/cfd_1_ecoulement_carene_25nd.png) | ![](images/cfd_2_vent_superstructure.png) |
@@ -87,50 +83,14 @@ Le poids et les forces d'inertie (accélérations calculées par le modèle dyna
 
 Couplage **à sens unique** : CFD → dynamique → structure. La structure ne vibre pas dans le calcul (pas de dynamique propre de la coque) et le mouvement ne modifie pas l'écoulement.
 
-### Équations du mouvement du bateau (modèle dynamique)
-**Variables**
-
-| Variable | Description | Valeur (maquette 1:50) |
-|---|---|---|
-| $X$, $Y$, $\psi$ | position et cap | calculés |
-| $U$, $r$ | vitesse d'avance, vitesse de rotation en lacet | calculés |
-| $z$, $\theta$, $\varphi$ | pilonnement, tangage, roulis | calculés |
-| $m$ | masse du bateau (égale au déplacement calculé par COMSOL) | 0,966 kg |
-| $a_{11}$ | masse d'eau ajoutée en avance | $0{,}05\,m$ (estimée) |
-| $T$ | poussée des hélices, régulée pour suivre la vitesse de consigne | limitée par $P_{max} = 2{,}567$ W |
-| $R(U)$ | résistance de l'eau, interpolée sur les 4 vitesses calculées | **CFD eau COMSOL** |
-| $X_w$ | traînée du vent, $\tfrac12 \rho_a\, C_dA\, V_{app}\lvert V_{app}\rvert$ | $C_dA = 3{,}615\times10^{-3}$ m² (**CFD air COMSOL**) |
-| $V_{app}$ | vent apparent = vitesse + vent vrai de face | |
-| $T_N$, $K_N$ | constante de temps et gain de giration (Nomoto) | 1,5 et 1,2 (estimés) |
-| $L_{wl}$ | longueur à la flottaison | 487 mm |
-| $\delta$ | angle de safran : 10° de 30,5 à 41 s | imposé |
-| $m_{ii}$ | masse ou inertie, eau ajoutée comprise | estimées |
-| $c_{33}$, $c_{44}$, $c_{55}$ | raideurs hydrostatiques $\rho g A_w$, $\rho g V\,GM_t$, $\rho g V\,GM_l$ | $A_w$, $V$ calculés ; $GM_t = 20{,}2$ mm, $GM_l = 789$ mm |
-| $b_{ii}$ | amortissements, $2\zeta\sqrt{c\,m}$ | $\zeta$ = 0,25 (pilonnement, tangage), 0,08 (roulis), estimés |
-| $F_3$, $M_5$, $M_4$ | force et moments de la houle (pression de la vague non perturbée intégrée sur la flottaison) | houle 10 mm, longueur 500 mm |
-| $M_t$ | moment de gîte en virage, $-m\,U\,r\,(KG - T/2)$ | $KG$ = 46 mm, $T$ = 30 mm |
-
-**Équations résolues par COMSOL**
-
-| Mouvement | Équation | Ce qu'elle traduit |
-|---|---|---|
-| Trajectoire | $\dot X = U\cos\psi \qquad \dot Y = U\sin\psi \qquad \dot\psi = r$ | le bateau avance selon son cap |
-| Avance | $(m + a_{11})\,\dot U = T - R(U) - X_w$ | la poussée accélère le bateau, l'eau et le vent le freinent |
-| Virage (Nomoto) | $T_N \dfrac{L_{wl}}{U}\,\dot r + r = K_N \dfrac{U}{L_{wl}}\,\delta$ | le safran fait tourner le bateau d'autant plus vite qu'il va vite |
-| Pilonnement | $m_{33}\ddot z + b_{33}\dot z + c_{33} z = F_3(t)$ | oscillateur : la vague soulève, l'eau rappelle |
-| Tangage | $m_{55}\ddot\theta + b_{55}\dot\theta + c_{55}\theta = M_5(t)$ | idem en rotation avant-arrière |
-| Roulis | $m_{44}\ddot\varphi + b_{44}\dot\varphi + c_{44}\varphi = M_4(t) + M_t$ | la vague et la force centrifuge du virage font gîter, la stabilité ($GM_t$) redresse |
-
-Où trouver ces équations dans [P06_yacht_dynamique.mph](comsol/P06_yacht_dynamique.mph) : *Composant › EDO et EAD globales › Équations globales 1* (une ligne par mouvement), coefficients dans *Définitions globales › Paramètres* et *Définitions globales › Variables*.
+Les équations du mouvement résolues par le modèle dynamique sont détaillées dans [docs/equations_mouvement.md](docs/equations_mouvement.md).
 
 ## 4. Résultats sur la conception initiale
 ![Zone critique](images/res_3_zone_critique.png)
 
 *Figure 2 – Les contraintes se concentrent aux pieds des montants du hard-top.*
 
-| Vue 3/4 | Sous la carène |
-|---|---|
-| ![](images/res_1_vonmises_vue_3-4.png) | ![](images/res_2_vonmises_dessous.png) |
+![Sous la carène](images/res_2_vonmises_dessous.png)
 
 | Zone (bateau réel) | Contrainte |
 |---|---|
@@ -148,10 +108,6 @@ Où trouver ces équations dans [P06_yacht_dynamique.mph](comsol/P06_yacht_dynam
 | Soulèvement du hard-top | 1,1 kN | 3,6 kN | 7,5 kN |
 | σ max aux pieds de montants (optimisé) | 61,8 MPa | 62,0 MPa | 62,4 MPa |
 
-| Vent 0 nd | Vent 20 nd | Vent 40 nd |
-|---|---|---|
-| ![](images/vent_pression_0nd.png) | ![](images/vent_pression_20nd.png) | ![](images/vent_pression_40nd.png) |
-
 **Lecture** : même à 40 nœuds de vent de face, le vent ajoute moins de 1 % à la contrainte des montants. Ce sont la houle et l'inertie qui dimensionnent. Le soulèvement du hard-top (7,5 kN) reste à reprendre par la fixation de ses montants.
 
 | Safran 5°, 10°, 15° à 25 nd | Roulis en virage |
@@ -163,10 +119,6 @@ Où trouver ces équations dans [P06_yacht_dynamique.mph](comsol/P06_yacht_dynam
 | 5° | 257 m | 6,9° |
 | 10° | 129 m | 13,7° |
 | 15° | 86 m | 20,6° |
-
-| Vitesse 15, 20, 25 nd (safran 10°) | Trajectoire | Roulis |
-|---|---|---|
-| ![](images/dyn_3_vitesse.png) | ![](images/dyn_4_trajectoire_vitesse.png) | ![](images/dyn_5_roulis_vitesse.png) |
 
 **Lecture** : la gîte croît avec la vitesse (4,3° à 15 nd, 13,7° à 25 nd) et avec l'angle de safran. Au-delà de 15° de safran à 25 nœuds, la gîte dépasse 20° : le virage serré à pleine vitesse est le cas de navigation le plus sévère pour l'équipage et l'aménagement.
 
@@ -190,10 +142,6 @@ La seule modification porte sur l'**épaisseur de paroi des 4 montants inox**, d
 
 - **À l'arrêt et en croisière**, la contrainte passe d'environ 120 à 55 MPa.
 - **Dans la houle (42 à 56 s)**, elle oscille à chaque vague. Le pic baisse de plus de moitié, ce qui allonge fortement la durée de vie en fatigue des soudures.
-
-![Déplacement](images/res_4_deplacement.png)
-
-*Figure 4 – Déformée de la structure optimisée (amplifiée) : le hard-top bascule légèrement vers l'arrière sous l'inertie et le vent.*
 
 ## 6. Reproduire l'étude dans COMSOL
 Ouvrir [P06_yacht_structure_sans_solution.mph](comsol/P06_yacht_structure_sans_solution.mph). Les fichiers de données de [data](data) doivent être placés dans un dossier `donnees` à côté du modèle (ou rechargés depuis chaque nœud *Interpolation*).
@@ -254,5 +202,3 @@ Les expressions `p_hs`, `p_cfd`, `q_w` sont dans *Composant › Définitions ›
 - **Solution retenue** : paroi des montants portée de 0,6 à 1,0 mm. Le pic passe de 136 à 62 MPa et le coefficient de sécurité de 1,25 à 2,7, sans dégrader la superstructure.
 - **Vent** : effet faible sur les contraintes, mais un soulèvement du hard-top à reprendre par les fixations.
 - **Safran** : au-delà de 10° à 25 nœuds, la gîte dépasse 13° ; limiter l'angle de barre à pleine vitesse.
-
-*Les fichiers de la version précédente (`P06v2_*`, dossier [results](results)) sont conservés pour l'historique.*
