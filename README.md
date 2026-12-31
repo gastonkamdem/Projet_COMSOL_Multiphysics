@@ -24,7 +24,7 @@ Les valeurs affichées sont toutes issues des calculs COMSOL. Lorsqu'une hypoth�
 
 | Étude | Problème traité | Compétences mobilisées |
 |---|---|---|
-| [Clé M8](1_Statique_et_assemblages/cle_M8_flexion) | Une clé plate se déforme quand l'opérateur force sur l'écrou. | Validation d'une pièce, choix du matériau |
+| [Clé M8](1_Statique_et_assemblages/cle_M8_flexion) | Une clé mixte M8 se déforme quand l'opérateur force sur l'écrou. | Validation d'une pièce, choix du matériau |
 | [Chape en U](1_Statique_et_assemblages/Bracket_Optimization) | Les contraintes se concentrent autour des alésages d'une chape en U. *Étude en cours de reprise.* | Concentration de contrainte, renfort local |
 | [E01 : console de tuyauterie](1_Statique_et_assemblages/E01_console_tuyauterie) | Une console murale plie sous le poids d'un tuyau. | Concentration de contrainte, comparaison de deux renforts |
 | [E02 : bride boulonnée](1_Statique_et_assemblages/E02_bride_etancheite) | Une bride fuit alors que ses vis sont serrées. | Précharge de vis, rotation de bride, étanchéité |

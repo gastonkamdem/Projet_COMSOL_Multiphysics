@@ -12,7 +12,7 @@ Un lanceur en acier inoxydable a des parois de quelques millimètres pour 9 m de
 - la **colonne d'ergols**, qui pèse de plus en plus lourd à mesure que l'accélération augmente, alors que sa hauteur diminue ;
 - la **compression** due à la poussée, qui augmente quand la fusée s'allège.
 
-**Question de bureau d'études :** où se trouve la paroi la plus chargée, à quel moment du vol, et que se passe-t-il à l'allumage, quand la poussée monte alors que le lanceur est encore retenu ?
+> **Question technique** : où se trouve la paroi la plus chargée, à quel moment du vol, et que se passe-t-il à l'allumage, quand la poussée monte alors que le lanceur est encore retenu ?
 
 ## 2. Données et hypothèses
 

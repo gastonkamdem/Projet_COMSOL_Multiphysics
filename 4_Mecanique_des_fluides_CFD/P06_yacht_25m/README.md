@@ -1,4 +1,4 @@
-# P06 : yacht de 25 m en navigation (vent, vitesse, safran, contraintes)
+# P06 : yacht de 25 m dont les pieds de montants fissurent en navigation
 
 ![Animation de navigation](animation/P06_yacht_navigation_COMSOL.gif)
 
@@ -10,10 +10,10 @@
 - **Répartition non uniforme** : les efforts du hard-top descendent par les 4 montants et se concentrent à leurs pieds, puis s'étalent dans le flybridge. Dans la houle (42 à 56 s), les pics montent à chaque vague.
 - La valeur exacte du pic se lit dans le titre : il est trop localisé pour apparaître en rouge franc à cette résolution.
 
-## 1. Problème industriel
+## 1. Le problème
 Un yacht à moteur de 25 m porte un flybridge (pont supérieur) en porte-à-faux, coiffé d'un hard-top posé sur 4 montants en inox. En service, les fissures du gelcoat et les infiltrations apparaissent aux pieds de ces montants. Cela coûte un passage au chantier puis, à terme, une réparation de structure.
 
-> **Question** : où se concentrent les contraintes pendant une vraie navigation (accélération, virage, houle, vent), quelle marge reste-t-il sur le bateau réel, et quelle modification simple la rétablit ?
+> **Question technique** : où se concentrent les contraintes pendant une vraie navigation (accélération, virage, houle, vent), quelle marge reste-t-il sur le bateau réel, et quelle modification simple la rétablit ?
 
 ## 2. Données et hypothèses
 | Donnée | Maquette 1:50 | Bateau réel |

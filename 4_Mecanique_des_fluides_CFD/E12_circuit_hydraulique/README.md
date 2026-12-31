@@ -1,13 +1,13 @@
-# E12 : une presse dont l'huile chauffe et perd de la pression
+# E12 : presse hydraulique dont l'huile chauffe et perd de la pression
 
-## 1. Problématique industrielle
+## 1. Le problème
 Sur une presse hydraulique, l'huile dépasse 70 °C en quelques heures et le vérin ne reçoit pas toute la pression de la pompe. La ligne de pression est en tube Ø 16, avec des coudes percés à angle vif.
 
 > **Question technique** : où passe la pression perdue, pourquoi l'huile chauffe-t-elle, et quelle ligne choisir **au même débit** ?
 
 **Objectif** : diviser la perte de charge de la ligne et la chaleur produite, sans changer la pompe ni le débit.
 
-## 2. Données d'entrée et hypothèses
+## 2. Données et hypothèses
 | Donnée | Valeur |
 |---|---|
 | Huile | ISO VG 46 à 60 °C : ρ = 860 kg/m³, μ = 0,017 Pa·s, c_p = 1 900 J/(kg·K) |
@@ -96,7 +96,7 @@ Au démarrage (calcul temporel), la pression d'entrée culmine à 2,5 bar sur le
   - ne redimensionner le refroidisseur qu'après avoir réduit les pertes ;
   - vérifier la pression nominale du tube Ø 25.
 
-## Annexe : refaire l'étude dans COMSOL
+## Annexe : refaire l'étude dans COMSOL, clic par clic
 1. Assistant de modèle › 3D › **Écoulement turbulent, k-ε** › Stationnaire.
 2. Géométrie : demi-tube droit, coude, puis droit.
 3. Matériau : huile (masse volumique, viscosité dynamique).

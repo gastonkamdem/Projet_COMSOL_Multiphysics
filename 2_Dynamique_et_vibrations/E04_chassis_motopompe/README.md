@@ -1,6 +1,6 @@
-# E04 : une motopompe fait vibrer son châssis
+# E04 : châssis de motopompe qui vibre en service
 
-## 1. Problématique industrielle
+## 1. Le problème
 Une motopompe neuve de 30 kW est posée sur un châssis mécanosoudé. Le bureau d'études a renforcé le châssis par **deux traverses, placées sous la pompe**. À la mise en service, le châssis vibre et les roulements du moteur s'usent vite. La vitesse de 1 620 tr/min est imposée par le point de fonctionnement de la pompe : on ne peut pas la changer.
 
 **Enjeu** : une vibration en zone C de la norme ISO 10816-3 interdit le fonctionnement continu ; les roulements, l'accouplement et la garniture de la pompe s'usent prématurément.
@@ -9,7 +9,7 @@ Une motopompe neuve de 30 kW est posée sur un châssis mécanosoudé. Le bureau
 
 **Objectif** : premier mode du châssis au moins 20 % au-dessus de la fréquence de service (27 Hz), et vibration en zone A.
 
-## 2. Données d'entrée et hypothèses
+## 2. Données et hypothèses
 | Donnée | Valeur |
 |---|---|
 | Châssis | 1 600 × 700 mm, tôle de dessus de 10 mm, 2 longerons de 160 mm (âmes 8 mm, semelles 10 mm), 4 pattes d'ancrage |

@@ -1,6 +1,6 @@
-# E15b : une aube qui frotte son carter
+# E15 bis : aubes qui frottent contre leur carter
 
-## 1. Problématique industrielle
+## 1. Le problème
 Au passage de la vitesse critique, le disque d'une turbomachine décrit une orbite plus grande que le jeu (étude [E15](../E15_rotor_vitesse_critique)) : les têtes d'aubes viennent frotter l'alésage du carter, à pleine vitesse. Chaque démarrage répète ce choc.
 
 **Enjeu** : un frottement aube / carter peut écraser la tête d'aube, amorcer une fissure en pied d'aube et arracher une aube : c'est un incident majeur en turbomachine.
@@ -9,7 +9,7 @@ Au passage de la vitesse critique, le disque d'une turbomachine décrit une orbi
 
 **Critère** : contrainte de von Mises dans les aubes inférieure à la limite d'élasticité du titane (880 MPa).
 
-## 2. Données d'entrée et hypothèses
+## 2. Données et hypothèses
 | Donnée | Valeur |
 |---|---|
 | Roue | moyeu + 6 aubes en Ti-6Al-4V (Re = 880 MPa) |

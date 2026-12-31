@@ -1,16 +1,13 @@
-# Note de calcul – Peau de fuselage autour des hublots (fatigue)
+# P05 : peau de fuselage qui fissure en fatigue autour des hublots
 
-## 1. Problématique industrielle
-Justifier la tenue en fatigue de la peau d'un avion de ligne monocouloir autour des hublots.
-À chaque vol, la cabine est pressurisée puis dépressurisée et le fuselage plie sous le poids de l'avion.
-La note localise la zone où naît la fissure, estime la durée de vie et valide une modification du cadre de hublot.
-Objectif de conception : **60 000 vols sans fissure**.
+## 1. Le problème
+À chaque vol, la cabine d'un avion de ligne monocouloir est pressurisée puis dépressurisée, et le fuselage plie sous le poids de l'avion. Ces cycles répétés font naître des fissures de fatigue dans la peau, autour des hublots. L'étude localise la zone où la fissure s'amorce, estime la durée de vie et valide une modification du cadre de hublot.
 
-> **Question technique** : Où la fissure de fatigue naît-elle autour des hublots, et quelle modification du cadre de hublot permet d'atteindre 60 000 vols ?
+> **Question technique** : où la fissure de fatigue naît-elle autour des hublots, et quelle modification du cadre de hublot permet d'atteindre 60 000 vols ?
 
 **Objectif** : 60 000 vols sans fissure, avec les mêmes charges de pressurisation et de flexion.
 
-## 2. Données d'entrée et hypothèses
+## 2. Données et hypothèses
 - **Structure** : peau en aluminium 2024-T3 de 1,6 mm, cadres tous les 533 mm, lisses, cadre de renfort autour de chaque hublot.
 - **Vitre** : acrylique étiré de 8 mm, posée sur un joint en élastomère ; elle ne porte pas la peau.
 - **Charges de vol** (voir le profil de vol ci-dessous) : pression cabine 0,59 bar, flexion et effort tranchant du fuselage en vol stabilisé.
@@ -92,7 +89,7 @@ sans changer la peau, la vitre ni la taille du hublot.
 - Avec des coins arrondis et un bord de cadre effilé, la contrainte maximale baisse de 30 % et la durée de vie atteint **environ 179 000 vols**.
 - C'est la leçon du de Havilland Comet (1954) : un hublot se dessine avec de grands rayons et des renforts progressifs.
 
-## Annexe – Refaire l'étude dans COMSOL
+## Annexe : refaire l'étude dans COMSOL, clic par clic
 1. Assistant de modèle › 3D › **Coque** › Stationnaire ; unité mm.
 2. Paramètres et variables › Charger depuis un fichier : [parametres.txt](comsol/parametres.txt), [variables.txt](comsol/variables.txt).
 3. Géométrie comme sur l'image : demi-cylindre de peau, hublots (rectangles à coins `rc`), rebord, joint et vitre, cadres et lisses.

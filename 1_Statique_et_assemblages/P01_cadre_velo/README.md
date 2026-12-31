@@ -1,16 +1,13 @@
-# Note de calcul – Cadre de vélo en aluminium (statique linéaire)
+# P01 : cadre de vélo en aluminium fissuré au nœud de selle
 
-## 1. Problématique industrielle
-Des cadres de vélo de ville en aluminium reviennent en garantie, fissurés au **nœud de selle**,
-là où les haubans arrière rejoignent le tube de selle.
-La note suit le chemin des efforts du cycliste dans tout le cadre, localise la zone critique,
-puis compare quatre corrections pour retenir la plus efficace, sans changer les tubes achetés en série.
+## 1. Le problème
+Des cadres de vélo de ville en aluminium reviennent en garantie, fissurés au **nœud de selle**, là où les haubans arrière rejoignent le tube de selle. L'étude suit le chemin des efforts du cycliste dans tout le cadre, localise la zone critique, puis compare quatre corrections.
 
-> **Question technique** : Pourquoi le cadre se fissure-t-il au nœud de selle, et quelle correction le rend conforme sans changer les tubes achetés en série ?
+> **Question technique** : pourquoi le cadre se fissure-t-il au nœud de selle, et quelle correction le rend conforme sans changer les tubes, achetés en série ?
 
 **Objectif** : von Mises sous Re = 276 MPa au nœud de selle, avec le moins de masse ajoutée possible.
 
-## 2. Données d'entrée et hypothèses
+## 2. Données et hypothèses
 - **Cycliste assis qui pédale** : 1 200 N sur la selle, 400 N sur le guidon, 600 N sur la pédale (norme vélo EN ISO 4210).
 - **Tige de selle** : la selle est 190 mm au-dessus et 57 mm en arrière du haut du tube de selle ; elle fait levier.
 - **Tension de chaîne** : elle équilibre l'effort de pédale (manivelle 170 mm, plateau de rayon 95 mm).
@@ -89,7 +86,7 @@ de 2,5 mm sur 85 mm au nœud de selle. Mêmes tubes, même géométrie général
 - La seule correction conforme est **haubans recentrés + manchon**, pour **45 g** : c'est aussi la plus légère.
 - Le chemin des efforts (selle → nœud de selle → haubans et bases → axe arrière) est retrouvé par l'équilibre du cadre.
 
-## Annexe – Refaire l'étude dans COMSOL
+## Annexe : refaire l'étude dans COMSOL, clic par clic
 1. Assistant de modèle › 3D › **Mécanique du solide** › Stationnaire ; unité mm.
 2. Paramètres › Charger depuis un fichier : [parametres.txt](comsol/parametres.txt).
 3. Géométrie : chaque tube = deux **Cylindres** (extérieur, intérieur) ; Union des extérieurs, Union des intérieurs, **Différence**.

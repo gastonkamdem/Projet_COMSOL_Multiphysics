@@ -1,6 +1,6 @@
-# E15 : un rotor qui frôle sa vitesse critique
+# E15 : rotor qui frôle sa vitesse critique
 
-## 1. Problématique industrielle
+## 1. Le problème
 Une petite turbomachine (compresseur, ventilateur, turbine) monte à 8 600 tr/min en passant par toutes les vitesses. Aucun rotor n'est parfaitement équilibré : un léger **balourd** fait décrire au disque une petite orbite. Or la roue tourne à 0,5 mm de son carter.
 
 **Enjeu** : la vitesse critique est le premier risque des machines tournantes (énergie, aéronautique, pompes, turbocompresseurs ; recommandations API 684). Si elle est trop proche du service, la roue touche le carter à chaque démarrage.
@@ -9,7 +9,7 @@ Une petite turbomachine (compresseur, ventilateur, turbine) monte à 8 600 tr/mi
 
 **Objectif** : vitesse critique au moins 15 % au-dessus du service, et orbite inférieure au jeu de 0,5 mm sur toute la plage de vitesse.
 
-## 2. Données d'entrée et hypothèses
+## 2. Données et hypothèses
 | Donnée | Valeur |
 |---|---|
 | Rotor | arbre acier Ø 20 mm, disque de 2,77 kg, 2 paliers UCP204 |

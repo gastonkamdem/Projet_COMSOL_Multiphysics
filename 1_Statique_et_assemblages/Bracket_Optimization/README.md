@@ -6,7 +6,7 @@
 
 ## 1. Le problème
 
-Une chape en U transmet un effort par deux oreilles percées et un pont arrière. Les alésages et les changements de section concentrent la contrainte. La question est : **où la pièce est-elle la plus sollicitée, et un renfort local des oreilles fait-il baisser la contrainte sans trop alourdir la pièce ?**
+Une chape en U transmet un effort par deux oreilles percées et un pont arrière. Les alésages et les changements de section concentrent la contrainte. > **Question technique** : où la pièce est-elle la plus sollicitée, et un renfort local des oreilles fait-il baisser la contrainte sans trop alourdir la pièce ?
 
 ## 2. Données et hypothèses
 

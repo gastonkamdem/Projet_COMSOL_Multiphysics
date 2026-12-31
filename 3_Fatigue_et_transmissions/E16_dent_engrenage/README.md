@@ -1,13 +1,13 @@
-# E16 : un pignon de réducteur qui perd ses dents
+# E16 : pignon de réducteur qui perd ses dents
 
-## 1. Problématique industrielle
+## 1. Le problème
 Le pignon d'un réducteur de convoyeur perd une dent après quelques mois. La cassure part toujours du pied de la dent. Le réducteur ne peut pas changer : même entraxe, mêmes arbres, même couple.
 
 > **Question technique** : pourquoi la dent casse-t-elle au pied, et quelle denture tient dans le même réducteur ?
 
 **Objectif** : une contrainte de pied de dent sous l'admissible en fatigue, avec un coefficient de sécurité de 1,5, sans changer l'entraxe.
 
-## 2. Données d'entrée et hypothèses
+## 2. Données et hypothèses
 | Donnée | Valeur |
 |---|---|
 | Engrenage | denture droite, module 3, pignon de 20 dents, roue de 40 dents, largeur 30 mm, entraxe 90,1 mm |
@@ -92,7 +92,7 @@ La contrainte reste sous l'admissible pendant tout le passage de la dent.
   - vérifier aussi la pression de contact (pitting, ISO 6336-2), qui n'est pas traitée ici ;
   - le grenaillage reste un complément, pas une solution à lui seul.
 
-## Annexe : refaire l'étude dans COMSOL
+## Annexe : refaire l'étude dans COMSOL, clic par clic
 1. Assistant de modèle › **2D** › Mécanique du solide (déformations planes) › Stationnaire.
 2. Géométrie : Polygones importés depuis [geometrie](geometrie), roue placée à l'entraxe, puis Constituer un assemblage.
 3. Conditions aux limites comme dans le tableau du § 3.

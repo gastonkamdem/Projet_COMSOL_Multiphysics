@@ -1,13 +1,13 @@
-# E03 : un réservoir qui reste gonflé après son épreuve
+# E03 : fond de réservoir déformé après l'épreuve hydraulique
 
-## 1. Problématique industrielle
+## 1. Le problème
 Un réservoir d'eau passe son épreuve hydraulique sans fuite, mais ses fonds restent gonflés après : l'acier s'est déformé de façon permanente. L'inspecteur refuse l'appareil.
 
 > **Question technique** : pourquoi le fond garde-t-il une déformation permanente, et quel fond choisir **à même épaisseur** ?
 
 **Objectif** : aucune déformation plastique à l'épreuve de 14,3 bar, sans épaissir la tôle.
 
-## 2. Données d'entrée et hypothèses
+## 2. Données et hypothèses
 | Donnée | Valeur |
 |---|---|
 | Virole | Ø 1 000 mm, épaisseur 6 mm |
@@ -93,7 +93,7 @@ Seul le fond elliptique reste élastique à l'épreuve, pour la même masse que 
 
 La cuve complète avec piquages et berceaux est traitée dans [E03 bis](../E03b_cuve_3D).
 
-## Annexe : refaire l'étude dans COMSOL
+## Annexe : refaire l'étude dans COMSOL, clic par clic
 1. Assistant de modèle › **2D axisymétrique** › Mécanique du solide › Stationnaire.
 2. Géométrie : coupe de la paroi (virole + fond).
 3. Matériau acier, puis Mécanique du solide › Matériau élastique linéaire › clic droit › **Plasticité** (écrouissage isotrope).

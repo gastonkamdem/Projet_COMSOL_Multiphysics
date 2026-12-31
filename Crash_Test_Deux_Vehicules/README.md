@@ -4,8 +4,7 @@
 
 *Calcul COMSOL de 0 à 10 ms : les deux berlines entières (demi-modèle reconstitué par symétrie). En haut, le taux de chargement σVM/σy (1 = la pièce plastifie). En bas, la vitesse de chaque véhicule et l'écrasement des avants. [Vidéo MP4](Animations/Crash_deux_vehicules_deformables_0-10ms_COMSOL.mp4).*
 
-## 1. Objet de l'étude
-
+## 1. Le problème
 Lors d'un choc frontal, la structure avant (traverse de pare-chocs, absorbeurs, longerons) doit dissiper l'énergie cinétique par déformation plastique, avant que l'effort n'atteigne l'habitacle.
 
 L'étude simule le choc frontal, à 100 % de recouvrement, de deux berlines de masses différentes roulant chacune à 50 km/h. Elle a trois objectifs :

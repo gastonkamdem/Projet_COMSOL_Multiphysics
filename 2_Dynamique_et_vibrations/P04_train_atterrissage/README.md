@@ -1,13 +1,13 @@
-# P04 : train principal complet, essai de chute
+# P04 : train d'atterrissage principal, essai de chute
 
-## 1. Problématique industrielle
+## 1. Le problème
 Un avion d'affaires (4 t par jambe de train principal) touche la piste à 3,05 m/s, cas limite des règlements CS-25. L'amortisseur oléopneumatique d'origine a un diaphragme percé d'un trou de 28 mm : l'huile passe trop facilement, l'amortisseur **talonne** (arrive en butée) et l'effort au sol monte à **2,68 fois le poids**.
 
 **Enjeu** : ce pic d'effort traverse toute la jambe (tige, fût, contrefiches, tourillon) jusqu'à la voilure. Une jambe qui plastifie à l'atterrissage doit être déposée et l'avion immobilisé.
 
 > **Question technique** : quelles pièces du train dépassent leur limite d'élasticité pendant l'essai de chute, et comment les ramener dans le domaine élastique **sans changer la jambe, l'avion ni la vitesse d'impact** ?
 
-## 2. Données d'entrée et hypothèses
+## 2. Données et hypothèses
 | Donnée | Valeur | Statut |
 |---|---|---|
 | Masse reprise par la jambe | 4 000 kg | hypothèse (avion de 9 t) |

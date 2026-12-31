@@ -1,10 +1,13 @@
-# Note de calcul – Clé mixte M8 en flexion (statique linéaire)
+# Clé mixte M8 : tenue en flexion sous l'effort de serrage
 
-## 1. Objet
-Justifier la tenue d'une clé mixte M8 sous l'effort de serrage d'un opérateur,
-choisir le matériau et proposer des solutions de dimensionnement.
+## 1. Le problème
+Un opérateur qui force sur une clé mixte M8 la fait travailler en flexion : si la contrainte dépasse la limite élastique de l'acier, la clé se tord de façon permanente.
 
-## 2. Données d'entrée et hypothèses
+> **Question technique** : la clé tient-elle l'effort de serrage d'un opérateur avec une marge suffisante, et quel matériau choisir ?
+
+**Objectif** : une contrainte de von Mises au plus égale à la moitié de la limite élastique (coefficient de sécurité de 2).
+
+## 2. Données et hypothèses
 - **Chargement** : effort de 150 N appliqué en bout de clé, bras de levier de 120 mm jusqu'à la section étudiée.
 - **Conditions aux limites** : tête côté fourche encastrée sur l'écrou.
 - **Matériau de référence** : acier de construction « Structural steel » (bibliothèque COMSOL),

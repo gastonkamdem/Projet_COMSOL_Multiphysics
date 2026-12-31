@@ -1,13 +1,13 @@
-# E03 bis : une cuve sous pression qui ne passe pas son épreuve
+# E03 bis : cuve sous pression qui échoue à son épreuve hydraulique
 
-## 1. Problématique industrielle
+## 1. Le problème
 Une cuve horizontale en tôle mince porte un trou d'homme, plusieurs piquages et repose sur deux berceaux, tous soudés directement sur la tôle. Elle doit passer l'épreuve hydraulique à 14,3 bar devant un inspecteur.
 
 > **Question technique** : où la tôle est-elle la plus sollicitée, et comment rendre la cuve conforme **sans épaissir toute la tôle** ?
 
 **Objectif** : von Mises sous Re = 265 MPa partout à l'épreuve, avec des renforts locaux uniquement.
 
-## 2. Données d'entrée et hypothèses
+## 2. Données et hypothèses
 | Donnée | Valeur |
 |---|---|
 | Virole | Ø 1 000 × 6 mm, longueur 3 000 mm, fonds elliptiques 2:1 de 6 mm |
@@ -95,7 +95,7 @@ Toutes les zones repassent sous Re, et aucune zone ne monte avec la solution.
   - contrôler les soudures des piquages par ressuage ;
   - relever la déformée pendant l'épreuve.
 
-## Annexe : refaire l'étude dans COMSOL
+## Annexe : refaire l'étude dans COMSOL, clic par clic
 1. Assistant de modèle › 3D › **Coque** › Stationnaire.
 2. Définitions globales › Paramètres : importer [parametres.txt](comsol/parametres.txt). Définitions › Variables : importer [variables.txt](comsol/variables.txt).
 3. Géométrie : surfaces moyennes de la virole, des fonds, des cols, des brides et des berceaux.

@@ -1,13 +1,13 @@
-# E01 : une console murale qui plie sous un tuyau
+# E01 : console murale qui plie sous le poids d'un tuyau
 
-## 1. Problématique industrielle
+## 1. Le problème
 Dans une chaufferie, une conduite d'eau DN200 repose tous les 5 m sur des consoles murales en acier. Après la mise en eau, l'aile des consoles s'affaisse et ne revient plus : l'acier a plastifié.
 
 > **Question technique** : pourquoi la console se déforme-t-elle définitivement, et comment la renforcer sans gêner le tuyau ni les chevilles ?
 
 **Objectif** : obtenir un coefficient de sécurité d'au moins 1,5 sur la limite élastique, avec le moins de matière possible.
 
-## 2. Données d'entrée et hypothèses
+## 2. Données et hypothèses
 | Donnée | Valeur |
 |---|---|
 | Tuyau DN200 plein d'eau | 75 kg/m, consoles tous les 5 m, soit **F = 3 677 N** par console |
@@ -80,7 +80,7 @@ La RDM sous-estime l'angle initial de 13 %, car elle ne voit pas la concentratio
   - ébavurer et chanfreiner le trou d'étrier, ou l'éloigner de 20 mm du mur, pour remonter sa marge au-delà de 1,5 ;
   - vérifier l'arrachement des chevilles dans le béton et la dilatation thermique du tuyau.
 
-## Annexe : refaire l'étude dans COMSOL
+## Annexe : refaire l'étude dans COMSOL, clic par clic
 1. Assistant de modèle › 3D › **Mécanique du solide** › Stationnaire.
 2. Géométrie : profil en L dans un plan de travail, congé, Extrusion, perçages, puis partition de la bande de charge.
 3. Matériaux › Acier de construction.

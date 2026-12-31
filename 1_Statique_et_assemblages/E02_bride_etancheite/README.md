@@ -1,13 +1,13 @@
-# E02 : une bride qui fuit alors que les vis sont serrées
+# E02 : bride boulonnée qui fuit malgré des vis serrées
 
-## 1. Problématique industrielle
+## 1. Le problème
 Une bride de tuyauterie DN100 PN16 fuit pendant l'épreuve hydraulique à 24 bar, alors que ses 8 vis M16 ont été serrées au couple prescrit. Resserrer plus fort risque de casser une vis sans traiter la cause.
 
 > **Question technique** : pourquoi la bride fuit-elle, et comment la rendre étanche **avec les mêmes vis et le même couple** ?
 
 **Objectif** : le joint doit garder une pression de contact d'au moins 15 MPa sur toute sa largeur à 24 bar. C'est le seuil d'étanchéité en service, valeur typique de l'EN 13555.
 
-## 2. Données d'entrée et hypothèses
+## 2. Données et hypothèses
 | Donnée | Valeur |
 |---|---|
 | Assemblage | bride DN100 PN16, 8 vis M16 classe 8.8 (Re = 640 MPa) |
@@ -101,7 +101,7 @@ Le joint reste au-dessus de 15 MPa partout, jusqu'à 40 bar et au-delà. La vis 
   - serrer en croix en 3 passes, en contrôlant l'effort de vis plutôt que le couple (clé hydraulique ou rondelles indicatrices) ;
   - resserrer après la première montée en température.
 
-## Annexe : refaire l'étude dans COMSOL
+## Annexe : refaire l'étude dans COMSOL, clic par clic
 1. Assistant de modèle › 3D › **Mécanique du solide** › Stationnaire.
 2. Géométrie : profil de bride en révolution sur un secteur, joint, vis et écrou, puis Constituer un assemblage.
 3. Matériaux : acier pour la bride, le tube et la vis ; matériau souple pour le joint.

@@ -1,15 +1,14 @@
-# Note de calcul – Semelle de fer à repasser chauffée par effet Joule
+# P03 : semelle de fer à repasser qui chauffe mal
 
-## 1. Problématique industrielle
+## 1. Le problème
 Un fer à repasser neuf **roussit le linge** par endroits et sa **pointe reste trop froide** pour repasser les cols.
-La note identifie la cause par une simulation électrothermique de la semelle, puis valide une nouvelle conception
-**sans changer la puissance de 2 000 W ni la consigne du thermostat**, imposées par la certification.
+La puissance de 2 000 W et la consigne du thermostat sont imposées par la certification : seule la semelle peut être modifiée.
 
-> **Question technique** : Pourquoi la semelle a-t-elle des points trop chauds et une pointe trop froide, et comment uniformiser sa température à puissance et consigne identiques ?
+> **Question technique** : pourquoi la semelle a-t-elle des points trop chauds et une pointe trop froide, et comment uniformiser sa température ?
 
-**Objectif** : une température de semelle homogène autour de la consigne, avec 2 000 W et le même thermostat.
+**Objectif** : une température de semelle homogène autour de la consigne.
 
-## 2. Données d'entrée et hypothèses
+## 2. Données et hypothèses
 - **Élément chauffant** : 2 000 W sous 230 V, logé dans un bossage de la semelle.
 - **Thermostat** : consigne 200 °C (coton), lue par une pastille sur la semelle ; il coupe et remet le courant (taux de marche).
 - **Échanges** : linge humide sous la semelle (h = 250 W/m²·K), air autour (h = 10 W/m²·K), rayonnement (ε = 0,3), ambiance 20 °C.
@@ -84,7 +83,7 @@ Puissance et consigne inchangées.
 - Le roussissement vient de la **conception**, pas de la puissance : résistance trop courte et thermostat mal placé.
 - Avec la nouvelle semelle, **79 % de la face** est dans la bonne plage, sans aucune zone qui roussit, et la pointe repasse.
 
-## Annexe – Refaire l'étude dans COMSOL
+## Annexe : refaire l'étude dans COMSOL, clic par clic
 1. Assistant de modèle › 3D › **Chauffage par effet Joule** › Stationnaire ; unité mm.
 2. Paramètres et variables › Charger depuis un fichier : [parametres.txt](comsol/parametres.txt), [variables.txt](comsol/variables.txt).
 3. Géométrie comme sur l'image : semelle extrudée (`tS`), bossage et fil de résistance extrudés dessus, pastille du thermostat.
