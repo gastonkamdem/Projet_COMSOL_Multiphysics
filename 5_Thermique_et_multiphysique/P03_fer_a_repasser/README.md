@@ -90,7 +90,7 @@ Chaque variante a été calculée dans COMSOL, à 2 000 W et avec le thermostat 
 Le tracé de la résistance et la place du thermostat suppriment le roussissement (S2). La semelle plus épaisse étale ensuite la chaleur entre les branches et fait passer la face utile de 60 à 79 %.
 
 ## 7. Solution retenue, comparaison sur le cycle complet
-![Problème et solution](results/P03_probleme_solution.png)
+La solution retenue est S3 (géométrie en section 3). Ses températures en régime établi sont à droite de la figure de la section 4.1 ; l'animation ci-dessous compare les deux semelles sur le cycle complet de 30 min, avec la même échelle de couleurs.
 
 ![Cycle, origine à gauche, solution à droite](results/P03_cycle_origine_solution.gif)
 
