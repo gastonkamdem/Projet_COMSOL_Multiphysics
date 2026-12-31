@@ -1,2 +1,7 @@
 Ts aveTh(T) "Température lue par le thermostat (moyenne sur la pastille)"
 Lw intCore(1)/Ac "Longueur développée de l'élément chauffant"
+fth flc2hs(Tset-Ts,dTh) "Thermostat : 1 = courant passe, 0 = coupé"
+irn flc2hs(t-t1,1[s])*flc2hs(t2-t,1[s]) "Semelle sur le linge (1) ou dans l'air (0)"
+pon flc2hs(t2-t,1[s]) "Fer branché (1) ou débranché (0)"
+fon pon*fth "Part de la puissance nominale envoyée à la résistance"
+Pel fon*intCore(ec.Qh) "Puissance électrique dissipée"
