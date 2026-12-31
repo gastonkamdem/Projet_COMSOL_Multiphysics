@@ -57,7 +57,7 @@ En repassage, le thermostat lit le talon et laisse passer le courant 65 % du tem
 ### 4.2 Cycle d'utilisation (transitoire)
 ![Cycle du fer d'origine](results/P03_cycle_origine.gif)
 
-*Face de repassage vue de dessous et températures au fil du temps, calculées par COMSOL. Les courbes prennent la couleur de l'échelle de la semelle, rappelée à droite du graphe (20 – 300 °C) : une courbe jaune correspond à une zone jaune de la face. Le type de trait distingue les courbes (légende). L'animation ralentit pendant le repassage et marque un arrêt sur le palier de température, à 360 s.*
+*Face de repassage vue de dessous et températures au fil du temps, calculées par COMSOL. Les courbes prennent la couleur de l'échelle de la semelle, rappelée à droite du graphe (20 – 300 °C) : une courbe jaune correspond à une zone jaune de la face. Le type de trait distingue les courbes (clé sous le graphe). L'animation ralentit pendant le repassage et marque un arrêt sur le palier de température, à 360 s.*
 
 - **Préchauffe** : la face monte à **309 °C** dès 40 s. Le thermostat, placé au talon, coupe trop tard : la chaleur déjà stockée dans la semelle continue de se propager. C'est le **dépassement** dû à l'inertie thermique.
 - **Repassage** : le thermostat coupe et remet le courant, ce qui fait osciller la face entre 273 et 297 °C. La moitié de la face reste au-delà de 230 °C et la pointe plafonne à 108 °C : le transitoire rejoint exactement le régime établi.
