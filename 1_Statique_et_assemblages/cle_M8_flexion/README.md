@@ -83,3 +83,17 @@ Ces options augmentent la masse et l'encombrement de la clé (accès aux écrous
 - En **50CrV4 trempé-revenu**, la clé supporte **182 N en service** avec un coefficient de sécurité de 2, et ne plastifie qu'au-delà de **364 N**.
 - **La géométrie actuelle est validée avec l'acier 50CrV4**, solution retenue par les fabricants de clés.
 
+
+## Annexe : refaire l'étude dans COMSOL, clic par clic
+1. **Assistant de modèle** › 3D › Mécanique des structures › **Mécanique du solide** › Stationnaire.
+2. **Géométrie** › *Importer* le fichier de la clé, puis *Construire tout*. Unité de longueur : mm.
+3. **Matériaux** › *Ajouter un matériau* › Bibliothèque › *Structural steel* (E = 200 GPa, ν = 0,30) ; renseigner Re = 350 MPa.
+4. **Mécanique du solide** :
+   - clic droit › **Encastrement**, sélection des faces intérieures de la fourche en contact avec l'écrou ;
+   - clic droit › **Chargement sur frontière**, sélection de la face d'extrémité du manche, type *Force totale*, 150 N dans la direction de serrage.
+5. **Maillage** › *Tétraédrique libre* › *Construire tout* : éléments de 1,2 à 13,2 mm, 91 683 degrés de liberté.
+6. **Étude › Calculer**.
+7. **Résultats** :
+   - contrainte de von Mises en MPa, plage de couleurs 0 – 350 ;
+   - *Valeurs dérivées › Évaluation ponctuelle* sur la fibre extrême du manche, au raccordement avec la tête, pour relever σ_Sim.
+8. **Solution** : dans *Matériaux*, remplacer la limite élastique par celle du 50CrV4 trempé-revenu (800 MPa), passer l'échelle à 0 – 800 MPa, puis comparer les deux cartes de contrainte.
