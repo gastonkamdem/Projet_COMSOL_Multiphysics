@@ -1,8 +1,7 @@
 # P03 : semelle de fer à repasser qui chauffe mal
 
 ## 1. Le problème
-Un fer à repasser neuf **roussit le linge** par endroits et sa **pointe reste trop froide** pour repasser les cols.
-La puissance de 2 000 W et la consigne du thermostat sont imposées par la certification : seule la semelle peut être modifiée.
+Un fer à repasser neuf **roussit le linge** par endroits et sa **pointe reste trop froide** pour repasser les cols. La puissance de 2 000 W et la consigne du thermostat sont imposées par la certification : seule la semelle peut être modifiée.
 
 > **Question technique** : pourquoi la semelle a-t-elle des points trop chauds et une pointe trop froide, et comment uniformiser sa température ?
 
@@ -32,8 +31,7 @@ La puissance de 2 000 W et la consigne du thermostat sont imposées par la certi
 ## 4. Résultats du modèle initial
 ![Chauffe, dessin d'origine](results/P03_initial_chauffe.gif)
 
-Dans le dessin d'origine, la résistance s'arrête loin de la pointe et le thermostat lit le talon :
-**la moitié de la face dépasse 230 °C** (le linge roussit) pendant que **la pointe reste à 108 °C**.
+Dans le dessin d'origine, la résistance s'arrête loin de la pointe et le thermostat lit le talon : **la moitié de la face dépasse 230 °C** (le linge roussit) pendant que **la pointe reste à 108 °C**.
 
 ## 5. Vérification analytique (bilan thermique)
 En régime établi, toute la puissance électrique doit ressortir par la face de repassage, l'air et le rayonnement.
@@ -71,17 +69,15 @@ Chaque modification a été calculée dans COMSOL, à 2 000 W et avec le thermos
 Le tracé de la résistance et la place du thermostat suppriment le roussissement (S2) ; la semelle plus épaisse étale ensuite la chaleur entre les branches et fait passer la face utile de 60 à 79 %. S2 reste une option si la masse prime (128 g de moins que S3). Chauffe (calcul temporel) : première coupure du thermostat à 36 s pour l'origine, 42 s pour S3.
 
 ## 7. Préconisations
-**Solution retenue** : la résistance **suit le contour** jusqu'à la pointe, la semelle passe de **4 à 6 mm**
-pour étaler la chaleur entre les branches, et le thermostat est **déplacé au centre** de la semelle.
-Puissance et consigne inchangées.
+**Solution retenue** : la résistance **suit le contour** jusqu'à la pointe, la semelle passe de **4 à 6 mm** pour étaler la chaleur entre les branches, et le thermostat est **déplacé au centre** de la semelle. Puissance et consigne inchangées.
 
 **Prix à payer** : 157 g de plus que l'origine et une chauffe plus longue de 6 s, acceptables pour un fer domestique.
 
 **Validation au banc** : caméra thermique, fer posé sur un linge humide.
 
 ## 8. Conclusion
-- Le roussissement vient de la **conception**, pas de la puissance : résistance trop courte et thermostat mal placé.
-- Avec la nouvelle semelle, **79 % de la face** est dans la bonne plage, sans aucune zone qui roussit, et la pointe repasse.
+- **Cause** : le roussissement vient de la **conception**, et non de la puissance. La résistance s'arrête trop loin de la pointe et le thermostat lit la température du talon.
+- **Solution** : avec la nouvelle semelle, **79 % de la face** reste dans la bonne plage de température, aucune zone ne roussit et la pointe repasse correctement.
 
 ## Annexe : refaire l'étude dans COMSOL, clic par clic
 1. Assistant de modèle › 3D › **Chauffage par effet Joule** › Stationnaire ; unité mm.

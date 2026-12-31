@@ -88,8 +88,8 @@ Le cintrage seul traite les coudes, mais les 5 m de tube droit Ø 16 perdent enc
 Au démarrage (calcul temporel), la pression d'entrée culmine à 2,5 bar sur le tronçon Ø 16, contre 0,94 bar en Ø 25.
 
 ## 8. Conclusion et préconisations
-- **Cause** : un tube trop petit (8,3 m/s) et des coudes vifs. 5,2 bar sont perdus en chaleur, soit 861 W.
-- **Solution** : tube Ø 25 et coudes cintrés. La perte est divisée par 11 et la chaleur par 11, au même débit.
+- **Cause** : le tube est trop petit, ce qui fait circuler l'huile à 8,3 m/s, et les coudes sont vifs. La ligne perd 5,2 bar, transformés en 861 W de chaleur.
+- **Solution** : un tube de Ø 25 avec des coudes cintrés. Au même débit, la perte de charge, et donc la chaleur produite, est divisée par 11.
 - **Recommandations** :
   - dimensionner les lignes de pression à 3-5 m/s ;
   - arrondir les intersections de perçages dans les blocs foreurs ;

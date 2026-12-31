@@ -131,9 +131,13 @@ Toutes les pièces baissent d'environ 41 % : la solution décharge la jambe enti
 **Limite du modèle** : au bord des bagues collées, la contrainte maximale ponctuelle atteint 1 614 MPa (problème) et 953 MPa (solution). C'est une singularité de la liaison collée, qui dépend du maillage. Elle doit être reprise par un modèle de contact des paliers avant de conclure sur ce point précis.
 
 ## 8. Conclusion
-- **Cause** : orifice fixe trop grand ; l'amortisseur talonne et l'effort au sol atteint 2,68 g. Fût et tige plastifient au niveau des paliers (1 080 et 999 MPa > 860 MPa).
-- **Solution** : aiguille de dosage dans l'amortisseur ; palier d'effort de 1,54 g et toute la jambe repasse sous Re (fût 640 MPa, tige 591 MPa), sans modifier la structure.
-- **À faire** : contact des paliers à la place des bagues collées ; arrondir le raccord essieu / fourche ($K_t$ ≈ 1,3) ; fatigue sur le spectre d'atterrissages ; essai de chute au banc.
+- **Cause** : l'orifice fixe de l'amortisseur est trop grand. L'huile passe trop facilement, l'amortisseur talonne et l'effort au sol monte à 2,68 g. Le fût et la tige plastifient au niveau des paliers (1 080 et 999 MPa, pour une limite de 860 MPa).
+- **Solution** : une aiguille de dosage dans l'amortisseur referme progressivement le passage de l'huile. L'effort au sol reste sur un palier de 1,54 g et toute la jambe repasse sous Re (fût 640 MPa, tige 591 MPa), sans modifier la structure.
+- **À faire** :
+  - modéliser le contact des paliers à la place des bagues collées ;
+  - arrondir le raccord essieu / fourche ($K_t$ ≈ 1,3) ;
+  - vérifier la fatigue sur le spectre d'atterrissages ;
+  - réaliser l'essai de chute au banc.
 
 ## Annexe : refaire l'étude dans COMSOL, clic par clic
 **A. Effort au sol (modèle de l'amortisseur)**

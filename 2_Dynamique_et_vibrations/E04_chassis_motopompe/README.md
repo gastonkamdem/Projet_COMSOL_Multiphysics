@@ -98,7 +98,11 @@ Seule la position des deux traverses change (figure du § 3) : même tôle, mêm
 ## 8. Conclusion et préconisations
 - **Cause** : les traverses sont sous la pompe alors que la source (le balourd) est le moteur ; la tôle libre sous le moteur a un mode à 30 Hz, à 12 % du service.
 - **Solution** : déplacer les deux traverses sous les pattes du moteur. Vibration divisée par 17, premier mode à +30 %, masse inchangée.
-- **Préconisations** : renforcer d'abord sous la source d'excitation ; vérifier sur site par un essai au marteau de choc ; contrôler le scellement des ancrages (supposés rigides) ; si la pompe a aussi un balourd notable, ajouter le raidisseur central (S2).
+- **Préconisations** :
+  - renforcer d'abord sous la source d'excitation, ici le moteur ;
+  - vérifier sur site les fréquences propres par un essai au marteau de choc ;
+  - contrôler le scellement des ancrages, supposés rigides dans le calcul ;
+  - si la pompe présente aussi un balourd notable, ajouter le raidisseur central (S2).
 
 ## Annexe : refaire l'étude dans COMSOL, clic par clic
 1. Assistant de modèle › 3D › **Mécanique des structures › Coque** › étude **Fréquence propre** › Terminer.

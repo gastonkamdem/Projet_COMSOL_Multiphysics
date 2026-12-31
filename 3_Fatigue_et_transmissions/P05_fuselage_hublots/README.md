@@ -37,8 +37,7 @@ Maillage : triangles, environ 105 000 éléments, plus fins autour des hublots.
 ## 4. Résultats du modèle initial
 ![Problème et solution](results/P05_probleme_solution.png)
 
-La **zone critique** est aux **coins du cadre de hublot**, là où l'épaisseur passe d'un coup du renfort à la peau nue :
-c'est le premier rang de rivets, d'où part la fissure. La vitre reste peu chargée (17 MPa) : elle flotte sur son joint.
+La **zone critique** est aux **coins du cadre de hublot**, là où l'épaisseur passe d'un coup du renfort à la peau nue : c'est le premier rang de rivets, d'où part la fissure. La contrainte y atteint 292 MPa en vol, ce qui limite la durée de vie à environ 8 500 vols, loin des 60 000 visés. La vitre, elle, reste peu chargée (17 MPa) : elle flotte sur son joint et ne reprend pas les efforts de la peau.
 
 ## 5. Vérification analytique (cylindre mince sous pression)
 Loin des hublots, la peau travaille comme un cylindre mince sous pression, plus l'effort tranchant du fuselage sur le côté.
@@ -62,8 +61,7 @@ L'ordre de grandeur est validé ; le relevé COMSOL est un peu plus fort car la 
 Calcul de durée de vie reproductible : [fatigue.py](scripts/fatigue.py).
 
 ## 6. Solutions comparées et validation en fatigue (mêmes conditions)
-Chaque modification a d'abord été calculée **seule** dans COMSOL, avec les mêmes charges, puis les deux ensemble.
-La contrainte est le maximum de von Mises dans les deux baies centrales (loin des bouts chargés), en vol et sous flexion seule.
+Chaque modification a d'abord été calculée **seule** dans COMSOL, avec les mêmes charges, puis les deux ensemble. La contrainte est le maximum de von Mises dans les deux baies centrales (loin des bouts chargés), en vol et sous flexion seule.
 
 | Variante | Rayon des coins | Bord du cadre | σ_max en vol | σ_max sous flexion (par g) | Vols avant fissure | Verdict |
 |---|---|---|---|---|---|---|
@@ -77,8 +75,7 @@ Chaque modification seule laisse un pic de contrainte : le grand rayon garde la 
 ![Durée de vie](results/P05_duree_de_vie.png)
 
 ## 7. Préconisations
-**Solution retenue** : coins de hublot de **80 mm** de rayon et cadre de renfort au **bord effilé** sur 40 mm,
-sans changer la peau, la vitre ni la taille du hublot.
+**Solution retenue** : coins de hublot de **80 mm** de rayon et cadre de renfort au **bord effilé** sur 40 mm, sans changer la peau, la vitre ni la taille du hublot.
 
 **Fabrication** : rivets du premier rang posés serrés, trous alésés, pour garder K_f ≤ 1,5.
 

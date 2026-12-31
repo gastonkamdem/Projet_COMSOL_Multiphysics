@@ -63,8 +63,9 @@ Le frottement n'est pas acceptable : il faut **l'empêcher**, pas renforcer les 
 En sécurité : revêtement **abradable** sur l'alésage du carter, pour qu'un contact accidentel use le carter et non l'aube (non simulé ici).
 
 ## 7. Conclusion
-- Un seul frottement à pleine vitesse fait dépasser la limite d'élasticité des aubes (jusqu'à 1 190 MPa).
-- La correction porte sur le rotor (arbre Ø 23, étude E15), complétée par un carter abradable.
+- **Cause** : un seul frottement à pleine vitesse suffit à faire dépasser la limite d'élasticité des aubes, avec jusqu'à 1 190 MPa en pied d'aube contre 880 MPa admissibles.
+- **Solution** : supprimer le contact plutôt que renforcer les aubes. L'arbre de Ø 23 mm de l'étude E15 ramène l'orbite à la moitié du jeu.
+- **Recommandation** : ajouter un revêtement abradable sur le carter, pour qu'un contact accidentel use le carter et non l'aube.
 
 ## Annexe : refaire l'étude dans COMSOL, clic par clic
 1. **Assistant de modèle** › 3D › **Mécanique du solide** › étude **Dépendant du temps** › Terminer ; dans les réglages de l'interface, choisir **Dynamique explicite**.

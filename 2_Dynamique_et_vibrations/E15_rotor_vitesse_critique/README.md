@@ -88,9 +88,13 @@ Seule la raideur de l'arbre (∝ D⁴) éloigne la vitesse critique du service.
 | Orbite maximale | 542 µm (contact) | **256 µm (49 % du jeu)** |
 
 ## 8. Conclusion
-- **Cause** : arbre trop souple, vitesse critique à 11 % du service ; au démarrage l'orbite dépasse le jeu.
-- **Solution** : arbre Ø 23 mm ; plus de contact, marge de 26 %.
-- **Recommandations** : équilibrer au grade G6.3 ; traverser vite la plage 8 600-11 000 tr/min ; vérifier les roulements ; tracer le diagramme de Campbell (effet gyroscopique) en prochaine étape.
+- **Cause** : l'arbre est trop souple. Sa vitesse critique n'est qu'à 11 % de la vitesse de service, et au démarrage l'orbite du disque dépasse le jeu avec le carter.
+- **Solution** : un arbre de Ø 23 mm. La vitesse critique s'éloigne à 26 % du service et la roue ne touche plus le carter.
+- **Recommandations** :
+  - équilibrer le rotor au grade G6.3 ;
+  - traverser rapidement la plage de 8 600 à 11 000 tr/min au démarrage ;
+  - vérifier la durée de vie des roulements ;
+  - tracer le diagramme de Campbell (effet gyroscopique) dans une prochaine étape.
 
 ## Annexe : refaire l'étude dans COMSOL, clic par clic
 1. **Assistant de modèle** › 3D › Mécanique des structures › **Mécanique du solide** › étude **Fréquences propres** › Terminer.

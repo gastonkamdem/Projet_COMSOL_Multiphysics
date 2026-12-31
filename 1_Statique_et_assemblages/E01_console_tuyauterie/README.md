@@ -34,7 +34,7 @@ Dans une chaufferie, une conduite d'eau DN200 repose tous les 5 m sur des consol
 ## 4. Résultats du modèle initial
 ![Dessin initial](results/avant_12mm.png)
 
-La contrainte maximale se situe **dans l'angle aile/platine** : 331,7 MPa (calcul COMSOL), au-dessus de Re = 235 MPa. Le coefficient de sécurité vaut 0,71 : l'angle plastifie à la mise en eau, ce qui explique l'affaissement permanent. Le trou d'étrier est aussi au-delà de Re (251,7 MPa).
+La contrainte maximale se trouve **dans l'angle entre l'aile et la platine** : 331,7 MPa, soit 41 % de plus que la limite élastique (Re = 235 MPa). Le coefficient de sécurité tombe à 0,71. L'angle plastifie donc dès la mise en eau, ce qui explique que l'aile reste affaissée. Le trou d'étrier dépasse lui aussi Re, avec 251,7 MPa.
 
 ## 5. Vérification analytique (poutre en flexion)
 | Variable | Description | Valeur (initial) |
@@ -61,7 +61,7 @@ La RDM sous-estime l'angle initial de 13 %, car elle ne voit pas la concentratio
 | S1 | tôle épaissie à 18 mm partout | 132,3 | 120,4 | 1,78 | 4 355 N | conforme |
 | S2 | **congé plein** sous l'aile, tôle de 14 mm | 121,7 | 192,9 | 1,93 (angle), 1,22 (trou) | 4 480 N | **retenue** |
 
-**S2** donne la meilleure marge dans l'angle avec une tôle plus mince que S1 (14 mm au lieu de 18 mm) : la matière est placée là où le moment est maximal.
+Les deux solutions rendent l'angle conforme. **S2 est retenue** : elle donne la meilleure marge dans l'angle avec une tôle plus mince que S1 (14 mm au lieu de 18 mm), car la matière ajoutée par le congé se trouve exactement là où le moment de flexion est maximal.
 
 ## 7. Modèle optimisé et validation
 | Solution 1 : tôle épaissie | Solution 2 : congé plein (retenue) |
@@ -71,7 +71,7 @@ La RDM sous-estime l'angle initial de 13 %, car elle ne voit pas la concentratio
 - L'angle passe de 331,7 à **121,7 MPa** (−63 %).
 - L'effort admissible passe de 1 737 N à **4 480 N**, soit 1,22 fois le poids du tuyau plein, limité par le trou d'étrier.
 
-**Limite** : le trou d'étrier devient le point le plus chargé de S2 (192,9 MPa, Re/σ = 1,22, sous l'objectif de 1,5).
+**Point de vigilance** : une fois l'angle renforcé, c'est le trou d'étrier qui devient le point le plus chargé de S2 (192,9 MPa). Sa marge, Re/σ = 1,22, reste sous l'objectif de 1,5 : la préconisation ci-dessous la corrige.
 
 ## 8. Conclusion et préconisations
 - **Cause** : l'aile de 12 mm travaille en flexion pure au ras de la platine. L'angle dépasse Re de 41 % sous le poids du tuyau plein.

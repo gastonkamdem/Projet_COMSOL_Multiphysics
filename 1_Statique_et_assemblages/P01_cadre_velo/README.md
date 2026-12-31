@@ -32,11 +32,9 @@ Tubes en volumes 3D (cylindre extérieur moins cylindre intérieur), tétraèdre
 ## 4. Résultats du modèle initial
 ![Problème et solution](results/P01_probleme_solution.png)
 
-Le poids du cycliste arrive par la tige de selle, qui plie le haut du tube de selle.
-**Le nœud de selle est la zone la plus chargée**, puis le tube de selle, les haubans et les bases jusqu'aux pattes arrière ;
-à l'avant, l'appui des mains charge le tube de direction.
-Dans le cadre d'origine, les haubans sont soudés **en tangence** sur le tube de selle :
-l'effort passe par une ligne de soudure et la contrainte y dépasse la limite de l'aluminium.
+Le poids du cycliste entre dans le cadre par la tige de selle, qui fait levier et plie le haut du tube de selle. **Le nœud de selle est la zone la plus chargée.** L'effort descend ensuite par le tube de selle, les haubans et les bases jusqu'aux pattes arrière. À l'avant, l'appui des mains charge le tube de direction.
+
+Dans le cadre d'origine, les haubans sont soudés **en tangence** sur le tube de selle : tout l'effort passe par une simple ligne de soudure, et la contrainte y dépasse la limite élastique de l'aluminium. C'est là que naît la fissure observée en garantie.
 
 ## 5. Vérification analytique (équilibre du cadre)
 Le cadre est posé sur ses deux axes de roue : les réactions se calculent par l'équilibre des moments.
@@ -54,8 +52,7 @@ Le cadre est posé sur ses deux axes de roue : les réactions se calculent par l
 | M_tige | F_s × 57 mm | 68 N·m | Moment de la tige de selle en haut du tube |
 | σ_tige | M_tige × r / I + F_s / A | 74 MPa | Contrainte en haut du tube de selle (Ø31,8 × 1,5) |
 
-Les efforts entrent et sortent du cadre aux bons endroits ; la contrainte nominale du tube de selle est faible :
-c'est la **forme du nœud** qui crée le pic, pas la section des tubes.
+La réaction calculée par COMSOL à la roue arrière ne diffère que de 1,1 % de l'équilibre statique : les efforts entrent et sortent du cadre aux bons endroits. La contrainte nominale du tube de selle (74 MPa) est faible devant Re : c'est donc la **forme du nœud de soudure** qui crée le pic, et non la section des tubes.
 
 ## 6. Solutions comparées et validation (mêmes conditions)
 Quatre corrections ont été simulées dans les mêmes conditions.
@@ -68,16 +65,14 @@ Quatre corrections ont été simulées dans les mêmes conditions.
 | Haubans recentrés seuls | au-delà de Re | ≈ 0 g | Non conforme |
 | **Haubans recentrés + manchon** | **158 MPa** | **+45 g** | **Conforme (CS = 1,75)** |
 
-Pour les solutions non conformes, le pic se trouve sur une arête vive de soudure : sa valeur exacte dépend du maillage,
-seul son dépassement de Re est retenu.
+Pour les solutions non conformes, le pic se trouve sur une arête vive de soudure, où sa valeur dépend de la finesse du maillage : seul le fait qu'il dépasse Re est retenu.
 
 ![Solutions comparées](results/P01_solutions_comparees.png)
 
 ## 7. Préconisations
-**Solution retenue** : souder les haubans **franchement** sur le tube de selle (axes recentrés) et ajouter un **manchon de renfort**
-de 2,5 mm sur 85 mm au nœud de selle. Mêmes tubes, même géométrie générale.
+**Solution retenue** : souder les haubans **franchement** sur le tube de selle, axes recentrés, et ajouter un **manchon de renfort** de 2,5 mm sur 85 mm au nœud de selle. Les tubes et la géométrie générale du cadre ne changent pas.
 
-**Pourquoi pas les autres** : épaissir ou grossir les tubes ajoute de la matière sans traiter la ligne de soudure en tangence.
+**Pourquoi pas les autres** : épaissir ou grossir les tubes ajoute de la matière sans supprimer la ligne de soudure en tangence, qui reste le point faible.
 
 **Fabrication** : cordon de soudure continu autour du manchon, contrôle par ressuage des premiers cadres.
 
