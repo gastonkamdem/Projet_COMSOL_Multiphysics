@@ -1,95 +1,87 @@
 # Projet COMSOL Multiphysics
 
-Des études de bureau d'études réalisées sous COMSOL Multiphysics. Chacune part d'un **problème industriel réel** (une pièce qui casse, fuit, vibre ou chauffe), en trouve la cause par la simulation, puis vérifie une **solution** dans exactement les mêmes conditions.
+Ce dépôt rassemble des études de simulation que j'ai menées sous COMSOL Multiphysics, comme on le ferait dans un bureau d'études. Chaque étude part d'une défaillance concrète : une pièce qui casse, fuit, vibre ou chauffe. La simulation sert à en trouver la cause, puis à vérifier qu'une modification de la pièce corrige le défaut sans en créer un autre ailleurs.
 
-**Chaque étude suit la même démarche de bureau d'études** (référence : [clé M8](1_Statique_et_assemblages/cle_M8_flexion)) :
+*Gaston Kamdem Tchomthoua, ingénieur Conception et Simulation numérique.*
 
-**Comprendre le problème → Modéliser → Calculer → Diagnostiquer → Vérifier à la main → Comparer des solutions → Valider dans les mêmes conditions → Préconiser.**
+## Démarche commune
 
-1. problématique industrielle et question technique ;
-2. données d'entrée, hypothèses et critère de dimensionnement ;
-3. modèle numérique : géométrie, maillage, conditions aux limites ;
-4. résultats du modèle initial et mécanisme de défaillance ;
-5. vérification analytique (RDM, normes, modèles simplifiés), avec l'écart chiffré ;
-6. solutions comparées, en vérifiant qu'aucune ne déplace le problème ;
-7. modèle optimisé recalculé dans les mêmes conditions ;
-8. conclusion et préconisations, puis en annexe la reproduction clic par clic dans COMSOL.
+Toutes les études suivent le même plan, dont l'exemple de référence est la [clé M8](1_Statique_et_assemblages/cle_M8_flexion) :
 
-Les résultats affichés sont ceux des calculs COMSOL. Les hypothèses et les solutions non calculées sont signalées comme telles.
+1. **Le problème** : la défaillance observée et la question technique à laquelle l'étude répond.
+2. **Les données** : dimensions, matériaux, charges, hypothèses et critère de dimensionnement.
+3. **Le modèle** : géométrie, maillage et conditions aux limites, montrés sur le modèle.
+4. **Le diagnostic** : résultats du modèle initial et mécanisme de la défaillance.
+5. **La vérification à la main** : un calcul analytique (RDM, norme, modèle simplifié) qui confirme l'ordre de grandeur, avec l'écart chiffré.
+6. **La solution** : la pièce modifiée, recalculée dans exactement les mêmes conditions et comparée à l'originale.
+7. **La conclusion** : préconisations, puis la reproduction pas à pas dans l'interface de COMSOL.
 
-## Projets par catégorie
+Les valeurs affichées sont toutes issues des calculs COMSOL. Lorsqu'une hypothèse ou une solution n'a pas été calculée, le README de l'étude le signale.
+
+## Les études
 
 ### 1. Statique et assemblages
 
-| Étude | Le problème | Ce qu'on apprend |
+| Étude | Problème traité | Compétences mobilisées |
 |---|---|---|
-| [Clé M8](1_Statique_et_assemblages/cle_M8_flexion) | Une clé se tord quand l'opérateur force | Valider une pièce, choisir le matériau |
-| [E01 : console de tuyauterie](1_Statique_et_assemblages/E01_console_tuyauterie) | Une console murale plie sous le poids d'un tuyau | Concentration de contrainte, deux renforts comparés |
-| [E02 : bride boulonnée](1_Statique_et_assemblages/E02_bride_etancheite) | Une bride fuit alors que les vis sont serrées | Précharge de vis, rotation de bride, étanchéité |
-| [E03 : fond de réservoir](1_Statique_et_assemblages/E03_reservoir_fond) | Un réservoir reste gonflé après son épreuve | Axisymétrie, plasticité, charge et décharge |
-| [E03 bis : cuve complète](1_Statique_et_assemblages/E03b_cuve_3D) | Une cuve ne passe pas son épreuve hydraulique | Coques 3D, piquages, berceaux, renforts locaux |
-| [P01 : cadre de vélo](1_Statique_et_assemblages/P01_cadre_velo) | Un cadre en aluminium fissure au nœud de selle | Vraies liaisons, chemin des efforts, 4 solutions comparées |
+| [Clé M8](1_Statique_et_assemblages/cle_M8_flexion) | Une clé plate se déforme quand l'opérateur force sur l'écrou. | Validation d'une pièce, choix du matériau |
+| [Chape en U](1_Statique_et_assemblages/Bracket_Optimization) | Les contraintes se concentrent autour des alésages d'une chape en U. *Étude en cours de reprise.* | Concentration de contrainte, renfort local |
+| [E01 : console de tuyauterie](1_Statique_et_assemblages/E01_console_tuyauterie) | Une console murale plie sous le poids d'un tuyau. | Concentration de contrainte, comparaison de deux renforts |
+| [E02 : bride boulonnée](1_Statique_et_assemblages/E02_bride_etancheite) | Une bride fuit alors que ses vis sont serrées. | Précharge de vis, rotation de bride, étanchéité |
+| [E03 : fond de réservoir](1_Statique_et_assemblages/E03_reservoir_fond) | Un réservoir reste déformé après son épreuve hydraulique. | Axisymétrie, plasticité, charge et décharge |
+| [E03 bis : cuve complète](1_Statique_et_assemblages/E03b_cuve_3D) | Une cuve échoue à son épreuve hydraulique. | Coques 3D, piquages, berceaux, renforts locaux |
+| [P01 : cadre de vélo](1_Statique_et_assemblages/P01_cadre_velo) | Un cadre en aluminium fissure au nœud de selle. | Liaisons réalistes, chemin des efforts, quatre solutions comparées |
 
 ### 2. Dynamique et vibrations
 
-| Étude | Le problème | Ce qu'on apprend |
+| Étude | Problème traité | Compétences mobilisées |
 |---|---|---|
-| [E04 : châssis de motopompe](2_Dynamique_et_vibrations/E04_chassis_motopompe) | Une motopompe fait vibrer tout son châssis | Modes propres, résonance, réponse au balourd |
-| [E15 : vitesse critique d'un rotor](2_Dynamique_et_vibrations/E15_rotor_vitesse_critique) | La roue touche son carter au démarrage | Modes propres, réponse au balourd, orbite |
-| [E15b : frottement aube / carter](2_Dynamique_et_vibrations/E15b_contact_aube_carter) | Les aubes plastifient au contact | Contact en dynamique explicite |
-| [P04 : train d'atterrissage](2_Dynamique_et_vibrations/P04_train_atterrissage) | L'amortisseur talonne, la jambe plastifie à l'atterrissage | Train complet avec roues, essai de chute en dynamique transitoire, amortissement de Rayleigh |
+| [E04 : châssis de motopompe](2_Dynamique_et_vibrations/E04_chassis_motopompe) | Une motopompe fait vibrer tout son châssis. | Modes propres, résonance, réponse au balourd |
+| [E15 : rotor](2_Dynamique_et_vibrations/E15_rotor_vitesse_critique) | La roue d'un rotor touche son carter au démarrage. | Vitesse critique, réponse au balourd, orbite |
+| [E15 bis : frottement aube-carter](2_Dynamique_et_vibrations/E15b_contact_aube_carter) | Des aubes plastifient en frottant contre le carter. | Contact en dynamique explicite |
+| [P04 : train d'atterrissage](2_Dynamique_et_vibrations/P04_train_atterrissage) | À l'atterrissage, l'amortisseur talonne et la jambe plastifie. | Essai de chute en dynamique transitoire, amortissement |
+| [Collision frontale de deux berlines](Crash_Test_Deux_Vehicules) | Deux véhicules de masses différentes se percutent de face : la structure avant doit absorber l'énergie du choc. | Dynamique explicite, plasticité, contact, demi-modèle symétrique |
 
 ### 3. Fatigue et transmissions
 
-| Étude | Le problème | Ce qu'on apprend |
+| Étude | Problème traité | Compétences mobilisées |
 |---|---|---|
-| [E16 : dent d'engrenage](3_Fatigue_et_transmissions/E16_dent_engrenage) | Un pignon perd ses dents | Engrènement avec contact, fatigue, norme ISO 6336 |
-| [P05 : hublots de fuselage](3_Fatigue_et_transmissions/P05_fuselage_hublots) | La peau d'avion fissure autour des hublots | Coques, vitres sur joint, charges de vol, durée de vie en fatigue |
+| [E16 : dent d'engrenage](3_Fatigue_et_transmissions/E16_dent_engrenage) | Un pignon perd ses dents en service. | Engrènement avec contact, fatigue, ISO 6336 |
+| [P05 : hublots de fuselage](3_Fatigue_et_transmissions/P05_fuselage_hublots) | La peau d'un avion fissure autour des hublots. | Coques, vitrages sur joint, charges de vol, durée de vie en fatigue |
 
 ### 4. Mécanique des fluides numérique (CFD)
 
-| Étude | Le problème | Ce qu'on apprend |
+| Étude | Problème traité | Compétences mobilisées |
 |---|---|---|
-| [E12 : circuit hydraulique](4_Mecanique_des_fluides_CFD/E12_circuit_hydraulique) | L'huile d'une presse chauffe et perd de la pression | Écoulement turbulent, pertes de charge, démarrage de pompe |
-| [P06 : yacht de 25 m en navigation](4_Mecanique_des_fluides_CFD/P06_yacht_25m) | Le pied des montants du hard-top fissure en navigation | CFD de carène, similitude de Froude, dynamique du bateau, structure en coques dans la houle, animation réaliste dans COMSOL |
+| [E12 : circuit hydraulique](4_Mecanique_des_fluides_CFD/E12_circuit_hydraulique) | L'huile d'une presse chauffe et perd de la pression. | Écoulement turbulent, pertes de charge, démarrage de pompe |
+| [P06 : yacht de 25 m](4_Mecanique_des_fluides_CFD/P06_yacht_25m) | Les pieds des montants du hard-top fissurent en navigation. | CFD de carène, similitude de Froude, dynamique du bateau dans la houle |
 
-Qu'est-ce que la CFD et à quoi elle sert : [présentation de la catégorie](4_Mecanique_des_fluides_CFD).
+La [présentation de la catégorie](4_Mecanique_des_fluides_CFD) explique ce qu'est la CFD et à quoi elle sert.
 
 ### 5. Thermique et multiphysique
 
-| Étude | Le problème | Ce qu'on apprend |
+| Étude | Problème traité | Compétences mobilisées |
 |---|---|---|
-| [P03 : fer à repasser](5_Thermique_et_multiphysique/P03_fer_a_repasser) | La semelle roussit le linge et la pointe reste froide | Effet Joule couplé à la thermique, thermostat, chauffe transitoire |
+| [P03 : fer à repasser](5_Thermique_et_multiphysique/P03_fer_a_repasser) | La semelle roussit le linge alors que la pointe reste froide. | Effet Joule couplé à la thermique, thermostat, chauffe transitoire |
 
 ### 6. Structures composites et aéronautiques
 
-| Étude | Le problème | Ce qu'on apprend |
+| Étude | Problème traité | Compétences mobilisées |
 |---|---|---|
-| [P02 : hélicoptère léger en vol](6_Structures_composites_et_aeronautiques/P02_fuselage_helicoptere) | Mât, cadres et réservoir fatiguent sous le rotor | Hélicoptère complet en coques, composite pli par pli, dynamique transitoire, rotors en rotation |
-| [Starship / Super Heavy au lancement](Starship_Multiphysics_COMSOL) | Où et quand les parois du lanceur sont-elles le plus chargées, du pas de tir à la séparation ? | Maquette 1:100, similitude de réplique, coques sous pression, statique en vol, réponse temporelle à l'allumage, animation |
-| [Collision frontale de deux berlines](Crash_Test_Deux_Vehicules) | Absorption de l'énergie de choc par la structure avant de deux véhicules de masses différentes | Dynamique explicite, plasticité, contact général, demi-modèle symétrique, animation |
+| [P02 : hélicoptère léger](6_Structures_composites_et_aeronautiques/P02_fuselage_helicoptere) | Le mât, les cadres et le réservoir fatiguent sous l'effet du rotor. | Composite pli par pli, dynamique transitoire, rotors en rotation |
+| [Starship / Super Heavy](Starship_Multiphysics_COMSOL) | Les parois du lanceur doivent tenir du pas de tir à la séparation des étages. | Similitude de réplique, coques sous pression, réponse à l'allumage |
 
 ## Compétences
 
-| Compétence | Où elle est mise en œuvre |
-|---|---|
-| Modélisation 3D paramétrée, symétries de secteur et de miroir | E02, E15 |
-| Contact (pénalité), liaisons collées, assemblages boulonnés | E02, E15b, E16 |
-| Précharge de vis, rotation de bride, critère d'étanchéité EN 1591 / EN 13555 | E02 |
-| Dynamique des rotors : modes, vitesses critiques, balourd, dynamique explicite | E15, E15b |
-| Vibrations de structures : analyse modale, réponse en fréquence amortie, critères ISO 10816-3 | E04 |
-| Engrenages : taillage simulé, engrènement, ISO 6336-3 | E16 |
-| Fatigue, concentration de contrainte, critères normatifs | E01, E16 |
-| Appareils à pression : axisymétrie, plasticité avec décharge, coques 3D, renforts d'ouvertures, berceaux, EN 13445-3 | E03, E03 bis |
-| CFD turbulente (k-ε) stationnaire et instationnaire, suivi de particules, pertes de charge, bilan thermique d'un circuit | E12 |
-| Liaisons réalistes par connecteurs rigides, chemin des efforts dans une structure soudée | P01 |
-| Composites : matériau multicouche pli par pli, indice de rupture de Tsai-Hill | P02 |
-| Dynamique transitoire d'un assemblage complet (rotor, mât, paliers, bâti), fatigue du mât | P02 |
-| Charges aéronautiques : pression aérodynamique, rotor, facteurs de charge, atterrissage dur | P02, P05 |
-| Fatigue en nombre de vols (Smith-Watson-Topper, Neuber, rafales) | P05 |
-| Multiphysique électrothermique : effet Joule, thermostat, régime transitoire | P03 |
-| Dynamique transitoire d'un amortisseur oléopneumatique | P04 |
-| Hydrodynamique navale : similitude de Froude, CFD double corps, mouvements en houle (EDO globales), transposition des contraintes à l'échelle réelle | P06 |
-| Lanceurs : similitude de réplique, réservoirs pressurisés à charge hydrostatique sous accélération, réponse transitoire à l'allumage | Starship |
-| Vérification analytique (RDM, modèles à deux masses, normes, Darcy-Weisbach, bilans) | toutes les études |
-| Post-traitement et animations en Python (NumPy, Matplotlib), pilotage de COMSOL (MPh) | toutes les études |
+| Domaine | Ce qui a été mis en œuvre | Études |
+|---|---|---|
+| Statique et assemblages | Contact, liaisons collées, précharge de vis, étanchéité (EN 1591, EN 13555), liaisons réalistes | E02, P01 |
+| Appareils à pression | Axisymétrie, plasticité avec décharge, renforts d'ouvertures, EN 13445-3 | E03, E03 bis |
+| Vibrations et rotors | Analyse modale, réponse en fréquence amortie, vitesses critiques, balourd, ISO 10816-3 | E04, E15 |
+| Dynamique rapide | Dynamique explicite, contact, plasticité, choc entre véhicules | E15 bis, Collision |
+| Fatigue | Concentration de contrainte, ISO 6336, Smith-Watson-Topper, durée de vie en nombre de vols | E01, E16, P05 |
+| Aéronautique et spatial | Charges aérodynamiques et de rotor, composites (Tsai-Hill), réservoirs pressurisés sous accélération | P02, P05, Starship |
+| Fluides | CFD turbulente k-ε, pertes de charge, similitude de Froude, mouvements en houle | E12, P06 |
+| Multiphysique | Couplage électrothermique, régime transitoire | P03 |
+| Vérification | Calcul analytique de contrôle (RDM, normes, bilans d'énergie et de quantité de mouvement) | Toutes |
+| Post-traitement | Graphes et animations exportés de COMSOL, pilotage par l'API Java et Python (MPh) | Toutes |
