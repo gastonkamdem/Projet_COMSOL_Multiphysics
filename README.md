@@ -4,9 +4,9 @@ Ce dépôt rassemble des études de simulation que j'ai menées sous COMSOL Mult
 
 *Gaston Kamdem Tchomthoua, ingénieur Conception et Simulation numérique.*
 
-## Projets phares
+## Cinq études
 
-Les études les plus abouties : modèle réaliste, diagnostic, vérification à la main, solution recalculée dans les mêmes conditions et animation issue du calcul.
+Un pylône qui tombe au vent, une jambe de train qui plastifie à l'atterrissage, une chape de vérin qui cède sous 40 kN : à chaque fois, je cherche la cause dans le calcul, je la recoupe à la main, puis je recalcule la pièce corrigée avec les mêmes charges. Les animations sont tirées directement des résultats.
 
 | | |
 |---|---|
