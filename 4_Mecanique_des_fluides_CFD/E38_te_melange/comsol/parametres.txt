@@ -1,0 +1,4 @@
+Th 80[degC] "Eau chaude de la conduite principale"
+Tc 15[degC] "Eau froide du piquage"
+Um 1[m/s] "Vitesse moyenne dans la conduite principale (Ø80)"
+Ub 1[m/s] "Vitesse moyenne dans le piquage (Ø50)"
