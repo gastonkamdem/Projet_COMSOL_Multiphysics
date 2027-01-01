@@ -1,0 +1,17 @@
+P time_limit 1800
+P memory_limit 4000
+P ncpus 1
+P mpi_nbcpu 1
+F comm C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\Starship_tour_CodeAster\tour.comm D 1
+F mail C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\Starship_tour_CodeAster\tour.mail D 20
+F mess C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\Starship_tour_CodeAster\tour.mess R 6
+F resu C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\Starship_tour_CodeAster\tour.resu R 8
+F csv C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\Starship_tour_CodeAster\sipm_poids.csv R 10
+F csv C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\Starship_tour_CodeAster\sipm_vent.csv R 11
+F csv C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\Starship_tour_CodeAster\efge_poids.csv R 12
+F csv C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\Starship_tour_CodeAster\efge_vent.csv R 13
+F csv C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\Starship_tour_CodeAster\depl_poids.csv R 21
+F csv C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\Starship_tour_CodeAster\depl_vent.csv R 22
+F csv C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\Starship_tour_CodeAster\depl_mode1.csv R 23
+F csv C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\Starship_tour_CodeAster\depl_flamb1.csv R 24
+F rmed C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\Starship_tour_CodeAster\tour.rmed R 80

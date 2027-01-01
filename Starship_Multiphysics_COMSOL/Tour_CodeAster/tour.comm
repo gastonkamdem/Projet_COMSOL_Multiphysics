@@ -1,0 +1,94 @@
+# Tour de lancement Starship : statique (poids propre, bras, vent ouragan) et modes propres - Code_Aster
+# Unités : mm, N, MPa, tonne (masse volumique en t/mm3, accélération en mm/s2)
+DEBUT(LANG='FR')
+MA = LIRE_MAILLAGE(FORMAT='ASTER', UNITE=20)
+MO = AFFE_MODELE(MAILLAGE=MA, AFFE=_F(TOUT='OUI', PHENOMENE='MECANIQUE', MODELISATION='POU_D_T'))
+# --- Matériaux : acier S355 ; bras avec masse volumique équivalente (structure + équipements)
+RHO = 7.85e-9
+ACIER = DEFI_MATERIAU(ELAS=_F(E=210000.0, NU=0.3, RHO=RHO))
+M_BRAS = 300.0      # t, deux bras de levage + chariot (hypothèse, « centaines de tonnes »)
+M_QD = 60.0         # t, bras d'alimentation QD (hypothèse)
+L_BRAS = 90.4e3     # mm, longueur totale de poutres des deux bras
+L_QD = 3.9e3        # mm
+A_BOX = 600.0**2 - 550.0**2   # caisson 600 x 600 x 25
+ACIER_B = DEFI_MATERIAU(ELAS=_F(E=210000.0, NU=0.3, RHO=M_BRAS/(A_BOX*L_BRAS)))
+ACIER_Q = DEFI_MATERIAU(ELAS=_F(E=210000.0, NU=0.3, RHO=M_QD/(A_BOX*L_QD)))
+CM = AFFE_MATERIAU(MAILLAGE=MA, AFFE=(_F(GROUP_MA=('MONTANT', 'TRAVERSE', 'DIAGONALE', 'CHARIOT'), MATER=ACIER),
+                                      _F(GROUP_MA='BRAS', MATER=ACIER_B), _F(GROUP_MA='BRAS_QD', MATER=ACIER_Q)))
+# --- Sections (hypothèses de dimensionnement)
+CARA = AFFE_CARA_ELEM(MODELE=MO, POUTRE=(
+    _F(GROUP_MA='MONTANT', SECTION='RECTANGLE', CARA=('H', 'EP'), VALE=(1000.0, 40.0)),
+    _F(GROUP_MA='TRAVERSE', SECTION='CERCLE', CARA=('R', 'EP'), VALE=(305.0, 20.0)),
+    _F(GROUP_MA='DIAGONALE', SECTION='CERCLE', CARA=('R', 'EP'), VALE=(203.0, 16.0)),
+    _F(GROUP_MA=('BRAS', 'BRAS_QD'), SECTION='RECTANGLE', CARA=('H', 'EP'), VALE=(600.0, 25.0)),
+    _F(GROUP_MA='CHARIOT', SECTION='RECTANGLE', CARA=('H', 'EP'), VALE=(1000.0, 100.0))))
+# --- Appuis : pieds des 4 montants encastrés sur les fondations
+BLOQ = AFFE_CHAR_MECA(MODELE=MO, DDL_IMPO=_F(GROUP_NO='BASE', DX=0, DY=0, DZ=0, DRX=0, DRY=0, DRZ=0))
+POIDS = AFFE_CHAR_MECA(MODELE=MO, PESANTEUR=_F(GRAVITE=9810.0, DIRECTION=(0.0, 0.0, -1.0)))
+# --- Vent d'ouragan (ASCE 7) suivant +Y : q(z) = 0,613 Kz Kd V^2, Kz = 2,01 (z/zg)^(2/alpha), exposition D
+V = 75.1          # m/s, rafale 3 s de calcul, zone côtière « Seaward » (168 mph)
+KD, G = 0.85, 0.85
+def qz(z):        # pression dynamique en N/m2, z en mm
+    zz = max(z/1000.0, 4.6)
+    return 0.613*2.01*(zz/213.36)**(2.0/11.5)*KD*V**2
+# force par unité de longueur (N/mm) = q * G * Cf * d(m) / 1000 ; Cf*d par famille de barres
+# --- Charge ELU unique (exigée pour les efforts dans les poutres) : 1,2 x poids + vent normal à chaque barre
+# composante normale du vent : w (e_Y - t_Y t), t = direction de la barre ; poids linéique rho.A.g
+import math
+A_M = 1000.0**2 - 920.0**2; A_T = math.pi*(610.0-20.0)*20.0; A_D = math.pi*(406.0-16.0)*16.0; A_C = 1000.0**2 - 800.0**2
+ELU = AFFE_CHAR_MECA_F(MODELE=MO, FORCE_POUTRE=(
+    _F(GROUP_MA='C00', FX=FORMULE(VALE='-0.000000*qz(Z)*G*2.0*0.6/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FY=FORMULE(VALE='1.000000*qz(Z)*G*2.0*0.6/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FZ=FORMULE(VALE='-0.000000*qz(Z)*G*2.0*0.6/1000.0-1.2*M_BRAS/L_BRAS*9810.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z')),  # BRAS t=[0.0, 0.0, 1.0]
+    _F(GROUP_MA='C01', FX=FORMULE(VALE='-0.000000*qz(Z)*G*2.0*0.6/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FY=FORMULE(VALE='1.000000*qz(Z)*G*2.0*0.6/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FZ=FORMULE(VALE='-0.000000*qz(Z)*G*2.0*0.6/1000.0-1.2*M_BRAS/L_BRAS*9810.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z')),  # BRAS t=[1.0, 0.0, 0.0]
+    _F(GROUP_MA='C02', FX=FORMULE(VALE='-0.000000*qz(Z)*G*2.0*0.6/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FY=FORMULE(VALE='1.000000*qz(Z)*G*2.0*0.6/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FZ=FORMULE(VALE='-0.000000*qz(Z)*G*2.0*0.6/1000.0-1.2*M_QD/L_QD*9810.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z')),  # BRAS_QD t=[1.0, 0.0, 0.0]
+    _F(GROUP_MA='C03', FX=FORMULE(VALE='-0.000000*qz(Z)*G*2.0*1.0/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FY=FORMULE(VALE='0.000000*qz(Z)*G*2.0*1.0/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FZ=FORMULE(VALE='-0.000000*qz(Z)*G*2.0*1.0/1000.0-1.2*RHO*A_C*9810.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z')),  # CHARIOT t=[0.0, 1.0, 0.0]
+    _F(GROUP_MA='C04', FX=FORMULE(VALE='0.000000*qz(Z)*G*1.2*0.406/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FY=FORMULE(VALE='1.000000*qz(Z)*G*1.2*0.406/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FZ=FORMULE(VALE='-0.000000*qz(Z)*G*1.2*0.406/1000.0-1.2*RHO*A_D*9810.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z')),  # DIAGONALE t=[-0.7435, 0.0, 0.6687]
+    _F(GROUP_MA='C05', FX=FORMULE(VALE='0.000000*qz(Z)*G*1.2*0.406/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FY=FORMULE(VALE='0.447208*qz(Z)*G*1.2*0.406/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FZ=FORMULE(VALE='0.497178*qz(Z)*G*1.2*0.406/1000.0-1.2*RHO*A_D*9810.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z')),  # DIAGONALE t=[0.0, -0.7435, 0.6687]
+    _F(GROUP_MA='C06', FX=FORMULE(VALE='-0.000000*qz(Z)*G*1.2*0.406/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FY=FORMULE(VALE='0.447208*qz(Z)*G*1.2*0.406/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FZ=FORMULE(VALE='-0.497178*qz(Z)*G*1.2*0.406/1000.0-1.2*RHO*A_D*9810.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z')),  # DIAGONALE t=[0.0, 0.7435, 0.6687]
+    _F(GROUP_MA='C07', FX=FORMULE(VALE='-0.000000*qz(Z)*G*1.2*0.406/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FY=FORMULE(VALE='1.000000*qz(Z)*G*1.2*0.406/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FZ=FORMULE(VALE='-0.000000*qz(Z)*G*1.2*0.406/1000.0-1.2*RHO*A_D*9810.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z')),  # DIAGONALE t=[0.7435, 0.0, 0.6687]
+    _F(GROUP_MA='C08', FX=FORMULE(VALE='-0.000000*qz(Z)*G*2.0*1.0/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FY=FORMULE(VALE='1.000000*qz(Z)*G*2.0*1.0/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FZ=FORMULE(VALE='-0.000000*qz(Z)*G*2.0*1.0/1000.0-1.2*RHO*A_M*9810.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z')),  # MONTANT t=[0.0, 0.0, 1.0]
+    _F(GROUP_MA='C09', FX=FORMULE(VALE='0.499990*qz(Z)*G*1.2*0.61/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FY=FORMULE(VALE='0.500010*qz(Z)*G*1.2*0.61/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FZ=FORMULE(VALE='-0.000000*qz(Z)*G*1.2*0.61/1000.0-1.2*RHO*A_T*9810.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z')),  # TRAVERSE t=[-0.7071, 0.7071, 0.0]
+    _F(GROUP_MA='C10', FX=FORMULE(VALE='-0.000000*qz(Z)*G*1.2*0.61/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FY=FORMULE(VALE='0.000000*qz(Z)*G*1.2*0.61/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FZ=FORMULE(VALE='-0.000000*qz(Z)*G*1.2*0.61/1000.0-1.2*RHO*A_T*9810.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z')),  # TRAVERSE t=[0.0, 1.0, 0.0]
+    _F(GROUP_MA='C11', FX=FORMULE(VALE='-0.499990*qz(Z)*G*1.2*0.61/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FY=FORMULE(VALE='0.500010*qz(Z)*G*1.2*0.61/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FZ=FORMULE(VALE='-0.000000*qz(Z)*G*1.2*0.61/1000.0-1.2*RHO*A_T*9810.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z')),  # TRAVERSE t=[0.7071, 0.7071, 0.0]
+    _F(GROUP_MA='C12', FX=FORMULE(VALE='-0.000000*qz(Z)*G*1.2*0.61/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FY=FORMULE(VALE='1.000000*qz(Z)*G*1.2*0.61/1000.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z'), FZ=FORMULE(VALE='-0.000000*qz(Z)*G*1.2*0.61/1000.0-1.2*RHO*A_T*9810.0', qz=qz, G=G, RHO=RHO, A_M=A_M, A_T=A_T, A_D=A_D, A_C=A_C, M_BRAS=M_BRAS, L_BRAS=L_BRAS, M_QD=M_QD, L_QD=L_QD, NOM_PARA='Z')),  # TRAVERSE t=[1.0, 0.0, 0.0]
+    ))
+# --- Cas 1 : poids propre + bras (tour seule avant la pose du lanceur)
+R1 = MECA_STATIQUE(MODELE=MO, CHAM_MATER=CM, CARA_ELEM=CARA, EXCIT=(_F(CHARGE=BLOQ), _F(CHARGE=POIDS)))
+# --- Cas 2 : 1,2 x poids + 1,0 x vent d'ouragan (combinaison ELU ASCE 7)
+R2 = MECA_STATIQUE(MODELE=MO, CHAM_MATER=CM, CARA_ELEM=CARA,
+                   EXCIT=(_F(CHARGE=BLOQ), _F(CHARGE=ELU)))
+for R in (R1, R2):
+    CALC_CHAMP(reuse=R, RESULTAT=R, CONTRAINTE=('SIPM_ELNO', 'EFGE_ELNO'), FORCE='REAC_NODA')
+# --- Modes propres (masses : structure + bras)
+ASSEMBLAGE(MODELE=MO, CHAM_MATER=CM, CARA_ELEM=CARA, CHARGE=BLOQ, NUME_DDL=CO('NU'),
+           MATR_ASSE=(_F(MATRICE=CO('K'), OPTION='RIGI_MECA'), _F(MATRICE=CO('M'), OPTION='MASS_MECA')))
+MOD = CALC_MODES(MATR_RIGI=K, MATR_MASS=M, OPTION='PLUS_PETITE', CALC_FREQ=_F(NMAX_FREQ=6), SOLVEUR_MODAL=_F(DIM_SOUS_ESPACE=60))
+MOD = NORM_MODE(reuse=MOD, MODE=MOD, NORME='TRAN')
+# --- Flambement linéaire de la tour sous le cas ELU (1,2 x poids + vent) : facteur de charge critique
+SIG2 = CREA_CHAMP(TYPE_CHAM='ELGA_SIEF_R', OPERATION='EXTR', RESULTAT=R2, NOM_CHAM='SIEF_ELGA', NUME_ORDRE=1)
+ASSEMBLAGE(MODELE=MO, CHAM_MATER=CM, CARA_ELEM=CARA, CHARGE=BLOQ, NUME_DDL=NU,
+           MATR_ASSE=_F(MATRICE=CO('KG'), OPTION='RIGI_GEOM', SIEF_ELGA=SIG2))
+FLA = CALC_MODES(MATR_RIGI=K, MATR_RIGI_GEOM=KG, TYPE_RESU='MODE_FLAMB', OPTION='PLUS_PETITE',
+                 CALC_CHAR_CRIT=_F(NMAX_CHAR_CRIT=6), SOLVEUR_MODAL=_F(DIM_SOUS_ESPACE=80))
+TFL = RECU_TABLE(CO=FLA, NOM_PARA='CHAR_CRIT')
+IMPR_TABLE(TABLE=TFL, UNITE=8)
+# --- Sorties
+IMPR_RESU(FORMAT='MED', UNITE=80, RESU=(_F(RESULTAT=R1, NOM_RESU_MED='POIDS'), _F(RESULTAT=R2, NOM_RESU_MED='VENT'),
+                                        _F(RESULTAT=MOD, NOM_RESU_MED='MODES'), _F(RESULTAT=FLA, NOM_RESU_MED='FLAMB')))
+MASSE = POST_ELEM(MODELE=MO, CHAM_MATER=CM, CARA_ELEM=CARA, MASS_INER=_F(GROUP_MA=('MONTANT', 'TRAVERSE', 'DIAGONALE', 'BRAS', 'BRAS_QD', 'CHARIOT')))
+IMPR_TABLE(TABLE=MASSE, UNITE=8, NOM_PARA=('LIEU', 'MASSE', 'CDG_Z'))
+for nom, R in (('POIDS', R1), ('VENT', R2)):
+    for g in ('SOMMET', 'BOUT_BRAS', 'BOUT_QD'):
+        T = POST_RELEVE_T(ACTION=_F(OPERATION='EXTRACTION', INTITULE=nom+'_'+g, RESULTAT=R, NOM_CHAM='DEPL', GROUP_NO=g, NOM_CMP=('DX', 'DY', 'DZ')))
+        IMPR_TABLE(TABLE=T, UNITE=8, NOM_PARA=('INTITULE', 'NOEUD', 'DX', 'DY', 'DZ'))
+    T = POST_RELEVE_T(ACTION=_F(OPERATION='EXTRACTION', INTITULE=nom+'_REAC', RESULTAT=R, NOM_CHAM='REAC_NODA', GROUP_NO='BASE', RESULTANTE=('DX', 'DY', 'DZ'), MOMENT=('DRX', 'DRY', 'DRZ'), POINT=(14000.0, 0.0, 0.0)))
+    IMPR_TABLE(TABLE=T, UNITE=8)
+    for cham, u in (('SIPM_ELNO', 10 if nom == 'POIDS' else 11), ('EFGE_ELNO', 12 if nom == 'POIDS' else 13)):
+        T = CREA_TABLE(RESU=_F(RESULTAT=R, NOM_CHAM=cham, TOUT='OUI', TOUT_CMP='OUI'))
+        IMPR_TABLE(TABLE=T, UNITE=u, FORMAT='TABLEAU', SEPARATEUR=';')
+# déplacements nodaux (poids, ELU, mode propre 1, mode de flambement 1) pour le rendu ParaView
+for u, R, opt in ((21, R1, {}), (22, R2, {}), (23, MOD, {'NUME_ORDRE': 1}), (24, FLA, {'NUME_ORDRE': 1})):
+    T = CREA_TABLE(RESU=_F(RESULTAT=R, NOM_CHAM='DEPL', TOUT='OUI', NOM_CMP=('DX', 'DY', 'DZ'), **opt))
+    IMPR_TABLE(TABLE=T, UNITE=u, FORMAT='TABLEAU', SEPARATEUR=';')
+TF = RECU_TABLE(CO=MOD, NOM_PARA=('FREQ', 'MASS_EFFE_DX', 'MASS_EFFE_DY', 'MASS_EFFE_DZ'))
+IMPR_TABLE(TABLE=TF, UNITE=8)
+FIN()

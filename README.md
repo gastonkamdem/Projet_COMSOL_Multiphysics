@@ -73,7 +73,7 @@ La [présentation de la catégorie](4_Mecanique_des_fluides_CFD) explique ce qu'
 | Étude | Problème traité | Compétences mobilisées |
 |---|---|---|
 | [P02 : hélicoptère léger](6_Structures_composites_et_aeronautiques/P02_fuselage_helicoptere) | Le mât, les cadres et le réservoir fatiguent sous l'effet du rotor. | Composite pli par pli, dynamique transitoire, rotors en rotation |
-| [Starship / Super Heavy](Starship_Multiphysics_COMSOL) | Les parois du lanceur doivent tenir du pas de tir à la séparation des étages. | Similitude de réplique, coques sous pression, réponse à l'allumage |
+| [Starship / Super Heavy](Starship_Multiphysics_COMSOL) | La tour de lancement doit tenir seule sous son poids et sous un ouragan (Code_Aster) ; les parois du lanceur doivent tenir du pas de tir à la séparation des étages (COMSOL). | Treillis de poutres, vent ASCE 7, flambement (Code_Aster) ; similitude de réplique, coques sous pression, réponse à l'allumage (COMSOL) |
 
 ## Compétences
 

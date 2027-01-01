@@ -1,5 +1,114 @@
 # Starship / Super Heavy : contraintes dans les parois du pas de tir à la séparation
 
+Le projet a deux parties :
+- **A.** la tour de lancement seule, calculée avec **Code_Aster** (SALOME-MECA 2025) avant la pose du lanceur ;
+- **B.** le lanceur, calculé avec **COMSOL Multiphysics**.
+
+## Partie A – La tour de lancement seule, avant la pose du lanceur (Code_Aster)
+
+![Tour de lancement calculée avec Code_Aster](Animations/Tour_CodeAster.gif)
+
+*Animation : les couleurs sont les contraintes calculées par Code_Aster. La tour tourne d'abord sous son poids, puis le vent monte jusqu'au cas de calcul, avant des vues rapprochées des zones les plus chargées. Pendant la montée du vent, chaque image est une vraie combinaison linéaire des deux calculs Code_Aster. La rotation de la caméra est une mise en scène. Le sol, la dalle, la mer et le ciel sont construits dans ParaView et ne sont pas calculés. Vidéo : [Tour_CodeAster.mp4](Animations/Tour_CodeAster.mp4).*
+
+### A.1 Le problème
+Avant de poser 5 000 t de lanceur à côté d'elle, la tour doit tenir seule. Elle porte déjà ses bras de levage en porte-à-faux (plus de 280 t à 130 m de haut) et doit résister à un ouragan sur la côte du Texas.
+
+> **Question technique** : la tour est-elle assez raide et assez résistante sous son propre poids, puis sous l'ouragan de calcul ? Où sont les barres les plus chargées ?
+
+### A.2 Données et hypothèses
+| Grandeur | Valeur | Source / statut |
+|---|---|---|
+| Géométrie | Tour du modèle COMSOL (partie B) à l'échelle réelle : 138,5 m, section 11 × 11 m, 14 étages en croix de Saint-André | modèle du projet (la tour réelle mesure 146 m) |
+| Acier | S355, $E$ = 210 GPa, $R_e$ = 355 MPa | hypothèse |
+| Montants | caisson 1 000 × 40 mm | hypothèse de dimensionnement |
+| Traverses / diagonales | tubes Ø 610 × 20 / Ø 406 × 16 mm | hypothèse de dimensionnement |
+| Bras de levage + chariots | 293 t à 129–132 m, porte-à-faux de 14,6 m | hypothèse (ordre de grandeur publié : « des centaines de tonnes ») |
+| Bras d'alimentation (QD) | 60 t à 92 m | hypothèse |
+| Vent d'ouragan | 75 m/s (168 mph), rafale de 3 s, zone côtière « Seaward » du Texas (ASCE 7-10), exposition D | valeur réglementaire |
+| Cas 1 : tour seule | poids propre + bras | — |
+| Cas 2 : ouragan (ELU) | 1,2 × poids + vent, sans masquage entre faces (prudent) | ASCE 7 |
+
+### A.3 Modèle Code_Aster
+| Modèle (1 697 poutres, 1 460 nœuds) | Conditions aux limites et charges |
+|---|---|
+| ![](Figures/tour_modele.png) | ![](Figures/tour_conditions_limites.png) |
+
+| Où | Commande Code_Aster | Ce qu'elle représente |
+|---|---|---|
+| Toutes les barres | `AFFE_MODELE`, modélisation `POU_D_T` | poutres de Timoshenko |
+| Montants, traverses, diagonales, bras | `AFFE_CARA_ELEM`, sections `RECTANGLE` creuse et `CERCLE` creux | profils du tableau A.2 |
+| 4 pieds | `AFFE_CHAR_MECA`, `DDL_IMPO` (6 degrés bloqués) | encastrement sur les fondations |
+| Toute la tour | `PESANTEUR` | poids propre ; masse des bras par masse volumique équivalente |
+| Chaque famille de barres | `AFFE_CHAR_MECA_F`, `FORCE_POUTRE` | vent normal à la barre, $q(z)$ variable avec la hauteur, + poids |
+| Études | `MECA_STATIQUE`, `CALC_MODES` (fréquences puis flambement) | statique, modes propres, facteur de flambement |
+
+![Maillage du pied de tour](Figures/tour_maillage.png)
+
+### A.4 Résultats
+
+**Cas 1 : tour seule, avant la pose du lanceur**
+
+![](Figures/tour_poids_propre.png)
+
+| Famille (calcul Code_Aster) | Contrainte max | Taux de travail (flambement compris) |
+|---|---|---|
+| Bras de levage (attache) | 174 MPa | 0,49 |
+| Montants | 98 MPa | 0,28 |
+| Diagonales / traverses | 61 / 47 MPa | 0,18 / 0,13 |
+
+Toutes les barres restent sous la moitié de leur capacité. Le porte-à-faux des bras fait pencher la tête de tour de **95 mm** vers le lanceur, soit $H$/1 460, et le bout des bras descend de 85 mm. La tour est donc **raide et résistante avant la pose du lanceur**. Ce dévers de 95 mm est à reprendre au montage, par exemple par un réglage de verticalité, pour que les bras arrivent bien en face des points de prise du lanceur.
+
+**Cas 2 : ouragan de calcul**
+
+| Pied de tour | Attache des bras |
+|---|---|
+| ![](Figures/tour_pied.png) | ![](Figures/tour_bras.png) |
+
+| Grandeur (calcul Code_Aster) | Valeur |
+|---|---|
+| Bras de levage : contrainte / taux de travail | 281 MPa / 0,79 |
+| Montants sous le vent, au pied : contrainte / compression | 277 MPa / 32,4 MN, taux de travail 0,81 |
+| Diagonales du premier étage | 182 MPa, taux de travail 0,59 |
+| Déplacement en tête | 905 mm ($H$/153) |
+| Facteur critique de flambement global $\alpha_{cr}$ | 9,4 |
+| Fréquences propres | 0,40 Hz (flexion Y), 0,43 Hz (flexion X), 0,81 Hz (3ᵉ mode, sans masse effective en translation : torsion) |
+
+- **Pied de tour** : les montants sous le vent sont les barres les plus chargées. Le moment de renversement du vent (642 MN·m) s'y transforme en compression. Avec un taux de travail de 0,81, il reste environ 20 % de marge.
+- **Attache des bras** : le porte-à-faux en flexion, sous poids et vent, y donne la contrainte maximale, 281 MPa.
+- **Flambement** : $\alpha_{cr}$ = 9,4, juste sous la limite de 10 de l'Eurocode 3 en dessous de laquelle les effets du second ordre doivent être pris en compte. Ces effets majorent les efforts d'environ 12 % ($1/(1-1/\alpha_{cr})$), ce qui porte le taux des montants à environ 0,91. La tour tient, mais sans grande réserve.
+
+### A.5 Vérification à la main
+| Grandeur | Formule | Main | Code_Aster | Écart |
+|---|---|---|---|---|
+| Masse totale | $\sum \rho A L$ + bras | 1 477 t | 1 477 t | 0 % |
+| Vent total | $\int q(z)\,G\,C_f\,d\,dz$ | 8,15 MN | 8,24 MN | 1,1 % |
+| Moment de renversement | $\int q(z)\,G\,C_f\,d\,z\,dz$ | 636 MN·m | 642 MN·m | 0,9 % |
+| Montant sous le vent | $M/(2b) + 1{,}2\,m g/4$ | 33,3 MN | 32,4 MN | 2,8 % |
+| Flèche en tête | flexion $\int M (H-z)/(EI)\,dz$ + cisaillement des croix | 936 mm | 905 mm | 3,4 % |
+| 1ʳᵉ fréquence | Rayleigh, console | 0,44 Hz | 0,40 Hz | 10 % (Rayleigh majore) |
+
+Variables : $q(z)$ est la pression dynamique du vent à la hauteur $z$, $G$ = 0,85 le facteur de rafale, $C_f$ le coefficient de traînée de la barre (2,0 caisson, 1,2 tube), $d$ sa largeur, $b$ = 11 m l'entraxe des montants, $m$ la masse totale, $EI$ la rigidité de flexion de la tour ($I = 4 A_{montant} (b/2)^2$). Script : [verification_analytique.py](Tour_CodeAster/scripts/verification_analytique.py).
+
+### A.6 Conclusion et limites
+- **Avant la pose du lanceur**, la tour est rigide et largement dimensionnée : taux de travail de 0,49 au maximum, et 95 mm de dévers en tête à rattraper au montage.
+- **Sous l'ouragan de calcul**, la tour tient : taux de travail de 0,81 au maximum (0,91 avec le second ordre). Les montants du pied et les attaches des bras sont les zones à surveiller.
+- **Limites** :
+  - les fréquences propres sont inférieures à 1 Hz, donc la tour est « flexible » au sens de l'ASCE 7. Le facteur de rafale devrait être calculé pour une structure dynamique plutôt que pris à 0,85 ;
+  - les profils sont des hypothèses, ce ne sont pas ceux de la tour réelle ;
+  - ni les assemblages boulonnés ni les fondations n'ont été vérifiés.
+
+### A.7 Refaire le calcul dans SALOME-MECA
+1. Copier le dossier [Tour_CodeAster](Tour_CodeAster) sur le PC. Dans `tour.export`, remplacer le chemin `C:\Users\admin\...` par celui du dossier.
+2. **Lancer le calcul** (c'est ainsi qu'il a été fait) : ouvrir *SALOME-MECA 2025 Shell*, aller dans le dossier, puis taper `C:\SALOME-MECA\2025\W64\CODE_ASTER_17.4\bin\run_aster.bat tour.export`. Le calcul prend moins d'une minute.
+3. **Ou avec AsterStudy** : lancer *SALOME-MECA 2025*, ouvrir le module *AsterStudy*, importer le fichier de commandes `tour.comm`, associer l'unité 20 au maillage `tour.mail` (format ASTER), puis lancer le calcul.
+4. **Résultats** :
+   - `tour.resu` donne la masse, les déplacements, les réactions, les fréquences et le facteur de flambement ;
+   - les fichiers `sipm_*.csv` et `efge_*.csv` donnent les contraintes et les efforts de chaque barre ;
+   - `tour.rmed` s'ouvre dans *ParaVis* : *Warp By Vector* sur `DEPL`, puis coloration par `SIPM_ELNO`.
+5. **Images et animation** : scripts [build_vtu.py](Tour_CodeAster/scripts/build_vtu.py) et [render_tour.py](Tour_CodeAster/scripts/render_tour.py), à lancer avec `pvpython` (ParaView).
+
+## Partie B – Le lanceur (COMSOL Multiphysics)
+
 ![Lancement calculé dans COMSOL](Animations/Starship_lancement_COMSOL.gif)
 
 *Animation : les couleurs sur le lanceur sont les contraintes de von Mises calculées par COMSOL. Le mouvement (montée, séparation) est cinématique. Les panaches orange sont décoratifs : ils ne sont pas calculés. Vidéo complète : [Starship_lancement_COMSOL.mp4](Animations/Starship_lancement_COMSOL.mp4).*
