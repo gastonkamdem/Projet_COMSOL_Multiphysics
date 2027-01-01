@@ -75,6 +75,13 @@ La [présentation de la catégorie](4_Mecanique_des_fluides_CFD) explique ce qu'
 | [P02 : hélicoptère léger](6_Structures_composites_et_aeronautiques/P02_fuselage_helicoptere) | Le mât, les cadres et le réservoir fatiguent sous l'effet du rotor. | Composite pli par pli, dynamique transitoire, rotors en rotation |
 | [Starship / Super Heavy](Starship_Multiphysics_COMSOL) | La tour de lancement doit tenir seule sous son poids et sous un ouragan (Code_Aster) ; les parois du lanceur doivent tenir du pas de tir à la séparation des étages (COMSOL). | Treillis de poutres, vent ASCE 7, flambement (Code_Aster) ; similitude de réplique, coques sous pression, réponse à l'allumage (COMSOL) |
 
+### 7. Études réalisées avec Code_Aster (SALOME-MECA)
+
+| Étude | Problème traité | Compétences mobilisées |
+|---|---|---|
+| [Pylône 500 kV](Pylone_500kV_CodeAster) | Quel vent fait tomber un pylône de ligne très haute tension ? Ruine par flambement du montant au pied vers 62 m/s. | Poutres multifibres, grands déplacements et plasticité, défauts initiaux, pilotage jusqu'à la ruine, dynamique implicite, vérification EN 1993 |
+| [Tour de lancement Starship](Starship_Multiphysics_COMSOL) (partie A) | La tour doit tenir seule sous son poids et sous un ouragan. | Treillis de poutres, vent ASCE 7, modes propres, flambement |
+
 ## Compétences
 
 | Domaine | Ce qui a été mis en œuvre | Études |
@@ -87,5 +94,6 @@ La [présentation de la catégorie](4_Mecanique_des_fluides_CFD) explique ce qu'
 | Aéronautique et spatial | Charges aérodynamiques et de rotor, composites (Tsai-Hill), réservoirs pressurisés sous accélération | P02, P05, Starship |
 | Fluides | CFD turbulente k-ε, pertes de charge, NPSH et cavitation, mélange non isotherme, fluide à seuil (Herschel-Bulkley), similitude de Froude, mouvements en houle | E12, E23, E37, E38, P06 |
 | Multiphysique | Couplage électrothermique, écoulement non isotherme (air + radiateur), régime transitoire | P03, E08 |
+| Code_Aster | Poutres multifibres, grands déplacements, plasticité, flambement, pilotage jusqu'à la ruine, dynamique non linéaire | Pylône 500 kV, tour Starship |
 | Vérification | Calcul analytique de contrôle (RDM, normes, bilans d'énergie et de quantité de mouvement) | Toutes |
 | Post-traitement | Graphes et animations exportés de COMSOL, pilotage par l'API Java et Python (MPh) | Toutes |
