@@ -91,7 +91,7 @@ Les barres voisines (diagonales plus longues, ceintures, diaphragmes, haut du f�
 
 ![Même vent : problème à gauche, solution à droite](animations/pylone_probleme_solution.gif)
 
-*Le vent monte jusqu'à la ruine du pylône d'origine. Chaque panneau affiche le calcul Code_Aster de son pylône au même vent. À gauche, les montants du pied passent au rouge puis flambent. À droite, au même vent, les pieds restent jaunes (environ 250 MPa) et le pylône est debout. Vidéo : [pylone_probleme_solution.mp4](animations/pylone_probleme_solution.mp4).*
+*Toutes choses égales par ailleurs : à chaque image, les deux pylônes sont exactement au même vent, avec les mêmes câbles et les mêmes défauts. Le vent monte jusqu'à l'effondrement du pylône d'origine (227 km/h). À gauche, les montants du pied passent au rouge puis flambent. À droite, au même vent, les pieds restent jaunes et le pylône est debout. La solution est calculée par Code_Aster aux mêmes niveaux de vent que chaque image du problème ([meme_vent.comm](code_aster_solution/meme_vent.comm)). Vidéo : [pylone_probleme_solution.mp4](animations/pylone_probleme_solution.mp4).*
 
 ![Fin de l'animation](images/comparaison_meme_vent.png)
 

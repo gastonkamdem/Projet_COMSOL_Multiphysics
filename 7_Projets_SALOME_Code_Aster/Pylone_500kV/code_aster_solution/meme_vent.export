@@ -1,0 +1,9 @@
+P time_limit 7000
+P memory_limit 6000
+P ncpus 2
+P mpi_nbcpu 1
+F comm C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\7_Projets_SALOME_Code_Aster\Pylone_500kV\code_aster_solution\meme_vent.comm D 1
+F mail C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\7_Projets_SALOME_Code_Aster\Pylone_500kV\code_aster_solution\pylone_imp.mail D 20
+F mess C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\7_Projets_SALOME_Code_Aster\Pylone_500kV\code_aster_solution\meme_vent.mess R 6
+F csv C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\7_Projets_SALOME_Code_Aster\Pylone_500kV\code_aster_solution\mv_efge.csv R 10
+F csv C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\7_Projets_SALOME_Code_Aster\Pylone_500kV\code_aster_solution\mv_depl.csv R 11

@@ -15,7 +15,7 @@ sb = txt[txt.index('SEG2'):txt.index('FINSF', txt.index('SEG2'))]
 el = [(int(m.group(2)), int(m.group(3))) for m in re.finditer(r'^M(\d+) N(\d+) N(\d+)$', sb, flags=re.M)]
 def gno(name): m = re.search(r'GROUP_NO\n' + name + r'\n(.*?)\nFINSF', txt, flags=re.S); return [int(x[1:]) for x in m.group(1).split()]
 PH = [gno(f'PH{i}')[0] for i in range(1, 7)]; GW = [gno('GW1')[0], gno('GW2')[0]]
-FR = json.load(open('frames.json'))['frames']
+FR = json.load(open(os.environ.get('FRAMES', 'frames.json')))['frames']
 fam = sorted(set(eg)); famid = [fam.index(g) for g in eg]
 RAD = {'MONT_A': .16, 'MONT_B': .16, 'MONT_C': .13, 'DIAG_A': .09, 'DIAG_B': .08, 'DIAG_C': .08, 'HORIZ_A': .07, 'HORIZ_C': .08, 'DIAPH': .05, 'CONS_M': .07, 'CONS_T': .045, 'POINTE': .05, 'REDOND': .045}
 def write_tower(fn, U, s):
