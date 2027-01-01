@@ -1,0 +1,10 @@
+P time_limit 1800
+P memory_limit 8000
+P ncpus 4
+P mpi_nbcpu 1
+F comm C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\Pylone_500kV_CodeAster\solution\pylone_lin.comm D 1
+F mail C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\Pylone_500kV_CodeAster\solution\pylone.mail D 20
+F mess C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\Pylone_500kV_CodeAster\solution\lin.mess R 6
+F resu C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\Pylone_500kV_CodeAster\solution\lin.resu R 8
+F csv C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\Pylone_500kV_CodeAster\solution\efge_poids.csv R 10
+F csv C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\Pylone_500kV_CodeAster\solution\efge_vent10.csv R 11

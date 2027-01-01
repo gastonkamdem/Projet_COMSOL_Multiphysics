@@ -65,35 +65,65 @@ Variables : $V$ est la vitesse de rafale à 10 m de hauteur, $z$ la hauteur, $\r
 - **Pourquoi un tel écart** : la vérification réglementaire suppose chaque barre articulée à ses deux bouts, alors que Code_Aster la modélise continue et encastrée aux nœuds. La réalité, avec des assemblages boulonnés, se situe entre les deux.
 
 ## 5. Vérification à la main
-Variables : $M$ est le moment de renversement au pied, $b$ = 12 m l'écartement des pieds, $N_v$ la charge verticale totale, $A$ l'aire du montant L250 × 25, $f_y$ = 355 MPa la limite d'élasticité, $\chi$ le coefficient de flambement (EN 1993-1-1, courbe b) et $k$ le coefficient de longueur de flambement du panneau de 4 m.
+Variables : $M$ est le moment de renversement au pied, $M_{10}$ sa valeur à 10 m/s, $b$ = 12 m l'écartement des pieds, $N_v$ la charge verticale totale, $A$ l'aire du montant, $f_y$ = 355 MPa la limite d'élasticité, $\chi$ le coefficient de flambement (EN 1993-1-1, courbe b) et $k$ le coefficient de longueur de flambement.
 
 $$N_{montant} = \frac{M(V)}{2\,b} + \frac{N_v}{4}, \qquad M(V) = M_{10}\left(\frac{V}{10}\right)^2, \qquad N_{b} = \chi(k)\,A\,f_y$$
 
-| Grandeur | Main | Code_Aster |
+| Grandeur | Problème : main / Code_Aster | Solution : main / Code_Aster |
 |---|---|---|
-| Masse d'acier $\sum \rho A L$ | 62,5 t | 62,5 t |
-| Charge verticale | 782 kN | 782 kN |
-| Flambement du montant, $k$ = 1 (articulé) | 47,7 m/s | — |
-| Flambement du montant, $k$ = 0,5 (continu, encastré) | 60,6 m/s | 61,5 m/s (dernier équilibre) |
-| Écrasement plastique du montant | 65,2 m/s | — |
+| Masse d'acier $\sum \rho A L$ | 62,5 / 62,5 t | 74,9 / 74,9 t |
+| Charge verticale | 782 / 782 kN | 904 / 904 kN |
+| Flambement du montant, longueur libre 4 m (problème) ou 2 m (solution), $k$ = 1 | 47,7 m/s / — | 62,8 m/s / — |
+| Flambement du montant, même longueur, $k$ = 0,5 | 60,6 m/s / 61,5 m/s | 66,7 m/s / 67,1 m/s |
+| Écrasement plastique du montant ($N = A f_y$) | 65,2 m/s / — | 67,6 m/s / — |
 
-Le calcul non linéaire de Code_Aster se place là où on l'attend : entre le flambement d'un montant continu et son écrasement plastique. Script : [verification_analytique.py](scripts/verification_analytique.py).
+Dans les deux cas, le calcul non linéaire de Code_Aster se place entre le flambement du montant continu et son écrasement plastique. Scripts : [problème](scripts/verification_analytique.py), [solution](scripts_solution/verification_analytique.py).
 
-## 6. Préconisations
-- **Montants du pied** : ce sont eux qui décident de la ruine. Passer au L250 × 28 ou doubler la cornière sur les 8 premiers mètres, ou ajouter une barre de maintien à mi-panneau, augmenterait directement la vitesse de ruine.
-- **Diagonales du haut du fût** (L130 × 12) : premières barres à leur limite réglementaire. Un maintien secondaire au croisement ou un profil supérieur relèverait le vent admissible.
-- **Suite de l'étude** :
-  - calculer les câbles par éléments finis, pour la chute en cascade ;
-  - modéliser les assemblages boulonnés et les fondations ;
-  - faire une vraie analyse dynamique des rafales.
+## 6. Solution : pylône renforcé
+Le mécanisme de ruine désigne le montant du pied. La solution modifie uniquement la structure, avec les mêmes câbles, le même vent et les mêmes défauts initiaux.
 
-## 7. Conclusion
-- **Vent de projet** : le pylône, dimensionné pour 40 m/s, y travaille à 85 % de sa capacité réglementaire.
-- **Ruine** : elle survient vers **62 m/s (223 km/h)**, par flambement du montant sous le vent, au pied, sous le moment de renversement dû aux conducteurs.
-- **Limites** :
+| Ce qui change (en couleur) | Pied de tour renforcé |
+|---|---|
+| ![](images/ce_qui_change.png) | ![](images/ce_qui_change_pied.png) |
+
+- **Maintiens des montants** (L80 × 8, nouveaux) : dans les 5 premiers panneaux (0 à 20 m), chaque montant est relié au croisement de la croix à mi-hauteur. Sa longueur de flambement passe de 4 m à 2 m.
+- **Montants 0 à 36 m** : L250 × 28 au lieu de L250 × 25.
+- **Diagonales** (L160 × 16 en bas, L150 × 15 au milieu et en haut) et **ceintures** (L120 × 12 et L130 × 12) : renforcées jusqu'à ce qu'aucune famille de barres ne soit moins bonne qu'à l'origine. Un montant plus raide attire en effet des efforts dans les barres voisines. Script : [compare_fam.py](scripts_solution/compare_fam.py).
+- **Prix** : +12,4 t d'acier (74,9 t au lieu de 62,5 t, soit +20 %).
+
+## 7. Comparaison problème / solution
+
+![Même vent croissant : problème à gauche, solution à droite](animations/pylone_probleme_solution.gif)
+
+*Même vent croissant, même calcul Code_Aster pour les deux pylônes. Chaque panneau affiche la vitesse de son propre calcul : les deux restent au même vent jusqu'à la ruine du problème, puis seule la solution continue. Câbles dessinés par la statique des câbles.*
+
+| Au même vent, environ 226 km/h | À la ruine de la solution |
+|---|---|
+| ![](images/comparaison_226kmh.png) | ![](images/comparaison_ruine.png) |
+
+| Grandeur (calcul Code_Aster) | Problème | Solution |
+|---|---|---|
+| Masse d'acier | 62,5 t | 74,9 t (+20 %) |
+| Première barre à sa limite réglementaire | 43,5 m/s (157 km/h) | 45,8 m/s (165 km/h) |
+| **Dernier équilibre (ruine)** | **61,5 m/s (221 km/h)** | **67,1 m/s (241 km/h)** |
+| Pression de vent de ruine | référence | +19 % |
+| Mécanisme | flambement du montant sous le vent, au pied | écrasement plastique du montant du pied, puis flambement des barres du premier panneau |
+
+| Taux de travail réglementaire à 40 m/s | Montants 0–20 m | Montants 20–36 m | Diagonales bas / milieu / haut | Ceintures fût / consoles |
+|---|---|---|---|---|
+| Problème | 0,79 | 0,59 | 0,63 / 0,75 / 0,85 | 0,78 / 0,83 |
+| Solution | 0,76 | 0,54 | 0,55 / 0,46 / 0,50 | 0,60 / 0,78 |
+
+Aucune famille de barres n'est moins bonne dans la solution ; les consoles, la pointe et les diaphragmes sont inchangés.
+
+## 8. Conclusion
+- **Cause** : le pylône d'origine, dimensionné pour 40 m/s, cède vers 61,5 m/s (221 km/h). Le montant sous le vent flambe au pied, sous le moment de renversement dû pour moitié aux conducteurs.
+- **Solution** : des maintiens à mi-panneau pour les montants du pied, et des cornières plus épaisses là où les efforts se reportent. La ruine recule à 67,1 m/s (241 km/h), soit 19 % de pression de vent en plus, pour 20 % d'acier en plus.
+- **Limite de la solution** : le montant du pied atteint maintenant sa charge d'écrasement plastique. Pour aller plus loin, il faut plus de matière au pied ou un pied plus large, et non plus de maintiens.
+- **Limites de l'étude** :
   - les câbles n'apportent que leurs charges, sans leur masse ni leur propre dynamique ;
-  - les assemblages sont parfaits ;
-  - le calcul s'arrête quand le montant est écrasé, la tour est alors en train de tomber.
+  - les assemblages sont parfaits et les fondations ne sont pas modélisées ;
+  - le calcul s'arrête quand le montant est écrasé, la tour étant alors en train de tomber.
 
 ## Annexe : refaire l'étude dans SALOME-MECA
 1. Copier le dossier [code_aster](code_aster). Dans `lin.export` et `ruine.export`, remplacer le chemin `C:\Users\admin\...` par celui du dossier.
@@ -105,5 +135,7 @@ Le calcul non linéaire de Code_Aster se place là où on l'attend : entre le fl
    - les fichiers `.csv` donnent les efforts de chaque barre à chaque pas.
 4. Vérifier les barres selon l'Eurocode : [vcrit.py](scripts/vcrit.py) ; redimensionner : [dimensionne.py](scripts/dimensionne.py).
 5. Images et animation : [build_frames.py](scripts/build_frames.py) puis `pvpython` [render_pylone.py](scripts/render_pylone.py) (ParaView).
+
+**Solution** : mêmes étapes avec le dossier [code_aster_solution](code_aster_solution) ; la géométrie et les sections renforcées sont dans [scripts_solution](scripts_solution).
 
 La géométrie, les défauts initiaux et les fichiers de commandes sont générés par [mesh_pylone.py](scripts/mesh_pylone.py), [imperfections.py](scripts/imperfections.py) et [gen_comm.py](scripts/gen_comm.py).

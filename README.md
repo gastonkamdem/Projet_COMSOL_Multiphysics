@@ -79,7 +79,7 @@ La [présentation de la catégorie](4_Mecanique_des_fluides_CFD) explique ce qu'
 
 | Étude | Problème traité | Compétences mobilisées |
 |---|---|---|
-| [Pylône 500 kV](Pylone_500kV_CodeAster) | Quel vent fait tomber un pylône de ligne très haute tension ? Ruine par flambement du montant au pied vers 62 m/s. | Poutres multifibres, grands déplacements et plasticité, défauts initiaux, pilotage jusqu'à la ruine, dynamique implicite, vérification EN 1993 |
+| [Pylône 500 kV](Pylone_500kV_CodeAster) | Quel vent fait tomber un pylône de ligne très haute tension ? Ruine par flambement du montant au pied à 221 km/h ; le pylône renforcé tient jusqu'à 241 km/h. | Poutres multifibres, grands déplacements et plasticité, défauts initiaux, pilotage jusqu'à la ruine, dynamique implicite, vérification EN 1993 |
 | [Tour de lancement Starship](Starship_Multiphysics_COMSOL) (partie A) | La tour doit tenir seule sous son poids et sous un ouragan. | Treillis de poutres, vent ASCE 7, modes propres, flambement |
 
 ## Compétences
