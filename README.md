@@ -85,7 +85,7 @@ La [présentation de la catégorie](4_Mecanique_des_fluides_CFD) explique ce qu'
 | Dynamique rapide | Dynamique explicite, contact, plasticité, choc entre véhicules | E15 bis, Collision |
 | Fatigue | Concentration de contrainte, ISO 6336, Smith-Watson-Topper, durée de vie en nombre de vols | E01, E16, P05 |
 | Aéronautique et spatial | Charges aérodynamiques et de rotor, composites (Tsai-Hill), réservoirs pressurisés sous accélération | P02, P05, Starship |
-| Fluides | CFD turbulente k-ε, pertes de charge, similitude de Froude, mouvements en houle | E12, P06 |
-| Multiphysique | Couplage électrothermique, régime transitoire | P03 |
+| Fluides | CFD turbulente k-ε, pertes de charge, NPSH et cavitation, mélange non isotherme, fluide à seuil (Herschel-Bulkley), similitude de Froude, mouvements en houle | E12, E23, E37, E38, P06 |
+| Multiphysique | Couplage électrothermique, écoulement non isotherme (air + radiateur), régime transitoire | P03, E08 |
 | Vérification | Calcul analytique de contrôle (RDM, normes, bilans d'énergie et de quantité de mouvement) | Toutes |
 | Post-traitement | Graphes et animations exportés de COMSOL, pilotage par l'API Java et Python (MPh) | Toutes |
