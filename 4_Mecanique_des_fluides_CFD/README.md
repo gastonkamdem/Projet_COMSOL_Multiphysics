@@ -50,4 +50,4 @@ La première équation (Navier-Stokes) est le principe fondamental de la dynamiq
 | [E08 : variateur](E08_variateur) | Un variateur se met en défaut dès qu'il fait chaud | Convection forcée : l'air du ventilateur contourne les ailettes | fait |
 | [E38 : té de mélange](E38_te_melange) | Une tuyauterie fissure là où l'eau chaude rencontre l'eau froide | Mélange turbulent (k-ε), eau froide plaquée contre la paroi, fatigue thermique | fait |
 | [E23 : pompe](E23_pompe) | Une pompe fait un bruit de graviers | Cavitation : NPSH disponible trop faible à l'aspiration (k-ε, pression absolue) | fait |
-| E37 : pompage de pâte | Une pompe trop faible pour une pâte | Fluide à seuil (non newtonien) | à venir |
+| [E37 : pompage de pâte](E37_pompage_pate) | Une pompe trop faible pour une pâte | Fluide à seuil (Herschel-Bulkley) : perte de charge et diamètre de ligne | fait |
