@@ -4,6 +4,18 @@ Ce dépôt rassemble des études de simulation que j'ai menées sous COMSOL Mult
 
 *Gaston Kamdem Tchomthoua, ingénieur Conception et Simulation numérique.*
 
+## Projets phares
+
+Les études les plus abouties : modèle réaliste, diagnostic, vérification à la main, solution recalculée dans les mêmes conditions et animation issue du calcul.
+
+| | |
+|---|---|
+| <img src="7_Projets_SALOME_Code_Aster/Pylone_500kV/animations/pylone_probleme_solution.gif" width="420"> | **[Pylône 500 kV (Code_Aster)](7_Projets_SALOME_Code_Aster/Pylone_500kV)**<br>Quel vent fait tomber un pylône de ligne très haute tension ? Calcul non linéaire jusqu'à la ruine : le montant du pied flambe à 221 km/h. Avec un pied élargi de 12 à 16 m, sans barre ajoutée, le pylône tient jusqu'à 260 km/h (+37 % de pression de vent). |
+| <img src="Starship_Multiphysics_COMSOL/Animations/Starship_lancement_COMSOL.gif" width="420"> | **[Starship / Super Heavy](Starship_Multiphysics_COMSOL)**<br>La tour de lancement (Code_Aster) et les parois du lanceur (COMSOL), du pas de tir à la séparation des étages : statique, modes propres, flambement, réservoirs pressurisés. |
+| <img src="2_Dynamique_et_vibrations/P04_train_atterrissage/results/P04_atterrissage_comparaison_iso.gif" width="420"> | **[P04 : train d'atterrissage](2_Dynamique_et_vibrations/P04_train_atterrissage)**<br>L'amortisseur talonne et la jambe plastifie (2,68 g). Une aiguille de dosage ramène l'effort à 1,54 g et toute la jambe sous la limite d'élasticité, sans toucher à la structure. |
+| <img src="Crash_Test_Deux_Vehicules/Animations/Crash_deux_vehicules_deformables_0-10ms_COMSOL.gif" width="420"> | **[Collision frontale de deux berlines](Crash_Test_Deux_Vehicules)**<br>Dynamique explicite avec plasticité et contact : comment la structure avant absorbe l'énergie du choc. |
+| <img src="1_Statique_et_assemblages/Chape_en_U/animations/chape_solution_animation.gif" width="420"> | **[Chape en U de vérin](1_Statique_et_assemblages/Chape_en_U)**<br>La chape plastifie sous 40 kN. Oreilles élargies, congé R10 et semelle de 20 mm : coefficient de sécurité de 0,83 à 1,69 pour 1 kg de plus. |
+
 ## Démarche commune
 
 Toutes les études suivent le même plan, dont l'exemple de référence est la [clé M8](1_Statique_et_assemblages/cle_M8_flexion) :
@@ -75,12 +87,15 @@ La [présentation de la catégorie](4_Mecanique_des_fluides_CFD) explique ce qu'
 | [P02 : hélicoptère léger](6_Structures_composites_et_aeronautiques/P02_fuselage_helicoptere) | Le mât, les cadres et le réservoir fatiguent sous l'effet du rotor. | Composite pli par pli, dynamique transitoire, rotors en rotation |
 | [Starship / Super Heavy](Starship_Multiphysics_COMSOL) | La tour de lancement doit tenir seule sous son poids et sous un ouragan (Code_Aster) ; les parois du lanceur doivent tenir du pas de tir à la séparation des étages (COMSOL). | Treillis de poutres, vent ASCE 7, flambement (Code_Aster) ; similitude de réplique, coques sous pression, réponse à l'allumage (COMSOL) |
 
-### 7. Études réalisées avec Code_Aster (SALOME-MECA)
+### 7. Projets SALOME-MECA (Code_Aster)
+
+Les projets calculés avec Code_Aster, le solveur libre d'EDF, sont regroupés dans le dossier [7_Projets_SALOME_Code_Aster](7_Projets_SALOME_Code_Aster). Ils suivent la même démarche que les études COMSOL.
 
 | Étude | Problème traité | Compétences mobilisées |
 |---|---|---|
-| [Pylône 500 kV](Pylone_500kV_CodeAster) | Quel vent fait tomber un pylône de ligne très haute tension ? Ruine par flambement du montant au pied à 221 km/h ; le pylône renforcé tient jusqu'à 241 km/h. | Poutres multifibres, grands déplacements et plasticité, défauts initiaux, pilotage jusqu'à la ruine, dynamique implicite, vérification EN 1993 |
-| [Tour de lancement Starship](Starship_Multiphysics_COMSOL) (partie A) | La tour doit tenir seule sous son poids et sous un ouragan. | Treillis de poutres, vent ASCE 7, modes propres, flambement |
+| [Pylône 500 kV](7_Projets_SALOME_Code_Aster/Pylone_500kV) | Quel vent fait tomber un pylône de ligne très haute tension ? Ruine par flambement du montant au pied à 221 km/h ; avec le pied élargi à 16 m, le pylône tient jusqu'à 260 km/h. | Poutres multifibres, grands déplacements et plasticité, défauts initiaux, pilotage jusqu'à la ruine, dynamique implicite, vérification EN 1993 |
+
+La tour de lancement du projet [Starship](Starship_Multiphysics_COMSOL) (partie A) a aussi été calculée avec Code_Aster, après l'expiration de la licence COMSOL ; elle reste dans le dossier du projet Starship.
 
 ## Compétences
 
@@ -94,6 +109,6 @@ La [présentation de la catégorie](4_Mecanique_des_fluides_CFD) explique ce qu'
 | Aéronautique et spatial | Charges aérodynamiques et de rotor, composites (Tsai-Hill), réservoirs pressurisés sous accélération | P02, P05, Starship |
 | Fluides | CFD turbulente k-ε, pertes de charge, NPSH et cavitation, mélange non isotherme, fluide à seuil (Herschel-Bulkley), similitude de Froude, mouvements en houle | E12, E23, E37, E38, P06 |
 | Multiphysique | Couplage électrothermique, écoulement non isotherme (air + radiateur), régime transitoire | P03, E08 |
-| Code_Aster | Poutres multifibres, grands déplacements, plasticité, flambement, pilotage jusqu'à la ruine, dynamique non linéaire | Pylône 500 kV, tour Starship |
+| Code_Aster (SALOME-MECA) | Poutres multifibres, grands déplacements, plasticité, flambement, pilotage jusqu'à la ruine, dynamique non linéaire | Pylône 500 kV, tour Starship |
 | Vérification | Calcul analytique de contrôle (RDM, normes, bilans d'énergie et de quantité de mouvement) | Toutes |
-| Post-traitement | Graphes et animations exportés de COMSOL, pilotage par l'API Java et Python (MPh) | Toutes |
+| Post-traitement | Graphes et animations exportés de COMSOL, pilotage par l'API Java et Python (MPh) ; ParaView pour les résultats Code_Aster | Toutes |

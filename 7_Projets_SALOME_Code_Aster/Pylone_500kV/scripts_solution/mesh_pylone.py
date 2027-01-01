@@ -16,8 +16,9 @@ def bar(a, b, g, n=NSUB):
 def xbar(a, b, c, d, g):                    # croix de Saint-André : deux barres reliées au croisement (milieu)
     m = [(a[i]+b[i]+c[i]+d[i])/4 for i in range(3)]
     bar(a, m, g, 2); bar(m, b, g, 2); bar(c, m, g, 2); bar(m, d, g, 2)
+B0 = 8000.0                                 # SOLUTION : empattement élargi, pied de 16 m au lieu de 12 m (aucune barre ajoutée)
 def hw(z):                                  # demi-largeur du fût
-    if z <= 36000: return 6000 - 3000*z/36000
+    if z <= 36000: return B0 - (B0 - 3000)*z/36000
     if z <= 60000: return 3000
     return 3000 - 2000*(z-60000)/6000
 Z = [0, 4000, 8000, 12000, 16000, 20000, 24000, 28000, 32000, 36000, 40000, 44000, 48000, 52000, 56000, 60000, 63000, 66000]
@@ -29,10 +30,6 @@ for k in range(len(Z)-1):
     for i in range(4): bar(c0[i], c1[i], leg_g(z0))                          # montants
     for i in range(4):                                                          # croix sur les 4 faces
         j = (i+1) % 4; xbar(c0[i], c1[j], c0[j], c1[i], br_g(z0) if z1 <= 60000 else 'POINTE')
-        if z1 <= 20000:                  # RENFORT : maintien des montants à mi-panneau (vers le croisement de la croix)
-            m = [(c0[i][q]+c1[j][q]+c0[j][q]+c1[i][q])/4 for q in range(3)]
-            for leg in (i, j):
-                pm = [(c0[leg][q]+c1[leg][q])/2 for q in range(3)]; bar(pm, m, 'REDOND', 2)
 for z in Z[1:]:
     c = corners(z)
     if z < 36000 and z != 20000: continue                                       # fût en croix : pas de ceinture

@@ -1,6 +1,6 @@
 """Cornières à ailes égales (mm) : caractéristiques et fibres. Partagé par les fichiers de commandes."""
 import math
-SEC = {'MONT_A': (250, 28), 'MONT_B': (250, 28), 'MONT_C': (200, 20), 'DIAG_A': (160, 16), 'DIAG_B': (150, 15), 'DIAG_C': (150, 15), 'HORIZ_A': (120, 12), 'HORIZ_C': (130, 12), 'DIAPH': (80, 8), 'CONS_M': (90, 9), 'CONS_T': (70, 7), 'POINTE': (80, 8), 'REDOND': (80, 8)}
+SEC = {'MONT_A': (250, 28), 'MONT_B': (250, 25), 'MONT_C': (200, 24), 'DIAG_A': (180, 18), 'DIAG_B': (130, 12), 'DIAG_C': (150, 15), 'HORIZ_A': (120, 12), 'HORIZ_C': (150, 15), 'DIAPH': (130, 12), 'CONS_M': (90, 9), 'CONS_T': (70, 7), 'POINTE': (80, 8)}
 def props(b, t):
     A = t*(2*b - t)
     e = (b*b + b*t - t*t)/(2*(2*b - t))               # centre de gravité depuis le talon
