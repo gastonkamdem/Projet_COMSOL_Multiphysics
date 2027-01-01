@@ -1,6 +1,6 @@
 # Projet COMSOL Multiphysics
 
-Ce dépôt rassemble des études de simulation que j'ai menées sous COMSOL Multiphysics, comme on le ferait dans un bureau d'études. Chaque étude part d'une défaillance concrète : une pièce qui casse, fuit, vibre ou chauffe. La simulation sert à en trouver la cause, puis à vérifier qu'une modification de la pièce corrige le défaut sans en créer un autre ailleurs.
+Ce dépôt rassemble des études de simulation que j'ai menées sous COMSOL Multiphysics et, pour les plus récentes, sous Code_Aster (SALOME-MECA), comme on le ferait dans un bureau d'études. Chaque étude part d'une défaillance concrète : une pièce qui casse, fuit, vibre ou chauffe. La simulation sert à en trouver la cause, puis à vérifier qu'une modification de la pièce corrige le défaut sans en créer un autre ailleurs.
 
 *Gaston Kamdem Tchomthoua, ingénieur Conception et Simulation numérique.*
 
