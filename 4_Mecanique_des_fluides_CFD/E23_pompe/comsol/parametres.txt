@@ -1,0 +1,7 @@
+Qv 30[m^3/h] "Débit de la pompe"
+rhow 972[kg/m^3] "Masse volumique de l'eau à 80 °C"
+pv 47.4[kPa] "Pression de vapeur de l'eau à 80 °C"
+Hs 0.5[m] "Immersion de l'entrée du tuyau sous la surface du bac"
+Kent 0.5 "Coefficient de perte d'entrée dans le tuyau"
+Din 65[mm] "Diamètre de l'aspiration (problème : 65 mm ; solution : 100 mm)"
+pin 101.325[kPa]+rhow*g_const*Hs-(1+Kent)*0.5*rhow*(Qv/(pi*(Din/2)^2))^2 "Pression absolue à l'entrée du tuyau (Bernoulli depuis le bac ouvert)"
