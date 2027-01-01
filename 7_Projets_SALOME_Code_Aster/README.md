@@ -23,4 +23,4 @@ Ouvrir *SALOME-MECA 2025 Shell*, se placer dans le dossier `code_aster`, adapter
 C:\SALOME-MECA\2025\W64\CODE_ASTER_17.4\bin\run_aster.bat ruine.export
 ```
 
-Le pylône a été calculé avec Code_Aster 18.1 ; les fichiers se lancent tels quels avec la version 17.4 de SALOME-MECA 2025 sous Windows.
+Le pylône a été calculé avec Code_Aster 18.1 (Linux). Les fichiers `.export` sont écrits pour la version 17.4 de SALOME-MECA 2025 sous Windows ; ce calcul reste à relancer sur cette version pour comparaison.
