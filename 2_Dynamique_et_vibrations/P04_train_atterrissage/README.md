@@ -55,8 +55,8 @@ Fichiers : [parametres.txt](comsol/parametres.txt), [variables.txt](comsol/varia
 | Couleurs (von Mises), courbes F(t), σ(t), s(t) | calculs COMSOL (inchangés) |
 | Descente de l'avion $x_1$, de la roue $x_2$, course $s = x_1 - x_2$, écrasement du pneu | modèle à 2 masses de l'amortisseur, appliqué en déformation d'affichage |
 | Pliage du compas | interpolation linéaire entre ses deux articulations (affichage) |
-| Rotation des roues, défilement de la piste | décor, vitesse horizontale supposée de 70 m/s (non calculée) |
-| Piste, marquages, ombre de contact, ciel | décor, hors du domaine de calcul |
+| Rotation des roues, défilement de la piste | décor, vitesse horizontale supposée de 70 m/s (non calculée), dessiné en Python |
+| Piste, marquages, ombre de contact, ciel | décor dessiné en Python (pas dans COMSOL), avec la même caméra que COMSOL, puis le train rendu par COMSOL est superposé |
 
 Scripts : [P04_rendu_atterrissage_v2.java](scripts/P04_rendu_atterrissage_v2.java) (images COMSOL), [P04_scene_piste.py](scripts/P04_scene_piste.py), [P04_graphiques.py](scripts/P04_graphiques.py), [P04_assemblage.py](scripts/P04_assemblage.py).
 
