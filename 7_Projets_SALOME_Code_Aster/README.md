@@ -5,6 +5,7 @@ Ce dossier regroupe les études calculées avec **Code_Aster**, le solveur élé
 | Étude | Problème traité | Résultat |
 |---|---|---|
 | [Pylône 500 kV](Pylone_500kV) | Quel vent fait tomber un pylône de ligne très haute tension ? | Ruine à 221 km/h par flambement du montant au pied ; pied élargi de 12 à 16 m : ruine repoussée à 260 km/h |
+| [Crochet de levage 10 t](Crochet_levage_10t) | Un crochet de grue sort de l'épreuve (2 × CMU) ouvert et marqué. | Section ronde : plastification dès 1,33 × CMU ; section trapézoïdale de même masse : 1,98 × CMU, épreuve tenue. Contact barre Ø80 / bec comparé à une force répartie |
 
 ## Organisation de chaque étude
 | Dossier | Contenu |
@@ -23,4 +24,4 @@ Ouvrir *SALOME-MECA 2025 Shell*, se placer dans le dossier `code_aster`, adapter
 C:\SALOME-MECA\2025\W64\CODE_ASTER_17.4\bin\run_aster.bat ruine.export
 ```
 
-Le pylône a été calculé avec Code_Aster 18.1 (Linux). Les fichiers `.export` sont écrits pour la version 17.4 de SALOME-MECA 2025 sous Windows ; ce calcul reste à relancer sur cette version pour comparaison.
+Le pylône et le crochet ont été calculés avec Code_Aster 18.1 (Linux). Les fichiers `.export` sont écrits pour la version 17.4 de SALOME-MECA 2025 sous Windows ; ces calculs restent à relancer sur cette version pour comparaison.

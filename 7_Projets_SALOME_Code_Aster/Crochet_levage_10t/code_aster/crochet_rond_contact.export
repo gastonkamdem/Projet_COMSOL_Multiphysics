@@ -1,0 +1,9 @@
+P time_limit 7000
+P memory_limit 6000
+P ncpus 4
+P mpi_nbcpu 1
+F comm C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\7_Projets_SALOME_Code_Aster\Crochet_levage_10t\code_aster\crochet_rond_contact.comm D 1
+F mail C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\7_Projets_SALOME_Code_Aster\Crochet_levage_10t\code_aster\crochet_rond.mail D 20
+F mess C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\7_Projets_SALOME_Code_Aster\Crochet_levage_10t\code_aster\rond_contact.mess R 6
+F resu C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\7_Projets_SALOME_Code_Aster\Crochet_levage_10t\code_aster\rond_contact.resu R 8
+F rmed C:\Users\admin\Desktop\Projet_COMSOL_Multiphysic\7_Projets_SALOME_Code_Aster\Crochet_levage_10t\code_aster\rond_contact.rmed R 80

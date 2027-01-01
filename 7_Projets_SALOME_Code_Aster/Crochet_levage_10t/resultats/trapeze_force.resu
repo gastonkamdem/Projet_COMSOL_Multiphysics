@@ -1,0 +1,290 @@
+#
+#--------------------------------------------------------------------------------
+##ASTER 18.01.08 CONCEPT 0000000c CALCULE LE 01/01/2027 A 13:31:31 DE TYPE        
+INTITULE         RESU     NOM_CHAM         NUME_ORDRE   INST         DY           DX           QUANTITE        
+REAC_OEIL        0000000b REAC_NODA                   0  0.00000E+00  0.00000E+00 -            -               
+REAC_OEIL        0000000b REAC_NODA                   1  5.00000E-02  4.90599E+03 -            -               
+REAC_OEIL        0000000b REAC_NODA                   2  1.00000E-01  9.81197E+03 -            -               
+REAC_OEIL        0000000b REAC_NODA                   3  1.50000E-01  1.47180E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                   4  2.00000E-01  1.96239E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                   5  2.50000E-01  2.45299E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                   6  3.00000E-01  2.94359E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                   7  3.50000E-01  3.43419E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                   8  4.00000E-01  3.92479E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                   9  4.50000E-01  4.41539E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                  10  5.00000E-01  4.90599E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                  11  5.50000E-01  5.39658E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                  12  6.00000E-01  5.88718E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                  13  6.50000E-01  6.37778E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                  14  7.00000E-01  6.86838E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                  15  7.50000E-01  7.35898E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                  16  8.00000E-01  7.84958E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                  17  8.50000E-01  8.34017E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                  18  9.00000E-01  8.83077E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                  19  9.50000E-01  9.32137E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                  20  1.00000E+00  9.81197E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                  21  1.10000E+00  8.83077E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                  22  1.20000E+00  7.84958E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                  23  1.30000E+00  6.86838E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                  24  1.40000E+00  5.88718E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                  25  1.50000E+00  4.90599E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                  26  1.60000E+00  3.92479E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                  27  1.70000E+00  2.94359E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                  28  1.80000E+00  1.96239E+04 -            -               
+REAC_OEIL        0000000b REAC_NODA                  29  1.90000E+00  9.81197E+03 -            -               
+REAC_OEIL        0000000b REAC_NODA                  30  2.00000E+00 -4.36037E-09 -            -               
+BOUT_BEC         0000000b DEPL                        0  0.00000E+00  0.00000E+00  0.00000E+00 MOMENT_0        
+BOUT_BEC         0000000b DEPL                        0  0.00000E+00  0.00000E+00  0.00000E+00 MOMENT_1        
+BOUT_BEC         0000000b DEPL                        0  0.00000E+00  0.00000E+00  0.00000E+00 MINIMUM         
+BOUT_BEC         0000000b DEPL                        0  0.00000E+00  0.00000E+00  0.00000E+00 MAXIMUM         
+BOUT_BEC         0000000b DEPL                        0  0.00000E+00  0.00000E+00  0.00000E+00 MOYE_INT        
+BOUT_BEC         0000000b DEPL                        0  0.00000E+00  0.00000E+00  0.00000E+00 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                        1  5.00000E-02 -8.51286E-02 -6.56676E-03 MOMENT_0        
+BOUT_BEC         0000000b DEPL                        1  5.00000E-02  2.51331E-03 -4.32568E-03 MOMENT_1        
+BOUT_BEC         0000000b DEPL                        1  5.00000E-02 -1.01531E-01 -1.75509E-02 MINIMUM         
+BOUT_BEC         0000000b DEPL                        1  5.00000E-02 -6.91275E-02 -1.18019E-03 MAXIMUM         
+BOUT_BEC         0000000b DEPL                        1  5.00000E-02 -8.63852E-02 -4.40392E-03 MOYE_INT        
+BOUT_BEC         0000000b DEPL                        1  5.00000E-02 -8.38719E-02 -8.72960E-03 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                        2  1.00000E-01 -1.70257E-01 -1.31335E-02 MOMENT_0        
+BOUT_BEC         0000000b DEPL                        2  1.00000E-01  5.02662E-03 -8.65136E-03 MOMENT_1        
+BOUT_BEC         0000000b DEPL                        2  1.00000E-01 -2.03062E-01 -3.51018E-02 MINIMUM         
+BOUT_BEC         0000000b DEPL                        2  1.00000E-01 -1.38255E-01 -2.36038E-03 MAXIMUM         
+BOUT_BEC         0000000b DEPL                        2  1.00000E-01 -1.72770E-01 -8.80783E-03 MOYE_INT        
+BOUT_BEC         0000000b DEPL                        2  1.00000E-01 -1.67744E-01 -1.74592E-02 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                        3  1.50000E-01 -2.55386E-01 -1.97003E-02 MOMENT_0        
+BOUT_BEC         0000000b DEPL                        3  1.50000E-01  7.53993E-03 -1.29770E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                        3  1.50000E-01 -3.04592E-01 -5.26527E-02 MINIMUM         
+BOUT_BEC         0000000b DEPL                        3  1.50000E-01 -2.07382E-01 -3.54057E-03 MAXIMUM         
+BOUT_BEC         0000000b DEPL                        3  1.50000E-01 -2.59156E-01 -1.32118E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                        3  1.50000E-01 -2.51616E-01 -2.61888E-02 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                        4  2.00000E-01 -3.40514E-01 -2.62670E-02 MOMENT_0        
+BOUT_BEC         0000000b DEPL                        4  2.00000E-01  1.00532E-02 -1.73027E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                        4  2.00000E-01 -4.06123E-01 -7.02036E-02 MINIMUM         
+BOUT_BEC         0000000b DEPL                        4  2.00000E-01 -2.76510E-01 -4.72076E-03 MAXIMUM         
+BOUT_BEC         0000000b DEPL                        4  2.00000E-01 -3.45541E-01 -1.76157E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                        4  2.00000E-01 -3.35488E-01 -3.49184E-02 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                        5  2.50000E-01 -4.25643E-01 -3.28338E-02 MOMENT_0        
+BOUT_BEC         0000000b DEPL                        5  2.50000E-01  1.25666E-02 -2.16284E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                        5  2.50000E-01 -5.07654E-01 -8.77545E-02 MINIMUM         
+BOUT_BEC         0000000b DEPL                        5  2.50000E-01 -3.45637E-01 -5.90095E-03 MAXIMUM         
+BOUT_BEC         0000000b DEPL                        5  2.50000E-01 -4.31926E-01 -2.20196E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                        5  2.50000E-01 -4.19360E-01 -4.36480E-02 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                        6  3.00000E-01 -5.10772E-01 -3.94005E-02 MOMENT_0        
+BOUT_BEC         0000000b DEPL                        6  3.00000E-01  1.50799E-02 -2.59541E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                        6  3.00000E-01 -6.09185E-01 -1.05305E-01 MINIMUM         
+BOUT_BEC         0000000b DEPL                        6  3.00000E-01 -4.14765E-01 -7.08113E-03 MAXIMUM         
+BOUT_BEC         0000000b DEPL                        6  3.00000E-01 -5.18311E-01 -2.64235E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                        6  3.00000E-01 -5.03232E-01 -5.23776E-02 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                        7  3.50000E-01 -5.95900E-01 -4.59673E-02 MOMENT_0        
+BOUT_BEC         0000000b DEPL                        7  3.50000E-01  1.75932E-02 -3.02797E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                        7  3.50000E-01 -7.10715E-01 -1.22856E-01 MINIMUM         
+BOUT_BEC         0000000b DEPL                        7  3.50000E-01 -4.83892E-01 -8.26132E-03 MAXIMUM         
+BOUT_BEC         0000000b DEPL                        7  3.50000E-01 -6.04697E-01 -3.08274E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                        7  3.50000E-01 -5.87104E-01 -6.11072E-02 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                        8  4.00000E-01 -6.81029E-01 -5.25341E-02 MOMENT_0        
+BOUT_BEC         0000000b DEPL                        8  4.00000E-01  2.01065E-02 -3.46054E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                        8  4.00000E-01 -8.12246E-01 -1.40407E-01 MINIMUM         
+BOUT_BEC         0000000b DEPL                        8  4.00000E-01 -5.53020E-01 -9.44151E-03 MAXIMUM         
+BOUT_BEC         0000000b DEPL                        8  4.00000E-01 -6.91082E-01 -3.52313E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                        8  4.00000E-01 -6.70976E-01 -6.98368E-02 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                        9  4.50000E-01 -7.66157E-01 -5.91008E-02 MOMENT_0        
+BOUT_BEC         0000000b DEPL                        9  4.50000E-01  2.26198E-02 -3.89311E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                        9  4.50000E-01 -9.13777E-01 -1.57958E-01 MINIMUM         
+BOUT_BEC         0000000b DEPL                        9  4.50000E-01 -6.22147E-01 -1.06217E-02 MAXIMUM         
+BOUT_BEC         0000000b DEPL                        9  4.50000E-01 -7.77467E-01 -3.96353E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                        9  4.50000E-01 -7.54847E-01 -7.85664E-02 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                       10  5.00000E-01 -8.51286E-01 -6.56676E-02 MOMENT_0        
+BOUT_BEC         0000000b DEPL                       10  5.00000E-01  2.51331E-02 -4.32568E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                       10  5.00000E-01 -1.01531E+00 -1.75509E-01 MINIMUM         
+BOUT_BEC         0000000b DEPL                       10  5.00000E-01 -6.91275E-01 -1.18019E-02 MAXIMUM         
+BOUT_BEC         0000000b DEPL                       10  5.00000E-01 -8.63852E-01 -4.40392E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                       10  5.00000E-01 -8.38719E-01 -8.72960E-02 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                       11  5.50000E-01 -9.36415E-01 -7.22343E-02 MOMENT_0        
+BOUT_BEC         0000000b DEPL                       11  5.50000E-01  2.76464E-02 -4.75825E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                       11  5.50000E-01 -1.11684E+00 -1.93060E-01 MINIMUM         
+BOUT_BEC         0000000b DEPL                       11  5.50000E-01 -7.60402E-01 -1.29821E-02 MAXIMUM         
+BOUT_BEC         0000000b DEPL                       11  5.50000E-01 -9.50238E-01 -4.84431E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                       11  5.50000E-01 -9.22591E-01 -9.60256E-02 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                       12  6.00000E-01 -1.02154E+00 -7.88011E-02 MOMENT_0        
+BOUT_BEC         0000000b DEPL                       12  6.00000E-01  3.01597E-02 -5.19081E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                       12  6.00000E-01 -1.21837E+00 -2.10611E-01 MINIMUM         
+BOUT_BEC         0000000b DEPL                       12  6.00000E-01 -8.29530E-01 -1.41623E-02 MAXIMUM         
+BOUT_BEC         0000000b DEPL                       12  6.00000E-01 -1.03662E+00 -5.28470E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                       12  6.00000E-01 -1.00646E+00 -1.04755E-01 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                       13  6.50000E-01 -1.10667E+00 -8.53678E-02 MOMENT_0        
+BOUT_BEC         0000000b DEPL                       13  6.50000E-01  3.26730E-02 -5.62338E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                       13  6.50000E-01 -1.31990E+00 -2.28162E-01 MINIMUM         
+BOUT_BEC         0000000b DEPL                       13  6.50000E-01 -8.98657E-01 -1.53425E-02 MAXIMUM         
+BOUT_BEC         0000000b DEPL                       13  6.50000E-01 -1.12301E+00 -5.72509E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                       13  6.50000E-01 -1.09034E+00 -1.13485E-01 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                       14  7.00000E-01 -1.19180E+00 -9.19346E-02 MOMENT_0        
+BOUT_BEC         0000000b DEPL                       14  7.00000E-01  3.51863E-02 -6.05595E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                       14  7.00000E-01 -1.42143E+00 -2.45713E-01 MINIMUM         
+BOUT_BEC         0000000b DEPL                       14  7.00000E-01 -9.67785E-01 -1.65226E-02 MAXIMUM         
+BOUT_BEC         0000000b DEPL                       14  7.00000E-01 -1.20939E+00 -6.16548E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                       14  7.00000E-01 -1.17421E+00 -1.22214E-01 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                       15  7.50000E-01 -1.27693E+00 -9.85013E-02 MOMENT_0        
+BOUT_BEC         0000000b DEPL                       15  7.50000E-01  3.76997E-02 -6.48852E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                       15  7.50000E-01 -1.52296E+00 -2.63264E-01 MINIMUM         
+BOUT_BEC         0000000b DEPL                       15  7.50000E-01 -1.03691E+00 -1.77028E-02 MAXIMUM         
+BOUT_BEC         0000000b DEPL                       15  7.50000E-01 -1.29578E+00 -6.60588E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                       15  7.50000E-01 -1.25808E+00 -1.30944E-01 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                       16  8.00000E-01 -1.36206E+00 -1.05068E-01 MOMENT_0        
+BOUT_BEC         0000000b DEPL                       16  8.00000E-01  4.02130E-02 -6.92109E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                       16  8.00000E-01 -1.62449E+00 -2.80815E-01 MINIMUM         
+BOUT_BEC         0000000b DEPL                       16  8.00000E-01 -1.10604E+00 -1.88830E-02 MAXIMUM         
+BOUT_BEC         0000000b DEPL                       16  8.00000E-01 -1.38216E+00 -7.04627E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                       16  8.00000E-01 -1.34195E+00 -1.39674E-01 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                       17  8.50000E-01 -1.44719E+00 -1.11635E-01 MOMENT_0        
+BOUT_BEC         0000000b DEPL                       17  8.50000E-01  4.27263E-02 -7.35365E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                       17  8.50000E-01 -1.72602E+00 -2.98365E-01 MINIMUM         
+BOUT_BEC         0000000b DEPL                       17  8.50000E-01 -1.17517E+00 -2.00632E-02 MAXIMUM         
+BOUT_BEC         0000000b DEPL                       17  8.50000E-01 -1.46855E+00 -7.48666E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                       17  8.50000E-01 -1.42582E+00 -1.48403E-01 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                       18  9.00000E-01 -1.53231E+00 -1.18202E-01 MOMENT_0        
+BOUT_BEC         0000000b DEPL                       18  9.00000E-01  4.52396E-02 -7.78622E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                       18  9.00000E-01 -1.82755E+00 -3.15916E-01 MINIMUM         
+BOUT_BEC         0000000b DEPL                       18  9.00000E-01 -1.24429E+00 -2.12434E-02 MAXIMUM         
+BOUT_BEC         0000000b DEPL                       18  9.00000E-01 -1.55493E+00 -7.92705E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                       18  9.00000E-01 -1.50969E+00 -1.57133E-01 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                       19  9.50000E-01 -1.61744E+00 -1.24768E-01 MOMENT_0        
+BOUT_BEC         0000000b DEPL                       19  9.50000E-01  4.77529E-02 -8.21879E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                       19  9.50000E-01 -1.92908E+00 -3.33467E-01 MINIMUM         
+BOUT_BEC         0000000b DEPL                       19  9.50000E-01 -1.31342E+00 -2.24236E-02 MAXIMUM         
+BOUT_BEC         0000000b DEPL                       19  9.50000E-01 -1.64132E+00 -8.36744E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                       19  9.50000E-01 -1.59357E+00 -1.65862E-01 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                       20  1.00000E+00 -1.70257E+00 -1.31335E-01 MOMENT_0        
+BOUT_BEC         0000000b DEPL                       20  1.00000E+00  5.02662E-02 -8.65136E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                       20  1.00000E+00 -2.03062E+00 -3.51018E-01 MINIMUM         
+BOUT_BEC         0000000b DEPL                       20  1.00000E+00 -1.38255E+00 -2.36038E-02 MAXIMUM         
+BOUT_BEC         0000000b DEPL                       20  1.00000E+00 -1.72770E+00 -8.80783E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                       20  1.00000E+00 -1.67744E+00 -1.74592E-01 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                       21  1.10000E+00 -1.53231E+00 -1.18202E-01 MOMENT_0        
+BOUT_BEC         0000000b DEPL                       21  1.10000E+00  4.52396E-02 -7.78622E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                       21  1.10000E+00 -1.82755E+00 -3.15916E-01 MINIMUM         
+BOUT_BEC         0000000b DEPL                       21  1.10000E+00 -1.24429E+00 -2.12434E-02 MAXIMUM         
+BOUT_BEC         0000000b DEPL                       21  1.10000E+00 -1.55493E+00 -7.92705E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                       21  1.10000E+00 -1.50969E+00 -1.57133E-01 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                       22  1.20000E+00 -1.36206E+00 -1.05068E-01 MOMENT_0        
+BOUT_BEC         0000000b DEPL                       22  1.20000E+00  4.02130E-02 -6.92109E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                       22  1.20000E+00 -1.62449E+00 -2.80815E-01 MINIMUM         
+BOUT_BEC         0000000b DEPL                       22  1.20000E+00 -1.10604E+00 -1.88830E-02 MAXIMUM         
+BOUT_BEC         0000000b DEPL                       22  1.20000E+00 -1.38216E+00 -7.04627E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                       22  1.20000E+00 -1.34195E+00 -1.39674E-01 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                       23  1.30000E+00 -1.19180E+00 -9.19346E-02 MOMENT_0        
+BOUT_BEC         0000000b DEPL                       23  1.30000E+00  3.51863E-02 -6.05595E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                       23  1.30000E+00 -1.42143E+00 -2.45713E-01 MINIMUM         
+BOUT_BEC         0000000b DEPL                       23  1.30000E+00 -9.67785E-01 -1.65226E-02 MAXIMUM         
+BOUT_BEC         0000000b DEPL                       23  1.30000E+00 -1.20939E+00 -6.16548E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                       23  1.30000E+00 -1.17421E+00 -1.22214E-01 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                       24  1.40000E+00 -1.02154E+00 -7.88011E-02 MOMENT_0        
+BOUT_BEC         0000000b DEPL                       24  1.40000E+00  3.01597E-02 -5.19081E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                       24  1.40000E+00 -1.21837E+00 -2.10611E-01 MINIMUM         
+BOUT_BEC         0000000b DEPL                       24  1.40000E+00 -8.29530E-01 -1.41623E-02 MAXIMUM         
+BOUT_BEC         0000000b DEPL                       24  1.40000E+00 -1.03662E+00 -5.28470E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                       24  1.40000E+00 -1.00646E+00 -1.04755E-01 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                       25  1.50000E+00 -8.51286E-01 -6.56676E-02 MOMENT_0        
+BOUT_BEC         0000000b DEPL                       25  1.50000E+00  2.51331E-02 -4.32568E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                       25  1.50000E+00 -1.01531E+00 -1.75509E-01 MINIMUM         
+BOUT_BEC         0000000b DEPL                       25  1.50000E+00 -6.91275E-01 -1.18019E-02 MAXIMUM         
+BOUT_BEC         0000000b DEPL                       25  1.50000E+00 -8.63852E-01 -4.40392E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                       25  1.50000E+00 -8.38719E-01 -8.72960E-02 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                       26  1.60000E+00 -6.81029E-01 -5.25341E-02 MOMENT_0        
+BOUT_BEC         0000000b DEPL                       26  1.60000E+00  2.01065E-02 -3.46054E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                       26  1.60000E+00 -8.12246E-01 -1.40407E-01 MINIMUM         
+BOUT_BEC         0000000b DEPL                       26  1.60000E+00 -5.53020E-01 -9.44151E-03 MAXIMUM         
+BOUT_BEC         0000000b DEPL                       26  1.60000E+00 -6.91082E-01 -3.52313E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                       26  1.60000E+00 -6.70976E-01 -6.98368E-02 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                       27  1.70000E+00 -5.10772E-01 -3.94005E-02 MOMENT_0        
+BOUT_BEC         0000000b DEPL                       27  1.70000E+00  1.50799E-02 -2.59541E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                       27  1.70000E+00 -6.09185E-01 -1.05305E-01 MINIMUM         
+BOUT_BEC         0000000b DEPL                       27  1.70000E+00 -4.14765E-01 -7.08113E-03 MAXIMUM         
+BOUT_BEC         0000000b DEPL                       27  1.70000E+00 -5.18311E-01 -2.64235E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                       27  1.70000E+00 -5.03232E-01 -5.23776E-02 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                       28  1.80000E+00 -3.40514E-01 -2.62670E-02 MOMENT_0        
+BOUT_BEC         0000000b DEPL                       28  1.80000E+00  1.00532E-02 -1.73027E-02 MOMENT_1        
+BOUT_BEC         0000000b DEPL                       28  1.80000E+00 -4.06123E-01 -7.02036E-02 MINIMUM         
+BOUT_BEC         0000000b DEPL                       28  1.80000E+00 -2.76510E-01 -4.72076E-03 MAXIMUM         
+BOUT_BEC         0000000b DEPL                       28  1.80000E+00 -3.45541E-01 -1.76157E-02 MOYE_INT        
+BOUT_BEC         0000000b DEPL                       28  1.80000E+00 -3.35488E-01 -3.49184E-02 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                       29  1.90000E+00 -1.70257E-01 -1.31335E-02 MOMENT_0        
+BOUT_BEC         0000000b DEPL                       29  1.90000E+00  5.02662E-03 -8.65136E-03 MOMENT_1        
+BOUT_BEC         0000000b DEPL                       29  1.90000E+00 -2.03062E-01 -3.51018E-02 MINIMUM         
+BOUT_BEC         0000000b DEPL                       29  1.90000E+00 -1.38255E-01 -2.36038E-03 MAXIMUM         
+BOUT_BEC         0000000b DEPL                       29  1.90000E+00 -1.72770E-01 -8.80783E-03 MOYE_INT        
+BOUT_BEC         0000000b DEPL                       29  1.90000E+00 -1.67744E-01 -1.74592E-02 MOYE_EXT        
+BOUT_BEC         0000000b DEPL                       30  2.00000E+00 -4.09566E-13 -8.41076E-13 MOMENT_0        
+BOUT_BEC         0000000b DEPL                       30  2.00000E+00  2.14129E-14 -3.65555E-14 MOMENT_1        
+BOUT_BEC         0000000b DEPL                       30  2.00000E+00 -5.48034E-13 -9.33947E-13 MINIMUM         
+BOUT_BEC         0000000b DEPL                       30  2.00000E+00 -2.74253E-13 -7.95091E-13 MAXIMUM         
+BOUT_BEC         0000000b DEPL                       30  2.00000E+00 -4.20272E-13 -8.22798E-13 MOYE_INT        
+BOUT_BEC         0000000b DEPL                       30  2.00000E+00 -3.98860E-13 -8.59353E-13 MOYE_EXT        
+
+#
+#--------------------------------------------------------------------------------
+##ASTER 18.01.08 CONCEPT 0000000d CALCULE LE 01/01/2027 A 13:31:31 DE TYPE        
+#FILTRE -> NOM_PARA: EXTREMA          CRIT_COMP: EQ   VALE: ['MAX']
+INTITULE         RESU     NOM_CHAM         NUME_ORDRE   INST         EXTREMA  NOEUD    CMP      VALE        
+VMIS             0000000b SIEQ_NOEU                   0  0.00000E+00 MAX      3        VMIS      0.00000E+00
+VMIS             0000000b SIEQ_NOEU                   1  5.00000E-02 MAX      339      VMIS      2.77724E+01
+VMIS             0000000b SIEQ_NOEU                   2  1.00000E-01 MAX      339      VMIS      5.55447E+01
+VMIS             0000000b SIEQ_NOEU                   3  1.50000E-01 MAX      339      VMIS      8.33171E+01
+VMIS             0000000b SIEQ_NOEU                   4  2.00000E-01 MAX      339      VMIS      1.11089E+02
+VMIS             0000000b SIEQ_NOEU                   5  2.50000E-01 MAX      339      VMIS      1.38862E+02
+VMIS             0000000b SIEQ_NOEU                   6  3.00000E-01 MAX      339      VMIS      1.66634E+02
+VMIS             0000000b SIEQ_NOEU                   7  3.50000E-01 MAX      339      VMIS      1.94407E+02
+VMIS             0000000b SIEQ_NOEU                   8  4.00000E-01 MAX      339      VMIS      2.22179E+02
+VMIS             0000000b SIEQ_NOEU                   9  4.50000E-01 MAX      339      VMIS      2.49951E+02
+VMIS             0000000b SIEQ_NOEU                  10  5.00000E-01 MAX      339      VMIS      2.77724E+02
+VMIS             0000000b SIEQ_NOEU                  11  5.50000E-01 MAX      339      VMIS      3.05496E+02
+VMIS             0000000b SIEQ_NOEU                  12  6.00000E-01 MAX      339      VMIS      3.33268E+02
+VMIS             0000000b SIEQ_NOEU                  13  6.50000E-01 MAX      339      VMIS      3.61041E+02
+VMIS             0000000b SIEQ_NOEU                  14  7.00000E-01 MAX      339      VMIS      3.88813E+02
+VMIS             0000000b SIEQ_NOEU                  15  7.50000E-01 MAX      339      VMIS      4.16585E+02
+VMIS             0000000b SIEQ_NOEU                  16  8.00000E-01 MAX      339      VMIS      4.44358E+02
+VMIS             0000000b SIEQ_NOEU                  17  8.50000E-01 MAX      339      VMIS      4.72130E+02
+VMIS             0000000b SIEQ_NOEU                  18  9.00000E-01 MAX      339      VMIS      4.99903E+02
+VMIS             0000000b SIEQ_NOEU                  19  9.50000E-01 MAX      339      VMIS      5.27675E+02
+VMIS             0000000b SIEQ_NOEU                  20  1.00000E+00 MAX      339      VMIS      5.55447E+02
+VMIS             0000000b SIEQ_NOEU                  21  1.10000E+00 MAX      339      VMIS      4.99903E+02
+VMIS             0000000b SIEQ_NOEU                  22  1.20000E+00 MAX      339      VMIS      4.44358E+02
+VMIS             0000000b SIEQ_NOEU                  23  1.30000E+00 MAX      339      VMIS      3.88813E+02
+VMIS             0000000b SIEQ_NOEU                  24  1.40000E+00 MAX      339      VMIS      3.33268E+02
+VMIS             0000000b SIEQ_NOEU                  25  1.50000E+00 MAX      339      VMIS      2.77724E+02
+VMIS             0000000b SIEQ_NOEU                  26  1.60000E+00 MAX      339      VMIS      2.22179E+02
+VMIS             0000000b SIEQ_NOEU                  27  1.70000E+00 MAX      339      VMIS      1.66634E+02
+VMIS             0000000b SIEQ_NOEU                  28  1.80000E+00 MAX      339      VMIS      1.11089E+02
+VMIS             0000000b SIEQ_NOEU                  29  1.90000E+00 MAX      339      VMIS      5.55447E+01
+VMIS             0000000b SIEQ_NOEU                  30  2.00000E+00 MAX      1334     VMIS      2.91182E-10
+P                0000000b VARI_NOEU                   0  0.00000E+00 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                   1  5.00000E-02 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                   2  1.00000E-01 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                   3  1.50000E-01 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                   4  2.00000E-01 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                   5  2.50000E-01 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                   6  3.00000E-01 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                   7  3.50000E-01 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                   8  4.00000E-01 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                   9  4.50000E-01 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                  10  5.00000E-01 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                  11  5.50000E-01 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                  12  6.00000E-01 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                  13  6.50000E-01 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                  14  7.00000E-01 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                  15  7.50000E-01 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                  16  8.00000E-01 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                  17  8.50000E-01 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                  18  9.00000E-01 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                  19  9.50000E-01 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                  20  1.00000E+00 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                  21  1.10000E+00 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                  22  1.20000E+00 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                  23  1.30000E+00 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                  24  1.40000E+00 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                  25  1.50000E+00 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                  26  1.60000E+00 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                  27  1.70000E+00 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                  28  1.80000E+00 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                  29  1.90000E+00 MAX      3        V1        0.00000E+00
+P                0000000b VARI_NOEU                  30  2.00000E+00 MAX      3        V1        0.00000E+00
+

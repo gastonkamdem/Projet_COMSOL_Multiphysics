@@ -94,6 +94,7 @@ Les projets calculés avec Code_Aster, le solveur libre d'EDF, sont regroupés d
 | Étude | Problème traité | Compétences mobilisées |
 |---|---|---|
 | [Pylône 500 kV](7_Projets_SALOME_Code_Aster/Pylone_500kV) | Quel vent fait tomber un pylône de ligne très haute tension ? Ruine par flambement du montant au pied à 221 km/h ; avec le pied élargi à 16 m, le pylône tient jusqu'à 260 km/h. | Poutres multifibres, grands déplacements et plasticité, défauts initiaux, pilotage jusqu'à la ruine, dynamique implicite, vérification EN 1993 |
+| [Crochet de levage 10 t](7_Projets_SALOME_Code_Aster/Crochet_levage_10t) | Un crochet de grue sort de l'épreuve à 2 × CMU ouvert et marqué. Une section trapézoïdale de même masse repousse la première plastification de 1,33 à 1,98 × CMU. | Solide 3D, contact barre / bec, plasticité avec décharge, poutre courbe de Winkler-Bach |
 
 La tour de lancement du projet [Starship](Starship_Multiphysics_COMSOL) (partie A) a aussi été calculée avec Code_Aster, après l'expiration de la licence COMSOL ; elle reste dans le dossier du projet Starship.
 
@@ -109,6 +110,6 @@ La tour de lancement du projet [Starship](Starship_Multiphysics_COMSOL) (partie 
 | Aéronautique et spatial | Charges aérodynamiques et de rotor, composites (Tsai-Hill), réservoirs pressurisés sous accélération | P02, P05, Starship |
 | Fluides | CFD turbulente k-ε, pertes de charge, NPSH et cavitation, mélange non isotherme, fluide à seuil (Herschel-Bulkley), similitude de Froude, mouvements en houle | E12, E23, E37, E38, P06 |
 | Multiphysique | Couplage électrothermique, écoulement non isotherme (air + radiateur), régime transitoire | P03, E08 |
-| Code_Aster (SALOME-MECA) | Poutres multifibres, grands déplacements, plasticité, flambement, pilotage jusqu'à la ruine, dynamique non linéaire | Pylône 500 kV, tour Starship |
+| Code_Aster (SALOME-MECA) | Poutres multifibres, grands déplacements, plasticité, flambement, pilotage jusqu'à la ruine, dynamique non linéaire, contact 3D | Pylône 500 kV, crochet 10 t, tour Starship |
 | Vérification | Calcul analytique de contrôle (RDM, normes, bilans d'énergie et de quantité de mouvement) | Toutes |
 | Post-traitement | Graphes et animations exportés de COMSOL, pilotage par l'API Java et Python (MPh) ; ParaView pour les résultats Code_Aster | Toutes |
