@@ -105,7 +105,7 @@ Une étude de convergence n'a pas été faite (limite mémoire de 8 Go) : les va
 | Pales (composant séparé) | efforts réels transmis au moyeu | stationnaire non linéaire, 12 azimuts |
 | Fatigue | tenue sur un grand nombre de vols | Goodman : $n_G = 1/(\sigma_a/\sigma_D + \sigma_m/R_m)$, avec $\sigma_a$ et $\sigma_m$ calculés |
 | Composite | rupture de la peau | indice de Tsai-Hill pli par pli |
-| Modale | risque de résonance avec 27,3 Hz | **non obtenue** : pas de résultat exploitable sur ce PC |
+| Modale | risque de résonance avec 27,3 Hz | **non obtenue** : modèle de 1,2 million de degrés de liberté, trop lourd pour la mémoire du poste de calcul |
 
 ---
 

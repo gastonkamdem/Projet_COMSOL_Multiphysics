@@ -77,7 +77,7 @@ Les structures doivent dissiper 99,6 % de l'énergie cinétique initiale. À 10 
 
 ## 7. Limites et suite
 
-- **Durée** : 10 ms, soit le contact et le début de l'écrasement. Un choc frontal complet dure environ 80 à 100 ms. Le calcul complet de 0 à 100 ms est en cours.
+- **Durée** : 10 ms, soit le contact et le début de l'écrasement. Un choc frontal complet dure environ 80 à 100 ms. Le calcul complet de 0 à 100 ms n'a pas été mené à terme : les résultats publiés s'arrêtent à 10 ms.
 - **Habitacles** : dans ce calcul, ils n'avaient pas encore de loi de matériau, donc leurs couleurs ne sont pas représentatives. Le modèle publié est corrigé.
 - **Contraintes avant** : ce sont celles du modèle à tôles épaissies. Le taux de chargement σVM/σy permet néanmoins de comparer toutes les pièces entre elles.
 
