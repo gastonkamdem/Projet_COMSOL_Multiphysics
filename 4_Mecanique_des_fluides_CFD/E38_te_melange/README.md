@@ -95,7 +95,7 @@ Calcul reproductible : [verification_analytique.py](verification/verification_an
    - **Température** `Th` et `Tc` sur les deux entrées ;
    - **Flux sortant convectif** sur la sortie ;
    - valeur initiale `Th`.
-7. **Maillage** : *Contrôlé par la physique*, taille *Extrêmement grossier* (environ 27 000 éléments, couches limites comprises).
+7. **Maillage** : *Contrôlé par la physique*, taille *Extra grossier* (environ 27 000 éléments, couches limites comprises).
 8. **Étude** : l'eau ayant des propriétés constantes, l'écoulement ne dépend pas de la température.
    - *Initialisation de la distance à la paroi* ;
    - **Stationnaire 1** avec *Transfert de chaleur* décoché ;
