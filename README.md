@@ -55,6 +55,7 @@ Les valeurs affichées sont toutes issues des calculs COMSOL. Lorsqu'une hypoth�
 |---|---|---|
 | [E12 : circuit hydraulique](4_Mecanique_des_fluides_CFD/E12_circuit_hydraulique) | L'huile d'une presse chauffe et perd de la pression. | Écoulement turbulent, pertes de charge, démarrage de pompe |
 | [P06 : yacht de 25 m](4_Mecanique_des_fluides_CFD/P06_yacht_25m) | Les pieds des montants du hard-top fissurent en navigation. | CFD de carène, similitude de Froude, dynamique du bateau dans la houle |
+| [E08 : variateur](4_Mecanique_des_fluides_CFD/E08_variateur) | Un variateur se met en défaut de surchauffe en été. | Écoulement non isotherme (air + radiateur), convection forcée, contournement des ailettes |
 
 La [présentation de la catégorie](4_Mecanique_des_fluides_CFD) explique ce qu'est la CFD et à quoi elle sert.
 

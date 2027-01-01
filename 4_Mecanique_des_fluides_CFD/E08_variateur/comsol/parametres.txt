@@ -1,0 +1,5 @@
+Pigbt 80[W] "Puissance dissipée par le module IGBT"
+Ta 40[degC] "Température de l'air à l'entrée (armoire chaude)"
+Qv 15[m^3/h] "Débit du ventilateur"
+gap 25[mm] "Écart entre le bout des ailettes et le capot (problème : 25 mm ; solution : 1 mm)"
+Uin Qv/(130[mm]*(48[mm]+gap)) "Vitesse d'entrée équivalente au débit du ventilateur"
