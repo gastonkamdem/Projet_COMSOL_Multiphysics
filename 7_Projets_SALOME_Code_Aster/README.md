@@ -4,7 +4,7 @@ Ce dossier regroupe les études calculées avec **Code_Aster**, le solveur élé
 
 | Étude | Problème traité | Résultat |
 |---|---|---|
-| [Pylône 500 kV](Pylone_500kV) | Quel vent fait tomber un pylône de ligne très haute tension ? | Ruine à 221 km/h par flambement du montant au pied ; pied élargi de 12 à 16 m : ruine repoussée à 260 km/h |
+| [Pylône 500 kV](Pylone_500kV) | Quel vent fait tomber un pylône de ligne très haute tension ? | Ruine à 221 km/h par flambement du montant au pied ; pied élargi de 12 à 18 m et montants renforcés : le pied reste jaune au même vent, ruine repoussée à 279 km/h |
 | [Crochet de levage 10 t](Crochet_levage_10t) | Un crochet de grue sort de l'épreuve (2 × CMU) ouvert et marqué. | Section ronde : plastification dès 1,33 × CMU ; section trapézoïdale de même masse : 1,98 × CMU, épreuve tenue. Contact barre Ø80 / bec comparé à une force répartie |
 
 ## Organisation de chaque étude

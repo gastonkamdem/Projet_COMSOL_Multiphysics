@@ -66,7 +66,7 @@ bar = GetScalarBar(lut, v); bar.Title = 'Contrainte dans l acier (MPa)'; bar.Com
 bar.TitleFontSize = 18; bar.LabelFontSize = 15; bar.WindowLocation = 'Any Location'; bar.Position = [0.87, 0.1]; bar.ScalarBarLength = 0.45
 bar.UseCustomLabels = 1; bar.CustomLabels = [0, 100, 200, 300, 355]; bar.AddRangeLabels = 0; reps[0].SetScalarBarVisibility(v, True)
 ground = Plane(Origin=[-800, -800, -0.05], Point1=[800, -800, -0.05], Point2=[-800, 800, -0.05]); gd = Show(ground, v); gd.ColorArrayName = [None, '']; gd.DiffuseColor = [0.55, 0.66, 0.42]; gd.Ambient = 0.3
-for x, y in ((8, -8), (8, 8), (-8, 8), (-8, -8)):
+for x, y in ((9, -9), (9, 9), (-9, 9), (-9, -9)):
     f = Box(XLength=2.2, YLength=2.2, ZLength=0.8, Center=[x, y, 0.3]); fd = Show(f, v); fd.ColorArrayName = [None, '']; fd.DiffuseColor = [0.65, 0.65, 0.62]
 t1 = Text(Text=''); d1 = Show(t1, v); d1.FontSize = 22; d1.Color = [1, 1, 1]; d1.Shadow = 1; d1.Bold = 1; d1.WindowLocation = 'Upper Left Corner'
 t2 = Text(Text=''); d2 = Show(t2, v); d2.FontSize = 17; d2.Color = [0.05, 0.05, 0.12]; d2.WindowLocation = 'Lower Left Corner'
@@ -89,7 +89,7 @@ if MODE == 'fig':
     state(ST[1], 'a'); label(ST[1], 'Vent faible'); cam(*SIDE); shot('fig_poids')
     f = [x for x in ST if x['V'] >= 40][0]; state(f, 'b'); label(f, 'Vent de projet'); cam(*SIDE); shot('fig_projet')
     state(ST[-1], 'c'); label(ST[-1], 'Dernier équilibre statique'); cam(*SIDE); shot('fig_limite')
-    state(DY[-1], 'd'); label(DY[-1], 'Effondrement (montant sous le vent flambé au pied)'); cam(*SIDE); shot('fig_ruine')
+    state(DY[-1], 'd'); label(DY[-1], 'Effondrement (fût flambé sous les consoles, au-dessus de 36 m ; le pied tient)'); cam(*SIDE); shot('fig_ruine')
     cam((30, -28, 7), (6, 0, 4), 45); shot('fig_pied_ruine')
 if MODE == 'anim':
     for i, f in enumerate(ST[1:]):
@@ -118,9 +118,9 @@ if MODE in ('mesh', 'cl'):
     cd.Visibility = 0 if MODE == 'mesh' else 1
 if MODE == 'mesh':
     nd = Show(tw, v); nd.SetRepresentationType('Points'); nd.PointSize = 4; nd.RenderPointsAsSpheres = 1; nd.ColorArrayName = [None, '']; nd.DiffuseColor = [0.05, 0.05, 0.05]
-    t1.Text = 'Modèle Code_Aster : 1 500 poutres multifibres (cornières S355), 1 086 nœuds'; t2.Text = 'Pylône double terne 66 m, base élargie 16 x 16 m ; 83,9 t d acier ; défaut de rectitude L/200 et faux aplomb 1/379'
+    t1.Text = 'Modèle Code_Aster : 1 500 poutres multifibres (cornières S355), 1 086 nœuds'; t2.Text = 'Pylône double terne 66 m, base élargie 18 x 18 m ; 96,7 t d acier ; défaut de rectitude L/200 et faux aplomb 1/379'
     cam((75, -80, 36), (0, 0, 33), 38); shot('fig_modele')
-    t1.Text = 'Maillage : 4 éléments par barre, section en fibres (flambement et plasticité)'; t2.Text = 'Pied de tour : montants L250 x 28, empattement 16 m'
+    t1.Text = 'Maillage : 4 éléments par barre, section en fibres (flambement et plasticité)'; t2.Text = 'Pied de tour : montants L250 x 35, empattement 18 m'
     cam((22, -24, 9), (4, 0, 5), 45); shot('fig_maillage')
 if MODE == 'cl':
     def arrow(pos, vec, L, col):
@@ -132,7 +132,7 @@ if MODE == 'cl':
     for zz in range(4, 66, 6): arrow((-22, -6, zz), (1, 0, 0), 7*(max(zz, 5)/10)**0.32, [0.2, 0.45, 0.95])
     for t_ in geo['tips']:
         x, z = t_['x']/1000, t_['z']/1000; arrow((x - 7 if x < 0 else x - 7, 0, z - 5), (1, 0, 0), 6, [0.1, 0.35, 0.9]); arrow((x, 0, z + 7), (0, 0, -1), 6, [0.1, 0.6, 0.2])
-    for x, y in ((8, -8), (8, 8), (-8, 8), (-8, -8)):
+    for x, y in ((9, -9), (9, 9), (-9, 9), (-9, -9)):
         c = Box(XLength=2.6, YLength=2.6, ZLength=2.6, Center=[x, y, 1.3]); dd = Show(c, v); dd.ColorArrayName = [None, '']; dd.DiffuseColor = [0.85, 0.1, 0.1]
     lab('Vent croissant suivant X : tour q(z) + conducteurs', (0.30, 0.92)); lab('Conducteurs : poids 27 kN par phase + vent', (0.55, 0.62))
     lab('Encastrement des 4 pieds', (0.42, 0.05), (0.75, 0, 0)); fb.Visibility = 0
@@ -147,13 +147,13 @@ if MODE == 'seq':
         cam((110, -118, 34), (2, 0, 33)); Render(v); SaveScreenshot(f'{OUT}/q{j:04d}.png', v, ImageResolution=[900, 900])
 if MODE == 'change':
     t3.Text = ''; state({'U': {}, 's': [0]*len(el), 'V': 0.0}, 'm'); cd.Visibility = 0
-    OLD = {'MONT_A': 'L250x25', 'MONT_C': 'L200x20', 'DIAG_A': 'L150x15', 'DIAG_C': 'L130x12', 'HORIZ_A': 'L110x10', 'HORIZ_C': 'L120x12', 'DIAPH': 'L80x8'}
-    NOMS = {'MONT_A': 'Montants 0-20 m', 'MONT_C': 'Montants 36-66 m', 'DIAG_A': 'Diagonales bas', 'DIAG_C': 'Diagonales haut',
+    OLD = {'MONT_A': 'L250x25', 'MONT_B': 'L250x25', 'MONT_C': 'L200x20', 'DIAG_A': 'L150x15', 'DIAG_C': 'L130x12', 'HORIZ_A': 'L110x10', 'HORIZ_C': 'L120x12', 'DIAPH': 'L80x8', 'CONS_T': 'L70x7', 'POINTE': 'L80x8'}
+    NOMS = {'MONT_A': 'Montants 0-20 m', 'MONT_B': 'Montants 20-36 m', 'MONT_C': 'Montants 36-66 m', 'CONS_T': 'Consoles (treillis)', 'POINTE': 'Pointe', 'DIAG_A': 'Diagonales bas', 'DIAG_C': 'Diagonales haut',
             'HORIZ_A': 'Ceintures du fût', 'HORIZ_C': 'Ceintures zone consoles', 'DIAPH': 'Diaphragmes'}
     import importlib.util; spec = importlib.util.spec_from_file_location('sections', 'sections.py'); secm = importlib.util.module_from_spec(spec); spec.loader.exec_module(secm)
     for d in reps: ColorBy(d, ('CELLS', 'famille'))
     fl = GetColorTransferFunction('famille'); fl.InterpretValuesAsCategories = 1
-    palette = [[0.9, 0.1, 0.1], [0.95, 0.5, 0.05], [0.95, 0.85, 0.1], [0.2, 0.75, 0.2], [0.1, 0.6, 0.9], [0.55, 0.3, 0.85], [0.9, 0.3, 0.7], [0.1, 0.9, 0.9]]
+    palette = [[0.9, 0.1, 0.1], [0.95, 0.5, 0.05], [0.95, 0.85, 0.1], [0.2, 0.75, 0.2], [0.1, 0.6, 0.9], [0.55, 0.3, 0.85], [0.9, 0.3, 0.7], [0.1, 0.9, 0.9], [0.5, 0.25, 0.1], [0.1, 0.3, 0.6]]
     ann, colors, kc = [], [], 0
     for i, gname in enumerate(fam):
         if gname in OLD:
@@ -163,7 +163,7 @@ if MODE == 'change':
     fl.Annotations = ann; fl.IndexedColors = colors
     bar.Visibility = 0; reps[0].SetScalarBarVisibility(v, True); fb = GetScalarBar(fl, v); fb.Title = ''; fb.LabelColor = [1, 1, 1]; fb.LabelFontSize = 17; fb.LabelBold = 1
     fb.TextPosition = 'Ticks left/bottom, annotations right/top'; fb.WindowLocation = 'Any Location'; fb.Position = [0.02, 0.45]; fb.ScalarBarLength = 0.45
-    t1.Text = 'Solution : pied élargi de 12 m à 16 m, aucune barre ajoutée ; sections modifiées en couleur'; t2.Text = 'Mêmes charges, mêmes câbles, mêmes défauts ; 83,9 t d acier au lieu de 62,5 t'
+    t1.Text = 'Solution : pied élargi de 12 m à 18 m, aucune barre ajoutée ; sections modifiées en couleur'; t2.Text = 'Mêmes charges, mêmes câbles, mêmes défauts ; 96,7 t d acier au lieu de 62,5 t'
     cam((75, -80, 30), (0, 0, 27), 40); shot('fig_ce_qui_change')
-    t1.Text = 'Pied élargi : empattement 16 m au lieu de 12 m, montants L250 x 28'; t2.Text = 'Bras de levier des montants +33 % : effort de compression au vent réduit d autant'
+    t1.Text = 'Pied élargi : empattement 18 m au lieu de 12 m, montants L250 x 35'; t2.Text = 'Bras de levier des montants +50 % : effort de compression au vent réduit d un tiers'
     cam((24, -26, 10), (4, 0, 6), 45); shot('fig_ce_qui_change_pied')

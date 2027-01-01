@@ -10,7 +10,7 @@ Les études les plus abouties : modèle réaliste, diagnostic, vérification à 
 
 | | |
 |---|---|
-| <img src="7_Projets_SALOME_Code_Aster/Pylone_500kV/animations/pylone_probleme_solution.gif" width="420"> | **[Pylône 500 kV (Code_Aster)](7_Projets_SALOME_Code_Aster/Pylone_500kV)**<br>Quel vent fait tomber un pylône de ligne très haute tension ? Calcul non linéaire jusqu'à la ruine : le montant du pied flambe à 221 km/h. Avec un pied élargi de 12 à 16 m, sans barre ajoutée, le pylône tient jusqu'à 260 km/h (+37 % de pression de vent). |
+| <img src="7_Projets_SALOME_Code_Aster/Pylone_500kV/animations/pylone_probleme_solution.gif" width="420"> | **[Pylône 500 kV (Code_Aster)](7_Projets_SALOME_Code_Aster/Pylone_500kV)**<br>Quel vent fait tomber un pylône de ligne très haute tension ? Calcul non linéaire jusqu'à la ruine : le montant du pied flambe à 221 km/h. Avec un pied élargi de 12 à 18 m et des montants plus épais, sans barre ajoutée, le pylône tient jusqu'à 279 km/h (+59 % de pression de vent). |
 | <img src="Starship_Multiphysics_COMSOL/Animations/Starship_lancement_COMSOL.gif" width="420"> | **[Starship / Super Heavy](Starship_Multiphysics_COMSOL)**<br>La tour de lancement (Code_Aster) et les parois du lanceur (COMSOL), du pas de tir à la séparation des étages : statique, modes propres, flambement, réservoirs pressurisés. |
 | <img src="2_Dynamique_et_vibrations/P04_train_atterrissage/results/P04_atterrissage_comparaison_iso.gif" width="420"> | **[P04 : train d'atterrissage](2_Dynamique_et_vibrations/P04_train_atterrissage)**<br>L'amortisseur talonne et la jambe plastifie (2,68 g). Une aiguille de dosage ramène l'effort à 1,54 g et toute la jambe sous la limite d'élasticité, sans toucher à la structure. |
 | <img src="Crash_Test_Deux_Vehicules/Animations/Crash_deux_vehicules_deformables_0-10ms_COMSOL.gif" width="420"> | **[Collision frontale de deux berlines](Crash_Test_Deux_Vehicules)**<br>Dynamique explicite avec plasticité et contact : comment la structure avant absorbe l'énergie du choc. |
@@ -93,7 +93,7 @@ Les projets calculés avec Code_Aster, le solveur libre d'EDF, sont regroupés d
 
 | Étude | Problème traité | Compétences mobilisées |
 |---|---|---|
-| [Pylône 500 kV](7_Projets_SALOME_Code_Aster/Pylone_500kV) | Quel vent fait tomber un pylône de ligne très haute tension ? Ruine par flambement du montant au pied à 221 km/h ; avec le pied élargi à 16 m, le pylône tient jusqu'à 260 km/h. | Poutres multifibres, grands déplacements et plasticité, défauts initiaux, pilotage jusqu'à la ruine, dynamique implicite, vérification EN 1993 |
+| [Pylône 500 kV](7_Projets_SALOME_Code_Aster/Pylone_500kV) | Quel vent fait tomber un pylône de ligne très haute tension ? Ruine par flambement du montant au pied à 221 km/h ; avec le pied élargi à 18 m et des montants plus épais, le pylône tient jusqu'à 279 km/h. | Poutres multifibres, grands déplacements et plasticité, défauts initiaux, pilotage jusqu'à la ruine, dynamique implicite, vérification EN 1993 |
 | [Crochet de levage 10 t](7_Projets_SALOME_Code_Aster/Crochet_levage_10t) | Un crochet de grue sort de l'épreuve à 2 × CMU ouvert et marqué. Une section trapézoïdale de même masse repousse la première plastification de 1,33 à 1,98 × CMU. | Solide 3D, contact barre / bec, plasticité avec décharge, poutre courbe de Winkler-Bach |
 
 La tour de lancement du projet [Starship](Starship_Multiphysics_COMSOL) (partie A) a aussi été calculée avec Code_Aster, après l'expiration de la licence COMSOL ; elle reste dans le dossier du projet Starship.

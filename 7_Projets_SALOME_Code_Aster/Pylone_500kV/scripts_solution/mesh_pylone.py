@@ -16,7 +16,7 @@ def bar(a, b, g, n=NSUB):
 def xbar(a, b, c, d, g):                    # croix de Saint-André : deux barres reliées au croisement (milieu)
     m = [(a[i]+b[i]+c[i]+d[i])/4 for i in range(3)]
     bar(a, m, g, 2); bar(m, b, g, 2); bar(c, m, g, 2); bar(m, d, g, 2)
-B0 = 8000.0                                 # SOLUTION : empattement élargi, pied de 16 m au lieu de 12 m (aucune barre ajoutée)
+B0 = 9000.0                                 # SOLUTION : empattement élargi, pied de 18 m au lieu de 12 m (aucune barre ajoutée)
 def hw(z):                                  # demi-largeur du fût
     if z <= 36000: return B0 - (B0 - 3000)*z/36000
     if z <= 60000: return 3000

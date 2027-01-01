@@ -1,30 +1,30 @@
 #
 #--------------------------------------------------------------------------------
-##ASTER 18.01.08 CONCEPT 00000075 CALCULE LE 01/01/2027 A 13:48:55 DE TYPE        
+##ASTER 18.01.08 CONCEPT 00000075 CALCULE LE 01/01/2027 A 21:20:35 DE TYPE        
 INTITULE         RESU     NOM_CHAM         NUME_ORDRE   INST         RESULT_X     RESULT_Y     RESULT_Z     MOMENT_X     MOMENT_Y     MOMENT_Z    
-POIDS_REAC       0000001e REAC_NODA                   1  0.00000E+00  8.71660E-09  2.19734E-09  1.00472E+06 -2.12085E+06  4.27246E-04  1.68651E-05
+POIDS_REAC       0000001e REAC_NODA                   1  0.00000E+00  4.50382E-09  6.51198E-09  1.11837E+06 -2.58784E+06  4.62532E-04 -1.07889E-05
 
 #
 #--------------------------------------------------------------------------------
-##ASTER 18.01.08 CONCEPT 00000076 CALCULE LE 01/01/2027 A 13:48:55 DE TYPE        
+##ASTER 18.01.08 CONCEPT 00000076 CALCULE LE 01/01/2027 A 21:20:35 DE TYPE        
 INTITULE         NOEUD    RESU     NOM_CHAM         NUME_ORDRE   INST         ABSC_CURV    COOR_X       COOR_Y       COOR_Z       DX           DY           DZ          
-POIDS_SOMMET     584      0000001e DEPL                        1  0.00000E+00  0.00000E+00  1.00000E+03 -1.00000E+03  6.60000E+04  4.23190E-03 -1.89282E-02 -3.26580E+00
+POIDS_SOMMET     584      0000001e DEPL                        1  0.00000E+00  0.00000E+00  1.00000E+03 -1.00000E+03  6.60000E+04  3.54558E-03 -2.01136E-02 -3.07951E+00
 
 #
 #--------------------------------------------------------------------------------
-##ASTER 18.01.08 CONCEPT 00000078 CALCULE LE 01/01/2027 A 13:48:55 DE TYPE        
+##ASTER 18.01.08 CONCEPT 00000078 CALCULE LE 01/01/2027 A 21:20:36 DE TYPE        
 INTITULE         RESU     NOM_CHAM         NUME_ORDRE   INST         RESULT_X     RESULT_Y     RESULT_Z     MOMENT_X     MOMENT_Y     MOMENT_Z    
-VENT10_REAC      00000049 REAC_NODA                   1  0.00000E+00 -5.77891E+04  2.36469E-09 -3.07336E-08 -8.36849E-05 -2.37913E+09  2.02750E+06
+VENT10_REAC      00000049 REAC_NODA                   1  0.00000E+00 -5.94737E+04  3.80533E-09 -2.07947E-08 -1.96338E-04 -2.43387E+09  2.17232E+06
 
 #
 #--------------------------------------------------------------------------------
-##ASTER 18.01.08 CONCEPT 00000079 CALCULE LE 01/01/2027 A 13:48:55 DE TYPE        
+##ASTER 18.01.08 CONCEPT 00000079 CALCULE LE 01/01/2027 A 21:20:36 DE TYPE        
 INTITULE         NOEUD    RESU     NOM_CHAM         NUME_ORDRE   INST         ABSC_CURV    COOR_X       COOR_Y       COOR_Z       DX           DY           DZ          
-VENT10_SOMMET    584      00000049 DEPL                        1  0.00000E+00  0.00000E+00  1.00000E+03 -1.00000E+03  6.60000E+04  9.97699E+00 -2.20360E-03 -2.29986E-01
+VENT10_SOMMET    584      00000049 DEPL                        1  0.00000E+00  0.00000E+00  1.00000E+03 -1.00000E+03  6.60000E+04  7.75991E+00 -2.27987E-03 -1.87339E-01
 
 #
 #--------------------------------------------------------------------------------
-##ASTER 18.01.08 CONCEPT 0000007a CALCULE LE 01/01/2027 A 13:48:55 DE TYPE        
+##ASTER 18.01.08 CONCEPT 0000007a CALCULE LE 01/01/2027 A 21:20:36 DE TYPE        
 LIEU                     MASSE        CDG_Z       
-00000001                  8.51535E+01  2.90201E+04
+00000001                  9.67382E+01  2.87602E+04
 
